@@ -1,35 +1,45 @@
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox
+from PySide6.QtWidgets import QFrame,QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox
 from hand_v2.domain.models import Gesture,GestureEvent
 from hand_v2.application.practice import PracticeProgress
 
+from .presentation import label, button, card, divider, section, heading, SelectBox, PreviewLabel
 
 class PracticePanel(QWidget):
     def __init__(self,runtime,camera_toggle,after_release):
         super().__init__();self.runtime=runtime;self.demo=False;self.after_release=after_release;self.applied=False
         self.setAccessibleDescription('카메라를 사용한 안전한 손동작 연습. 실제 키와 캡처 저장 없음.')
-        v=QVBoxLayout(self);title=QLabel('연습하기');title.setObjectName('Title');v.addWidget(title)
-        self.status=QLabel('실제 키 입력·파일 저장 없이 연습합니다.');self.status.setWordWrap(True);v.addWidget(self.status)
-        self.preview=QLabel('카메라를 켜면 손 관절과 인식 문구를 확인할 수 있습니다.');self.preview.setMinimumSize(320,240);v.addWidget(self.preview)
-        row=QHBoxLayout();v.addLayout(row)
-        b=QPushButton('카메라 켜기 / 끄기');b.clicked.connect(camera_toggle);row.addWidget(b)
-        stop=QPushButton('연습 중단');stop.clicked.connect(lambda:runtime.stop('연습 중단'));row.addWidget(stop)
-        self.tasks=QLabel();self.tasks.setWordWrap(True);v.addWidget(self.tasks)
-        self.feedback=QLabel();self.feedback.setWordWrap(True);v.addWidget(self.feedback)
-        explanation=QLabel('V 0.6초 → 손 펼침 → 검지 좌우 쓸기 → 손 펼침 → 양손 집기 확대 → 숫자 3 0.35초.\n카메라가 없으면 아래 예시로 화면 흐름만 확인할 수 있습니다. 예시는 손 인식 검증으로 세지 않습니다.')
-        explanation.setWordWrap(True);v.addWidget(explanation)
-        demo_row=QHBoxLayout();v.addLayout(demo_row);self.gestures=QComboBox()
+        v=QVBoxLayout(self); v.setContentsMargins(0,0,0,0); v.setSpacing(14)
+        heading(v,'연습으로 내 감도 찾기','손동작을 연습하고, 나에게 맞는 쓸기 감도를 확인하세요.')
+        self.status=label('실제 키 입력·파일 저장 없이 연습합니다.','Muted'); v.addWidget(self.status)
+        work=QHBoxLayout(); work.setSpacing(15); v.addLayout(work)
+        left=QVBoxLayout(); left.setSpacing(9); section(left,'카메라 미리보기','camera')
+        self.preview=PreviewLabel('카메라를 켜 주세요\n\n손 관절과 인식 문구를 확인할 수 있습니다.')
+        self.preview.setMinimumSize(320,260); left.addWidget(self.preview,1)
+        row=QHBoxLayout(); left.addLayout(row)
+        row.addWidget(button('카메라 켜기 / 끄기',camera_toggle,'Primary','camera'))
+        row.addWidget(button('연습 중단',lambda:runtime.stop('연습 중단'),'Stop','stop'))
+        work.addLayout(left,3)
+        progress,pv=card(); section(pv,'손동작 연습','practice'); pv.addWidget(divider())
+        self.tasks=label('','FieldLabel'); pv.addWidget(self.tasks)
+        pv.addStretch(1); pv.addWidget(divider()); self.feedback=label('','Muted'); pv.addWidget(self.feedback)
+        progress.setMinimumWidth(215); progress.setMaximumWidth(280); work.addWidget(progress,1)
+        v.addWidget(label('V 0.6초 → 손 펼침 → 검지 좌우 쓸기 → 손 펼침 → 양손 집기 확대 → 숫자 3 0.35초.','Muted'))
+        examples,ev=card(); section(ev,'가상 동작 예시','play')
+        ev.addWidget(label('카메라가 없으면 화면 흐름을 확인할 수 있습니다. 예시는 손 인식 검증으로 세지 않습니다.','Small'))
+        demo_row=QHBoxLayout(); ev.addLayout(demo_row); self.gestures=SelectBox()
         for g in Gesture:self.gestures.addItem(g.value+' '+g.name,g)
-        demo_row.addWidget(self.gestures)
-        demo=QPushButton('가상 동작 예시 실행');demo.clicked.connect(self.example);demo_row.addWidget(demo)
-        neutral=QPushButton('가상 자세 해제');neutral.clicked.connect(self.neutral);demo_row.addWidget(neutral)
-        self.calibration_info=QLabel();self.calibration_info.setWordWrap(True);v.addWidget(self.calibration_info)
-        calibration_row=QHBoxLayout();v.addLayout(calibration_row)
-        start=QPushButton('감도 추천 측정 시작');start.clicked.connect(self.start_calibration);calibration_row.addWidget(start)
-        cancel=QPushButton('측정 취소');cancel.clicked.connect(lambda:runtime.calibration.cancel() if runtime.calibration else None);calibration_row.addWidget(cancel)
-        self.apply_recommendation=QPushButton('추천값 저장 및 적용');self.apply_recommendation.clicked.connect(self.apply_calibration);calibration_row.addWidget(self.apply_recommendation)
-        self.apply_recommendation.setEnabled(False)
-        self.calibration_message=QLabel();self.calibration_message.setWordWrap(True);v.addWidget(self.calibration_message)
-        v.addStretch();self.layout_box=v
+        demo_row.addWidget(self.gestures,1)
+        demo_row.addWidget(button('가상 동작 예시 실행',self.example))
+        demo_row.addWidget(button('가상 자세 해제',self.neutral)); v.addWidget(examples)
+        calibration,cv=card(); section(cv,'내 손에 맞는 감도 추천','settings'); cv.addWidget(divider())
+        self.calibration_info=label('','Muted'); cv.addWidget(self.calibration_info)
+        calibration_row=QHBoxLayout(); cv.addLayout(calibration_row)
+        calibration_row.addWidget(button('감도 추천 측정 시작',self.start_calibration))
+        calibration_row.addWidget(button('측정 취소',lambda:runtime.calibration.cancel() if runtime.calibration else None))
+        self.apply_recommendation=button('추천값 저장 및 적용',self.apply_calibration,'Primary','check')
+        calibration_row.addWidget(self.apply_recommendation); self.apply_recommendation.setEnabled(False)
+        self.calibration_message=label('','Muted'); cv.addWidget(self.calibration_message); v.addWidget(calibration)
+        v.addStretch(); self.layout_box=v
 
     def start_calibration(self):
         if self.runtime.calibration:

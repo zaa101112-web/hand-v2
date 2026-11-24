@@ -2,19 +2,21 @@ from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QPainter,QPen,QColor
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QPushButton,QLabel
 
+from .theme import STYLE
 
 class CaptureOverlay(QWidget):
     def __init__(self,session,save,cancel,stop=None):
         super().__init__(None,Qt.WindowType.FramelessWindowHint|Qt.WindowType.WindowStaysOnTopHint)
         self.session=session;self.save=save;self.cancel=cancel;self.stop=stop or cancel;self.anchor=None
         self.setWindowTitle('HAND — 캡처 영역 선택')
+        self.setStyleSheet(STYLE)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.resize(round(session.display.width/session.display.scale),round(session.display.height/session.display.scale))
         layout=QVBoxLayout(self);layout.addStretch();row=QHBoxLayout();layout.addLayout(row)
-        self.info=QLabel();self.info.setWordWrap(True);self.info.setStyleSheet('background:#fff;color:#172b3a;padding:12px;');row.addWidget(self.info,1)
+        self.info=QLabel();self.info.setWordWrap(True);self.info.setStyleSheet('background:#fff;color:#172b3a;padding:12px;border:1px solid #e1e7ed;border-radius:10px;');row.addWidget(self.info,1)
         full=QPushButton('전체 화면');full.clicked.connect(self.fullscreen);row.addWidget(full)
-        self.save_button=QPushButton('현재 화면 저장 · Enter');self.save_button.clicked.connect(save);row.addWidget(self.save_button)
+        self.save_button=QPushButton('현재 화면 저장 · Enter');self.save_button.setObjectName('Primary');self.save_button.clicked.connect(save);row.addWidget(self.save_button)
         b=QPushButton('취소 · Esc');b.clicked.connect(cancel);row.addWidget(b)
         self.refresh()
 
