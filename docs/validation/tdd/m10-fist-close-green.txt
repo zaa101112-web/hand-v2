@@ -1,0 +1,33 @@
+..................F..................................................... [ 79%]
+...................                                                      [100%]
+================================== FAILURES ===================================
+___ test_relaxed_bump_still_rejects_incomplete_or_ambiguous_paths[too_slow] ___
+
+kind = 'too_slow'
+
+    @pytest.mark.parametrize('kind',['long_uncertain','straight_index','no_prepare','late_ready','one_moves','stationary','loss','changed_id','gap','too_slow','no_reopen'])
+    def test_relaxed_bump_still_rejects_incomplete_or_ambiguous_paths(kind):
+        r=GestureRecognizer();out=[]
+        source=deliberate_bump(close_ms=1800 if kind=='too_slow' else 900)
+        for f in source:
+            t=f.captured_at_ms-1000
+            if kind=='no_prepare' and t<350:continue
+            if kind=='gap' and 650<=t<=800:continue
+            if kind=='long_uncertain' and 500<=t<=650:
+                f=replace(f,hands=tuple(with_bent_finger(h,150,150) for h in f.hands))
+            if kind=='straight_index' and t==600:
+                f=replace(f,hands=tuple(with_bent_finger(h,175,175,base=5) for h in f.hands))
+            if kind=='stationary':f=model_fists(f.captured_at_ms,2.2)
+            if kind=='one_moves':f=replace(f,hands=(model_fists(f.captured_at_ms,2.2).hands[0],f.hands[1]))
+            if kind=='loss' and t==600:f=replace(f,hands=())
+            if kind=='changed_id' and t>=600:f=replace(f,hands=(replace(f.hands[0],hand_id='new'),f.hands[1]))
+            if kind=='no_reopen' and t>=1200:f=model_fists(f.captured_at_ms,1.2)
+            out.append(r.process(f,True,ready=kind!='late_ready' or t>=1200))
+>       assert not events(out)
+E       AssertionError: assert not [<Gesture.CLAP: 'G15'>]
+E        +  where [<Gesture.CLAP: 'G15'>] = events([Recognition(gesture=None, hand_ids=('-1', '1'), neutral=False, candidate='�� �ָ� ���� �� ��� ���� �غ��ϼ���', progress=0.0, reaso...e=None, hand_ids=('-1', '1'), neutral=False, candidate='�غ� �Ϸ� �� �� �ָ��� ������ ��������', progress=1, reason='CLAP_APART'), ...])
+
+tests\unit\test_fist_close_reliability.py:90: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_fist_close_reliability.py::test_relaxed_bump_still_rejects_incomplete_or_ambiguous_paths[too_slow]
+1 failed, 90 passed in 6.26s

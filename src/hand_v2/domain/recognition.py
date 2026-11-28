@@ -68,11 +68,24 @@ class GestureRecognizer:
             gesture,progress,reason=self.pair.update(features,frame.hands,frame.image_width,frame.image_height,at)
             clap,clap_progress,clap_reason=self.clap.update(frame.hands,frame.image_width,frame.image_height,at,ready)
             if clap_reason:
-                labels={'CLAP_APART':'두 주먹 준비 · 가볍게 맞댄 뒤 벌리세요',
-                        'CLAP_CLOSING':'주먹 맞대기 인식 중 · 다시 벌리세요',
+                labels={'CLAP_HOLD':'두 주먹 감지 · 잠깐 멈춰 준비하세요',
+                        'CLAP_APART':'준비 완료 · 두 주먹을 가볍게 모으세요',
+                        'CLAP_CLOSING':'모으는 중 · 두 주먹을 조금 더 가까이 하세요',
                         'CLAP_REOPEN':'두 주먹을 다시 벌리면 탭 닫기',
                         'CLAP_CONFIRMED':'두 주먹 맞대기 확정 · 현재 탭 닫기',
-                        'CLAP_NOT_READY':'손을 펼쳐 동작 가능 상태를 기다리세요'}
+                        'CLAP_NOT_READY':'손을 펼쳐 동작 가능 상태를 기다리세요',
+                        'CLAP_TOO_CLOSE':'두 주먹을 조금 더 벌려 준비하세요',
+                        'CLAP_POSE_BRIEF':'주먹을 유지하세요 · 손가락 인식 확인 중',
+                        'CLAP_POSE_LOST':'주먹 모양이 풀렸어요 · 다시 쥐고 잠깐 멈추세요',
+                        'CLAP_HAND_SIZE':'두 주먹 전체를 화면에 보여주세요',
+                        'CLAP_TRACK_CHANGED':'손 추적이 바뀌었어요 · 손을 펼쳐 다시 준비하세요',
+                        'CLAP_HEIGHT':'두 주먹을 비슷한 높이로 맞춰주세요',
+                        'CLAP_DEPTH':'두 주먹을 카메라에서 비슷한 거리에 두세요',
+                        'CLAP_REVERSED':'두 주먹을 안쪽으로 함께 모으세요',
+                        'CLAP_NOT_NEAR':'조금 더 가까이 모은 뒤 벌려주세요',
+                        'CLAP_CLOSE_TIMEOUT':'천천히 멈추지 말고 한 번에 모아주세요',
+                        'CLAP_REOPEN_TIMEOUT':'모은 뒤 주먹을 유지하며 다시 벌려주세요',
+                        'CLAP_TOO_FAST':'조금 더 천천히 모았다가 벌려주세요'}
                 return Recognition(clap,tuple(f.hand_id for f in features),False,labels[clap_reason],clap_progress,clap_reason)
             labels={'L_FRAME':'양손 L · 캡처 준비','PINCH_BASELINE':'양손 OK · 잠깐 멈춰 기준 잡기',
                     'PINCH_ZOOM':'양손 OK 인식됨 · 벌리면 확대 / 모으면 축소',

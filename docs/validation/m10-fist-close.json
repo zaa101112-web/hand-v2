@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-28",
+  "requirements": [
+    "REQ-03",
+    "ADR-18",
+    "V2-T43"
+  ],
+  "scope": "M10 follow-up; not another 5 man-day milestone",
+  "user_log": {
+    "from_utc": "2026-11-28T06:44:27.224197",
+    "to_utc": "2026-11-28T06:49:38.624652",
+    "zoom_sent": 3,
+    "close_sent": 0,
+    "clap_apart_transitions": 12,
+    "clap_closing_transitions": 1,
+    "interpretation": "State transitions are not attempts. Logs contain no landmark geometry; actual failure angles and cause are unknown."
+  },
+  "automatic": {
+    "passed": 456,
+    "failed": 0,
+    "seconds": 20.66,
+    "platform": "Qt offscreen",
+    "evidence": "tdd/m10-fist-close-final.xml"
+  },
+  "tdd": {
+    "initial_failed": 9,
+    "initial_passed": 12,
+    "red": "tdd/m10-fist-close-red.txt",
+    "intermediate": "tdd/m10-fist-close-green.txt",
+    "followup": "Slow-path rejection exposed movement onset timer bias; start threshold reduced to 0.08L.",
+    "related_passed": 91,
+    "related_evidence": "tdd/m10-fist-close-green-2.txt",
+    "chrome_plan_passed": 7,
+    "mini_panel": {
+      "red_failed": 1,
+      "red": "tdd/m10-fist-close-mini-red.txt",
+      "green": "tdd/m10-fist-close-final.txt",
+      "reason": "Chrome foreground hid main-window recognition steps; small nonactivating overlay now shows current candidate."
+    }
+  },
+  "native_test_note": {
+    "first_run": "455 passed, exit 0; Windows native exception diagnostic 0x8001010d in pytestqt _process_events.",
+    "repeat": "Explicit QT_QPA_PLATFORM=offscreen: 455 passed, exit 0, no native diagnostic.",
+    "conclusion": "Original diagnostic retained; not evidence of a fixed Qt issue. Native application checked separately."
+  },
+  "fixture_scope": "MediaPipe static fist geometry transformed into authored two-hand motion; not a recording of the user performing the gesture.",
+  "chrome": {
+    "status": "PENDING_UNLOCK"
+  },
+  "camera": {
+    "status": "PENDING_UNLOCK"
+  },
+  "human_accuracy": "NOT_RUN",
+  "clean_pc_test": "NOT_RUN",
+  "handoff": "PENDING_UNLOCK",
+  "build": {
+    "exe": "dist/HAND-v2-M10-Fist-R3-20261128/HAND-v2.exe",
+    "exe_sha256": "285702155fc74fc8a59dfc9a73c6ed002b0f0d34a06584496566bdb7bd1e4d75",
+    "verified_copy_files": 1302,
+    "bytes": 408379750,
+    "offscreen_smoke_exit_code": 0,
+    "manifest": "m10-fist-close-artifact-manifest.json",
+    "source_manifest": "m10-fist-close-source-manifest.json"
+  },
+  "portable_archive": {
+    "path": "dist/HAND-v2-M10-Fist-R3-20261128.zip",
+    "bytes": 162808667,
+    "sha256": "666de785b0a8400f85d8221e0dd6bb4353eacfcee2e0cea54189e88164fe971f",
+    "files": 1304,
+    "crc_verified": true
+  }
+}

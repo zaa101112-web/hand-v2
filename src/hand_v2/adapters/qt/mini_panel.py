@@ -19,6 +19,7 @@ class MiniPanel(QWidget):
         self.setStyleSheet('QWidget{background:#ffffff;color:#17342f;font:13px "Malgun Gothic";} QPushButton{padding:9px;border:1px solid #bddad3;border-radius:6px;}')
         layout=QVBoxLayout(self)
         self.status=QLabel();self.status.setWordWrap(True);layout.addWidget(self.status)
+        self.candidate=QLabel();self.candidate.setWordWrap(True);layout.addWidget(self.candidate)
         self.last=QLabel('최근 실행: 없음');self.last.setWordWrap(True);layout.addWidget(self.last)
         row=QHBoxLayout()
         self.stop_button=QPushButton('중단');self.stop_button.clicked.connect(lambda:controller.stop('작은 상태창 중단'))
@@ -32,6 +33,7 @@ class MiniPanel(QWidget):
     def render_state(self, state):
         self.status.setText('HAND · '+control_status(state)+
                             (' · '+', '.join(sorted(state.blocked_reasons)) if state.blocked_reasons else ''))
+        self.candidate.setText(state.last_candidate)
         self.continue_button.setEnabled(state.confirmation_pending)
         if state.last_execution:
             self.last.setText('최근 실행: '+state.last_execution.status.value+' · '+state.last_execution.reason)

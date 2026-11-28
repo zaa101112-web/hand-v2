@@ -1,0 +1,30 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_chrome_overlay_shows_current_fist_step_without_taking_focus _______
+
+qtbot = <pytestqt.qtbot.QtBot object at 0x000002A921D67EF0>
+
+    def test_chrome_overlay_shows_current_fist_step_without_taking_focus(qtbot):
+        runtime = build_runtime(clock=ManualClock(1000))
+        window = MainWindow(runtime)
+        qtbot.addWidget(window)
+        panel = window.mini_panel
+        recognizer = GestureRecognizer()
+        seen = set()
+        for frame in deliberate_bump():
+            result = recognizer.process(frame, True)
+            if result.reason not in ('CLAP_HOLD', 'CLAP_APART', 'CLAP_REOPEN'):
+                continue
+            seen.add(result.reason)
+            window.render_state(replace(runtime.controller.state, last_candidate=result.candidate))
+            labels = [label.text() for label in panel.findChildren(QLabel)]
+>           assert result.candidate in labels
+E           AssertionError: assert '�� �ָ� ���� �� ��� ���� �غ��ϼ���' in ['HAND �� ���� ��� �� V�� �����ϼ���', '�ֱ� ����: ����']
+E            +  where '�� �ָ� ���� �� ��� ���� �غ��ϼ���' = Recognition(gesture=None, hand_ids=('-1', '1'), neutral=False, candidate='�� �ָ� ���� �� ��� ���� �غ��ϼ���', progress=0.0, reason='CLAP_HOLD').candidate
+
+tests\integration\test_mini_recognition_feedback.py:27: AssertionError
+---------------------------- Captured Qt messages -----------------------------
+QtWarningMsg: QFontDatabase: Cannot find font directory C:/Users/zaa13/OneDrive/\ufffd\ufffd\ufffd\ufffd/ChatGPT/\ufffd\ufffd\u01fb\ufffd\u037a\ufffd\ufffd\ufffd/hand-v2/.venv/Lib/site-packages/PySide6/lib/fonts.\nNote that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+=========================== short test summary info ===========================
+FAILED tests/integration/test_mini_recognition_feedback.py::test_chrome_overlay_shows_current_fist_step_without_taking_focus
+1 failed in 1.13s

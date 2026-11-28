@@ -1,0 +1,161 @@
+FFFFFFFFF............                                                    [100%]
+================================== FAILURES ===================================
+_______ test_deliberate_model_fist_bump_with_moderate_start_spacing[33] _______
+
+interval = 33
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    def test_deliberate_model_fist_bump_with_moderate_start_spacing(interval):
+        r=GestureRecognizer();tracker=HandIdentityTracker();out=[]
+        for f in deliberate_bump(interval=interval):
+            out.append(r.process(replace(f,hands=tracker.update(f.hands,640,480)),True))
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:42: AssertionError
+_______ test_deliberate_model_fist_bump_with_moderate_start_spacing[50] _______
+
+interval = 50
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    def test_deliberate_model_fist_bump_with_moderate_start_spacing(interval):
+        r=GestureRecognizer();tracker=HandIdentityTracker();out=[]
+        for f in deliberate_bump(interval=interval):
+            out.append(r.process(replace(f,hands=tracker.update(f.hands,640,480)),True))
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:42: AssertionError
+_______ test_deliberate_model_fist_bump_with_moderate_start_spacing[66] _______
+
+interval = 66
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    def test_deliberate_model_fist_bump_with_moderate_start_spacing(interval):
+        r=GestureRecognizer();tracker=HandIdentityTracker();out=[]
+        for f in deliberate_bump(interval=interval):
+            out.append(r.process(replace(f,hands=tracker.update(f.hands,640,480)),True))
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:42: AssertionError
+_______ test_deliberate_model_fist_bump_with_moderate_start_spacing[90] _______
+
+interval = 90
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    def test_deliberate_model_fist_bump_with_moderate_start_spacing(interval):
+        r=GestureRecognizer();tracker=HandIdentityTracker();out=[]
+        for f in deliberate_bump(interval=interval):
+            out.append(r.process(replace(f,hands=tracker.update(f.hands,640,480)),True))
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:42: AssertionError
+_________ test_prepare_label_only_invites_movement_after_stable_hold __________
+
+    def test_prepare_label_only_invites_movement_after_stable_hold():
+        r=GestureRecognizer()
+        early=r.process(model_fists(1000,2.2),True)
+>       assert early.reason=='CLAP_HOLD' and '��' in early.candidate
+E       AssertionError: assert ('PINCH_SHAPE' == 'CLAP_HOLD'
+E         
+E         - CLAP_HOLD
+E         + PINCH_SHAPE)
+
+tests\unit\test_fist_close_reliability.py:48: AssertionError
+_____ test_close_start_spacing_has_specific_feedback_instead_of_zoom_hint _____
+
+    def test_close_start_spacing_has_specific_feedback_instead_of_zoom_hint():
+        r=GestureRecognizer()
+        result=r.process(model_fists(1000,1.6),True)
+>       assert result.reason=='CLAP_TOO_CLOSE'
+E       AssertionError: assert 'PINCH_SHAPE' == 'CLAP_TOO_CLOSE'
+E         
+E         - CLAP_TOO_CLOSE
+E         + PINCH_SHAPE
+
+tests\unit\test_fist_close_reliability.py:56: AssertionError
+____ test_single_borderline_finger_frame_does_not_erase_the_sequence[100] _____
+
+t = 100
+
+    @pytest.mark.parametrize('t',[100,350,600])
+    def test_single_borderline_finger_frame_does_not_erase_the_sequence(t):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            if f.captured_at_ms==1000+t:
+                f=replace(f,hands=tuple(with_bent_finger(h,150,150) for h in f.hands))
+            result=r.process(f,True)
+            if f.captured_at_ms==1000+t:assert result.gesture is None
+            out.append(result)
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:69: AssertionError
+____ test_single_borderline_finger_frame_does_not_erase_the_sequence[350] _____
+
+t = 350
+
+    @pytest.mark.parametrize('t',[100,350,600])
+    def test_single_borderline_finger_frame_does_not_erase_the_sequence(t):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            if f.captured_at_ms==1000+t:
+                f=replace(f,hands=tuple(with_bent_finger(h,150,150) for h in f.hands))
+            result=r.process(f,True)
+            if f.captured_at_ms==1000+t:assert result.gesture is None
+            out.append(result)
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:69: AssertionError
+____ test_single_borderline_finger_frame_does_not_erase_the_sequence[600] _____
+
+t = 600
+
+    @pytest.mark.parametrize('t',[100,350,600])
+    def test_single_borderline_finger_frame_does_not_erase_the_sequence(t):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            if f.captured_at_ms==1000+t:
+                f=replace(f,hands=tuple(with_bent_finger(h,150,150) for h in f.hands))
+            result=r.process(f,True)
+            if f.captured_at_ms==1000+t:assert result.gesture is None
+            out.append(result)
+>       assert events(out)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_fist_close_reliability.py:69: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_fist_close_reliability.py::test_deliberate_model_fist_bump_with_moderate_start_spacing[33]
+FAILED tests/unit/test_fist_close_reliability.py::test_deliberate_model_fist_bump_with_moderate_start_spacing[50]
+FAILED tests/unit/test_fist_close_reliability.py::test_deliberate_model_fist_bump_with_moderate_start_spacing[66]
+FAILED tests/unit/test_fist_close_reliability.py::test_deliberate_model_fist_bump_with_moderate_start_spacing[90]
+FAILED tests/unit/test_fist_close_reliability.py::test_prepare_label_only_invites_movement_after_stable_hold
+FAILED tests/unit/test_fist_close_reliability.py::test_close_start_spacing_has_specific_feedback_instead_of_zoom_hint
+FAILED tests/unit/test_fist_close_reliability.py::test_single_borderline_finger_frame_does_not_erase_the_sequence[100]
+FAILED tests/unit/test_fist_close_reliability.py::test_single_borderline_finger_frame_does_not_erase_the_sequence[350]
+FAILED tests/unit/test_fist_close_reliability.py::test_single_borderline_finger_frame_does_not_erase_the_sequence[600]
+9 failed, 12 passed in 3.95s
