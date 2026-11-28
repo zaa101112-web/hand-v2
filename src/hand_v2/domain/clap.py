@@ -23,8 +23,13 @@ class FistBumpRecognizer:
             return self._cancel('CLAP_HAND_SIZE' if had_candidate else '')
         left,right=sorted(samples,key=lambda h:h.center[0])
         key=(left.hand_id,right.hand_id)
-        size=(left.size+right.size)/2
+        # Center displacement is measured in the image plane. Normalizing it
+        # with inferred 3D palm depth overstates the needed visible gap when
+        # fists tilt toward the camera. Pinch/pose evidence still uses 3D.
+        size=(left.image_size+right.image_size)/2
         separation=right.center[0]-left.center[0]
+        if not ready:
+            return self._cancel('CLAP_NOT_READY' if all(h.fist for h in samples) else '')
         if self.key is not None and key!=self.key:
             return self._cancel('CLAP_TRACK_CHANGED' if had_candidate else '')
         self.key=key
@@ -40,7 +45,7 @@ class FistBumpRecognizer:
             self.uncertain_since=None
         self.last_shape_at=at
         if abs(left.center[1]-right.center[1])>.8*size:return self._cancel('CLAP_HEIGHT')
-        if max(left.size,right.size)>1.8*min(left.size,right.size):return self._cancel('CLAP_DEPTH')
+        if max(left.image_size,right.image_size)>1.8*min(left.image_size,right.image_size):return self._cancel('CLAP_DEPTH')
         centers=(left.center,right.center)
         if self.phase=='IDLE':
             if separation<2*size:

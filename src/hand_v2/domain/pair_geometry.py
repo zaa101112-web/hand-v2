@@ -13,6 +13,7 @@ class PairHand:
     zoom_shape: bool
     fist: bool
     fist_borderline: bool
+    image_size: float
 
 
 def describe_pair_hand(hand, width, height):
@@ -20,7 +21,8 @@ def describe_pair_hand(hand, width, height):
     # Width alone collapses when a palm turns. Both spans use the same 3D units
     # as the fingertip distance; the separate image gate still rejects tiny hands.
     spans = ((p[5], p[17]), (p[0], p[9]))
-    if max(distance(a[:2], b[:2]) for a, b in spans) < 20:
+    image_size = max(distance(a[:2], b[:2]) for a, b in spans)
+    if image_size < 20:
         return None
     size = max(distance(a, b) for a, b in spans)
     joints = [(angle(p[b], p[b+1], p[b+2]), angle(p[b+1], p[b+2], p[b+3]))
@@ -38,4 +40,4 @@ def describe_pair_hand(hand, width, height):
         for folded, (pip, dip) in zip(curled, joints))
     center = tuple(sum(p[i][axis] for i in (0, 5, 9, 13, 17)) / 5 for axis in (0, 1))
     return PairHand(hand.hand_id, center, size, distance(p[4], p[8]) / size,
-                    supporting >= 2, all(curled), borderline)
+                    supporting >= 2, all(curled), borderline, image_size)

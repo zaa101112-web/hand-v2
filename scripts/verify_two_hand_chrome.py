@@ -24,16 +24,16 @@ def can_wait_for_closed_tab(same_window,clap_seen,tab_unloaded,elapsed_ms):
 
 def frames(interval=25):
     from tests.hand_samples import sample_frame
-    from tests.unit.test_fist_close_reliability import deliberate_bump
+    from tests.unit.test_fist_image_distance import projected_bump
     from tests.unit.test_extended_recognition import zoom_frame
     for t in range(0,1250,interval):yield sample_frame(1000+t,'V' if t<=600 else 'OPEN')
     for start,sep in ((1250,.70),(3350,.38)):
         for t in range(0,1050,interval):yield zoom_frame(1000+start+t,.50 if t<250 else sep)
         end=3350 if start==1250 else 5550
         for t in range(start+1050,end,interval):yield sample_frame(1000+t,'OPEN')
-    # Exercise the reported deliberate/closer-spaced fist case, using actual
-    # model-derived static geometry on an authored trajectory.
-    for f in deliberate_bump(interval=interval):
+    # Preserve model joint angles while tilting the fists toward the camera.
+    # Spacing follows projected palm size, not inferred palm depth.
+    for f in projected_bump(interval=interval):
         last=f.captured_at_ms+5550
         yield replace(f,frame_id=last,captured_at_ms=last)
     for at in range(last+interval,10050,interval):yield sample_frame(at,'OPEN')

@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "error": null,
+  "checks": [
+    {
+      "task": "zoom_in",
+      "sent": 1,
+      "page": {
+        "name": "B",
+        "ratio": 1.6500000953674316,
+        "focused": true,
+        "visible": true,
+        "arm": false,
+        "received": 567444.453
+      },
+      "passed": true
+    },
+    {
+      "task": "zoom_out",
+      "sent": 2,
+      "page": {
+        "name": "B",
+        "ratio": 1.5,
+        "focused": true,
+        "visible": true,
+        "arm": false,
+        "received": 567446.546
+      },
+      "passed": true
+    },
+    {
+      "task": "clap_close",
+      "sent": 3,
+      "page": {
+        "name": "A",
+        "ratio": 1.5,
+        "focused": true,
+        "visible": true,
+        "arm": false,
+        "received": 567449.656
+      },
+      "passed": true
+    }
+  ],
+  "trace": [
+    {
+      "at_ms": 609,
+      "gesture": "G01"
+    },
+    {
+      "at_ms": 1625,
+      "gesture": "G09"
+    },
+    {
+      "at_ms": 3750,
+      "gesture": "G10"
+    },
+    {
+      "at_ms": 7156,
+      "gesture": "G15"
+    }
+  ],
+  "executions": [
+    {
+      "command_id": "command-000004",
+      "context_version": 0,
+      "completed_at_ms": 567443328,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    {
+      "command_id": "command-000006",
+      "context_version": 0,
+      "completed_at_ms": 567445453,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    {
+      "command_id": "command-000008",
+      "context_version": 0,
+      "completed_at_ms": 567448859,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    }
+  ],
+  "source": "AUTHORED_LANDMARKS_PRODUCT_RECOGNIZER_REAL_CHROME",
+  "human_accuracy": "NOT_RUN",
+  "camera_tested": false,
+  "nominal_synthetic_interval_ms": 25,
+  "shutdown_ok": true,
+  "max_frame_gap_ms": 47,
+  "foreground_hwnd": 527366,
+  "unloaded": [
+    "B"
+  ],
+  "owned_keys": []
+}

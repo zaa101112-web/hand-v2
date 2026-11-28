@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-28",
+  "requirements": [
+    "REQ-03",
+    "ADR-19",
+    "V2-T44"
+  ],
+  "scope": "M10 follow-up, not an additional 5 man-day milestone",
+  "user_report": "Two fists do not close tab; only spread fists farther message appears.",
+  "observed_log": {
+    "utc_slice_start": "2026-11-28T10:00:00",
+    "too_close_ready_transitions": 26,
+    "too_close_rearm_transitions": 26,
+    "closing_ready_transitions": 2,
+    "reopen_ready_transitions": 2,
+    "reopen_timeout_ready_transitions": 1,
+    "limitation": "Transitions are not attempts. No recorded raw landmark geometry; physical cause for each user failure is unknown."
+  },
+  "changes": [
+    "G15 image-plane center movement uses image-plane palm size; joint angles and OK pinch remain 3D.",
+    "Unarmed strict fists always request OPEN before spacing or motion and discard candidate history."
+  ],
+  "tdd": {
+    "first_red_failed": 3,
+    "first_red_passed": 12,
+    "first_red": "tdd/m10-fist-image-red.txt",
+    "explanation": "Yaw-only geometry did not expose depth-normalization error; pitching the long palm axis toward camera did.",
+    "red_failed": 14,
+    "red_passed": 1,
+    "red": "tdd/m10-fist-image-red-2.txt",
+    "chrome_plan_passed": 7
+  },
+  "automatic": {
+    "passed": 471,
+    "failed": 0,
+    "seconds": 17.48,
+    "platform": "QT_QPA_PLATFORM=offscreen",
+    "evidence": "tdd/m10-fist-image-green.xml"
+  },
+  "fixture_scope": "Existing static MediaPipe fist geometry rigidly rotated about the horizontal axis and moved on an authored path. Not human gesture replay.",
+  "chrome": {
+    "status": "PASS",
+    "report": "m10-fist-image-chrome.json",
+    "summary": "기울인 정적 모델 주먹의 작성 경로 → 실제 Chrome 확대·축소·탭 닫기 3개 확인. 최대 표본 공백 47ms, 잔류 키 0. 실제 손동작 녹화 재생은 아님."
+  },
+  "camera": {
+    "status": "PASS",
+    "report": "m10-fist-image-camera.json",
+    "summary": "새 EXE · 카메라 1 · 243프레임 · 29.29fps · 오류 0 · 985ms 정상 종료. 실손 정확도 검사는 아님."
+  },
+  "handoff": {
+    "status": "READY_FOR_USER",
+    "exe": "dist/HAND-v2-M10-Fist-R4-20261128/HAND-v2.exe",
+    "camera_index": 1,
+    "observed_camera_fps": 29.4,
+    "control_state": "WAITING",
+    "mini_panel_visible": true,
+    "foreground": "Chrome",
+    "manual_check": "Dedicated A/B/C shortcut-check window, tab C selected, history 10, zoom 100%, scroll 0. Camera and final UI checked through native accessibility and screenshots.",
+    "human_gestures_tested": false
+  },
+  "human_accuracy": "NOT_RUN",
+  "clean_pc_test": "NOT_RUN",
+  "build": {
+    "exe": "dist/HAND-v2-M10-Fist-R4-20261128/HAND-v2.exe",
+    "exe_sha256": "6e3f6d67d5eb43eaaca8879c1803f4f99cf4fbcf534bfcc7526e100e6d91581e",
+    "verified_copy_files": 1302,
+    "bytes": 408379876,
+    "offscreen_smoke_exit_code": 0,
+    "manifest": "m10-fist-image-artifact-manifest.json",
+    "source_manifest": "m10-fist-image-source-manifest.json"
+  },
+  "portable_archive": {
+    "path": "dist/HAND-v2-M10-Fist-R4-20261128.zip",
+    "bytes": 162808704,
+    "sha256": "f5ee3181187e729398adb0f32a205612fc29e83bcfb8b53148d1c9f63f4f59d9",
+    "files": 1304,
+    "crc_verified": true
+  }
+}

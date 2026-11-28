@@ -1,0 +1,58 @@
+..........FFF..                                                          [100%]
+================================== FAILURES ===================================
+_____ test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[1.3] _____
+
+separation = 1.3
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+>           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_TOO_CLOSE' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_TOO_CLOSE
+
+tests\unit\test_fist_image_distance.py:63: AssertionError
+_____ test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[2.2] _____
+
+separation = 2.2
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+>           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_HOLD' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_HOLD
+
+tests\unit\test_fist_image_distance.py:63: AssertionError
+_____ test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[4.0] _____
+
+separation = 4.0
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+>           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_HOLD' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_HOLD
+
+tests\unit\test_fist_image_distance.py:63: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_fist_image_distance.py::test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[1.3]
+FAILED tests/unit/test_fist_image_distance.py::test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[2.2]
+FAILED tests/unit/test_fist_image_distance.py::test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[4.0]
+3 failed, 12 passed in 2.09s
