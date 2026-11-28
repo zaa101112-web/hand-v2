@@ -1,0 +1,58 @@
+..............FF.F...                                                    [100%]
+================================== FAILURES ===================================
+_________ test_two_fists_close_once_through_real_identity_tracker[33] _________
+
+interval = 33
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[50] _________
+
+interval = 50
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[90] _________
+
+interval = 90
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[33]
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[50]
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[90]
+3 failed, 18 passed in 1.09s

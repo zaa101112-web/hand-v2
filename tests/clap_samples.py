@@ -4,7 +4,7 @@ from tests.hand_samples import sample_hand
 from hand_v2.domain.models import TrackingFrame
 
 
-def clap_frame(at, separation=.44, *, offset=0, vertical=0, edge=False, pose='OPEN', ids=('left','right'), reverse=False):
+def clap_frame(at, separation=.44, *, offset=0, vertical=0, edge=False, pose='FIST', ids=('left','right'), reverse=False):
     hands=[]
     for index, hand_id in enumerate(ids):
         hand=sample_hand(pose,hand_id,scale=.65)

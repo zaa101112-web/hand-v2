@@ -1,0 +1,193 @@
+..FF..FFF.....FFFFFF.                                                    [100%]
+================================== FAILURES ===================================
+________ test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-80] ________
+
+rotation = 80, separation = 0.7, want = <Gesture.ZOOM_IN: 'G09'>
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t < 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+>       assert events(results) == [want]
+E       AssertionError: assert [] == [<Gesture.ZOOM_IN: 'G09'>]
+E         
+E         Right contains one more item: <Gesture.ZOOM_IN: 'G09'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError
+_______ test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09--80] ________
+
+rotation = -80, separation = 0.7, want = <Gesture.ZOOM_IN: 'G09'>
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t < 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+>       assert events(results) == [want]
+E       AssertionError: assert [] == [<Gesture.ZOOM_IN: 'G09'>]
+E         
+E         Right contains one more item: <Gesture.ZOOM_IN: 'G09'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError
+_______ test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-80] ________
+
+rotation = 80, separation = 0.38, want = <Gesture.ZOOM_OUT: 'G10'>
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t < 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+>       assert events(results) == [want]
+E       AssertionError: assert [] == [<Gesture.ZOOM_OUT: 'G10'>]
+E         
+E         Right contains one more item: <Gesture.ZOOM_OUT: 'G10'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError
+_______ test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10--80] _______
+
+rotation = -80, separation = 0.38, want = <Gesture.ZOOM_OUT: 'G10'>
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t < 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+>       assert events(results) == [want]
+E       AssertionError: assert [] == [<Gesture.ZOOM_OUT: 'G10'>]
+E         
+E         Right contains one more item: <Gesture.ZOOM_OUT: 'G10'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError
+____ test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm ____
+
+    def test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm():
+        r = GestureRecognizer(); results = []
+        for t in range(0, 701, 50):
+            result = r.process(ok_frame(1000+t, .50 if t < 250 else .70,
+                                       ratio=.50 if t == 350 else .10), True)
+            if t == 350:
+                assert result.gesture is None
+            results.append(result)
+>       assert events(results) == [Gesture.ZOOM_IN]
+E       AssertionError: assert [] == [<Gesture.ZOOM_IN: 'G09'>]
+E         
+E         Right contains one more item: <Gesture.ZOOM_IN: 'G09'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:49: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[33] _________
+
+interval = 33
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [<Gesture.ZOOM_OUT: 'G10'>] == [<Gesture.CLAP: 'G15'>]
+E         
+E         At index 0 diff: <Gesture.ZOOM_OUT: 'G10'> != <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[50] _________
+
+interval = 50
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [<Gesture.ZOOM_OUT: 'G10'>] == [<Gesture.CLAP: 'G15'>]
+E         
+E         At index 0 diff: <Gesture.ZOOM_OUT: 'G10'> != <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[66] _________
+
+interval = 66
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [<Gesture.ZOOM_OUT: 'G10'>] == [<Gesture.CLAP: 'G15'>]
+E         
+E         At index 0 diff: <Gesture.ZOOM_OUT: 'G10'> != <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+_________ test_two_fists_close_once_through_real_identity_tracker[90] _________
+
+interval = 90
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+>       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [<Gesture.ZOOM_OUT: 'G10'>] == [<Gesture.CLAP: 'G15'>]
+E         
+E         At index 0 diff: <Gesture.ZOOM_OUT: 'G10'> != <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError
+________________ test_open_palm_clap_no_longer_closes_any_tab _________________
+
+    def test_open_palm_clap_no_longer_closes_any_tab():
+        r = GestureRecognizer()
+>       assert not events([r.process(f, True) for f in clap_sequence(pose='OPEN')])
+E       AssertionError: assert not [<Gesture.CLAP: 'G15'>]
+E        +  where [<Gesture.CLAP: 'G15'>] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=True, candidate='�ڼ� �غ� �� �� ���� ��Ҵٰ� ��������', progress=0.0,...e, hand_ids=('left', 'right'), neutral=True, candidate='�ڼ� �غ� �� �� ���� ��Ҵٰ� ��������', progress=1, reason='CLAP_APART'), ...])
+
+tests\unit\test_pair_usability.py:82: AssertionError
+_______________ test_closed_fists_with_touching_tips_never_zoom _______________
+
+    def test_closed_fists_with_touching_tips_never_zoom():
+        r = GestureRecognizer(); results = []
+        for t in range(0, 801, 50):
+            f = clap_frame(1000+t, .44 if t < 250 else .65, pose='FIST')
+            hands = []
+            for hand in f.hands:
+                points = list(hand.landmarks); points[4] = points[8]
+                hands.append(replace(hand, landmarks=tuple(points)))
+            results.append(r.process(replace(f, hands=tuple(hands)), True))
+>       assert not events(results)
+E       AssertionError: assert not [<Gesture.ZOOM_IN: 'G09'>]
+E        +  where [<Gesture.ZOOM_IN: 'G09'>] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=False, candidate='��� ���� �� ���� ���', progress=0.0, reason=...re=None, hand_ids=('left', 'right'), neutral=False, candidate='����� �����ų� ��������', progress=0.0, reason='PINCH_ZOOM'), ...])
+
+tests\unit\test_pair_usability.py:94: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_pair_usability.py::test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-80]
+FAILED tests/unit/test_pair_usability.py::test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09--80]
+FAILED tests/unit/test_pair_usability.py::test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-80]
+FAILED tests/unit/test_pair_usability.py::test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10--80]
+FAILED tests/unit/test_pair_usability.py::test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[33]
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[50]
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[66]
+FAILED tests/unit/test_pair_usability.py::test_two_fists_close_once_through_real_identity_tracker[90]
+FAILED tests/unit/test_pair_usability.py::test_open_palm_clap_no_longer_closes_any_tab
+FAILED tests/unit/test_pair_usability.py::test_closed_fists_with_touching_tips_never_zoom
+11 failed, 10 passed in 1.38s

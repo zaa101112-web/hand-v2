@@ -9,6 +9,7 @@ class VisionControl:
         self.last_recognition=None
         self.recognized_events=[]
         self.target=None
+        self.diagnostic_key=None;self.diagnostic_at=None
 
     def accept(self,frame):
         core=self.controller;state=core.state;now=core.clock.now_ms()
@@ -28,6 +29,12 @@ class VisionControl:
         # UI capture may start while WAITING; numeric-three must still cancel it.
         result=self.recognizer.process(frame,state.activation==Activation.ACTIVE or state.mode==Mode.CAPTURE,ready=state.ready)
         self.last_recognition=result
+        diagnostic=(result.reason or 'POSE', 'WAITING' if state.activation!=Activation.ACTIVE
+                    else 'READY' if state.ready else 'REARM')
+        if diagnostic!=self.diagnostic_key and (self.diagnostic_at is None or now-self.diagnostic_at>=250):
+            core.events.record('state',reason=diagnostic[0],status=diagnostic[1],
+                               frame_id=frame.frame_id,epoch=frame.camera_epoch,at_ms=now)
+            self.diagnostic_key=diagnostic;self.diagnostic_at=now
         if not frame.hands:
             core.hands_lost();return True
         core.show_candidate(result.candidate,tuple(h.hand_id for h in frame.hands))

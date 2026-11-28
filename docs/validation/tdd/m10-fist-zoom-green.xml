@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="21" time="0.830" timestamp="2026-11-28T15:11:06.627808+09:00" hostname="준식"><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-0]" time="0.018" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-45]" time="0.014" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-80]" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09--80]" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-0]" time="0.011" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-45]" time="0.011" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-80]" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10--80]" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm" time="0.009" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[held_borderline]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[clear_release]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[new_id]" time="0.011" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[loss]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[gap]" time="0.008" /><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[33]" time="0.022"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[50]" time="0.017"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[66]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[90]" time="0.009"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_open_palm_clap_no_longer_closes_any_tab" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_closed_fists_with_touching_tips_never_zoom" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_repeated_ok_inward_outward_motion_never_closes_a_tab" time="0.013" /></testsuite></testsuites>

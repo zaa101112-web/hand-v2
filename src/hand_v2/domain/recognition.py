@@ -3,7 +3,7 @@ from .features import describe_hand,FingerState
 from .models import Gesture
 from .motion import MotionRecognizer
 from .sequences import PairRecognizer,FistOpenRecognizer
-from .clap import ClapRecognizer
+from .clap import FistBumpRecognizer
 
 
 @dataclass(frozen=True,slots=True)
@@ -28,7 +28,7 @@ class GestureRecognizer:
         self.motion=MotionRecognizer(s.get('swipe_distance',.15),s.get('smoothing_tau_ms',60))
         self.pair=PairRecognizer(s.get('pinch_enter',.30),s.get('pinch_exit',.45),s.get('zoom_step_ratio',1.15),s.get('smoothing_tau_ms',60))
         self.fist=FistOpenRecognizer()
-        self.clap=ClapRecognizer()
+        self.clap=FistBumpRecognizer()
 
     def _hold(self,key,at,ms,gesture,label):
         if key!=self._hold_key:
@@ -67,15 +67,20 @@ class GestureRecognizer:
             self.motion.reset();self.fist.reset()
             gesture,progress,reason=self.pair.update(features,frame.hands,frame.image_width,frame.image_height,at)
             clap,clap_progress,clap_reason=self.clap.update(frame.hands,frame.image_width,frame.image_height,at,ready)
-            if clap_reason and reason=='PINCH_RELEASE' and not any(self.pair.pinch.values()):
-                labels={'CLAP_APART':'박수 준비 · 두 손을 모았다가 벌리세요',
-                        'CLAP_CLOSING':'박수 인식 중 · 모은 뒤 다시 벌리세요',
-                        'CLAP_REOPEN':'두 손을 다시 벌리면 탭 닫기',
-                        'CLAP_CONFIRMED':'박수 확정 · 현재 탭 닫기',
+            if clap_reason:
+                labels={'CLAP_APART':'두 주먹 준비 · 가볍게 맞댄 뒤 벌리세요',
+                        'CLAP_CLOSING':'주먹 맞대기 인식 중 · 다시 벌리세요',
+                        'CLAP_REOPEN':'두 주먹을 다시 벌리면 탭 닫기',
+                        'CLAP_CONFIRMED':'두 주먹 맞대기 확정 · 현재 탭 닫기',
                         'CLAP_NOT_READY':'손을 펼쳐 동작 가능 상태를 기다리세요'}
-                neutral=clap_reason=='CLAP_APART' and all(f.pose=='OPEN' for f in features)
-                return Recognition(clap,tuple(f.hand_id for f in features),neutral,labels[clap_reason],clap_progress,clap_reason)
-            labels={'L_FRAME':'양손 L · 캡처 준비','PINCH_BASELINE':'양손 집기 · 기준 잡기','PINCH_ZOOM':'양손을 벌리거나 모으세요','RELEASE_REQUIRED':'양손 집기를 풀어주세요'}
+                return Recognition(clap,tuple(f.hand_id for f in features),False,labels[clap_reason],clap_progress,clap_reason)
+            labels={'L_FRAME':'양손 L · 캡처 준비','PINCH_BASELINE':'양손 OK · 잠깐 멈춰 기준 잡기',
+                    'PINCH_ZOOM':'양손 OK 인식됨 · 벌리면 확대 / 모으면 축소',
+                    'PINCH_RELEASE':'양손 엄지·검지를 붙여 OK 모양을 만드세요',
+                    'PINCH_SHAPE':'줌은 양손 OK · 탭 닫기는 두 주먹 맞대기',
+                    'PINCH_ADJUST':'집기를 유지하세요 · 엄지와 검지를 붙이세요',
+                    'HANDS_TOO_CLOSE':'양손을 조금 벌린 뒤 OK 모양을 만드세요',
+                    'CONFIRMED':'양손 확대·축소 확정','RELEASE_REQUIRED':'손을 펼쳐 다음 동작을 준비하세요'}
             return Recognition(gesture,tuple(f.hand_id for f in features),all(f.pose=='OPEN' for f in features),labels.get(reason,'두 손 인식 중'),progress,reason)
         self.pair.reset();self.clap.reset()
         if active and len(features)==1:

@@ -11,7 +11,7 @@ from .fonts import ensure_readable_fonts
 
 STYLE = """
 QMainWindow, QWidget#Root {background:#f5f7fa;color:#172b3a;}
-QWidget {font-family:'Segoe UI','Malgun Gothic';font-size:13px;color:#172b3a;}
+QWidget {font-family:'Malgun Gothic','Segoe UI';font-size:13px;color:#172b3a;}
 QFrame#Header,QFrame#Sidebar {background:white;}
 QFrame#Card {background:white;border:1px solid #dce5ec;border-radius:14px;}
 QLabel {background:transparent;}
@@ -127,7 +127,7 @@ class MainWindow(QMainWindow):
         self._page_indices={}
         self._add_page("control", self._control_page())
         guide=QWidget();g=QVBoxLayout(guide);g.addWidget(label("손동작 안내","Title"))
-        for text in ("V 0.6초 · 시작 / 숫자 3(엄지·검지·중지) 0.35초 · 중단", "검지 좌우 · 뒤로 / 앞으로, 이미지 모드에서는 이전 / 다음", "V 좌우 · 탭 이동 / V 위아래 · 페이지 이동", "양손 엄지·검지 집기 → 간격 벌리기/좁히기 · 한 단계 확대/축소", "두 손 펼쳐 박수 → 다시 벌리기 · 현재 탭 닫기 (Ctrl+W), 실행 후 1.5초·손 펼침", "검지 원 · 새로고침 / 엄지 0.6초 · 북마크 창", "주먹 0.25초 → 1.2초 이내 손 펼치기 · 닫은 탭 복구 / 이미지 화면 맞춤", "양손 L 0.8초 · 영역 캡처 시작, 실제 마우스/키보드로 영역 선택 후 Enter 저장"):
+        for text in ("V 0.6초 · 시작 / 숫자 3(엄지·검지·중지) 0.35초 · 중단", "검지 좌우 · 뒤로 / 앞으로, 이미지 모드에서는 이전 / 다음", "V 좌우 · 탭 이동 / V 위아래 · 페이지 이동", "양손 OK (엄지·검지 붙이고 나머지는 펴기) → 잠깐 멈춤 → 벌리기/좁히기 · 확대/축소", "두 주먹을 벌려 준비 → 가볍게 맞대기 → 다시 벌리기 · 현재 탭 닫기 (Ctrl+W)", "닫기 후 1.5초 기다리고 손 펼침 · 펼친 손 박수는 사용하지 않습니다", "검지 원 · 새로고침 / 엄지 0.6초 · 북마크 창", "주먹 0.25초 → 1.2초 이내 손 펼치기 · 닫은 탭 복구 / 이미지 화면 맞춤", "양손 L 0.8초 · 영역 캡처 시작, 실제 마우스/키보드로 영역 선택 후 Enter 저장"):
             g.addWidget(label(text))
         g.addWidget(label("각 명령 후 손을 펼쳐 자세를 해제하세요. 숫자 3, F8 또는 중단 버튼으로 중단합니다. 북마크 창을 닫은 뒤 작은 상태창에서 ‘계속’을 눌러야 다른 명령을 실행할 수 있습니다. 손을 내려도 활성 상태는 유지됩니다.","Muted"));g.addStretch()
         self._add_page("guide",guide)

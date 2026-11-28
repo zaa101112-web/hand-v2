@@ -1,31 +1,10 @@
-"""Camera-only clap sequence. No audio, OS input, timers or framework dependencies."""
-from dataclasses import dataclass
-from .features import angle, distance
+"""G15: two closed fists approach and separate. No audio or OS dependencies."""
+from .features import distance
 from .models import Gesture
+from .pair_geometry import describe_pair_hand
 
 
-@dataclass(frozen=True, slots=True)
-class ClapHand:
-    hand_id: str
-    center: tuple[float, float]
-    size: float
-
-
-def clap_hand(hand, width, height):
-    p=tuple((v.x*width,v.y*height,v.z*width) for v in hand.landmarks)
-    # Palm height remains measurable when the hands turn sideways to clap.
-    size=max(distance(p[5][:2],p[17][:2]),distance(p[0][:2],p[9][:2]))
-    if size<20:return None
-    for base in (5,9,13,17):
-        pip=angle(p[base],p[base+1],p[base+2]);dip=angle(p[base+1],p[base+2],p[base+3])
-        if pip is None or dip is None or pip<155 or dip<150:return None
-    # Thumb may be relaxed, but a pinch belongs exclusively to zoom.
-    if distance(p[4],p[8])/size<=.5:return None
-    center=tuple(sum(p[i][axis] for i in (0,5,9,13,17))/5 for axis in (0,1))
-    return ClapHand(hand.hand_id,center,size)
-
-
-class ClapRecognizer:
+class FistBumpRecognizer:
     """Apart/stable -> both approach -> near -> reopen, emitting once per cycle."""
     def __init__(self):self.reset()
 
@@ -34,8 +13,8 @@ class ClapRecognizer:
         self.started=None;self.contact_at=None;self.scale=None;self.previous=None;self.apart_at=None
 
     def update(self,hands,width,height,at,ready):
-        samples=[clap_hand(h,width,height) for h in hands]
-        if len(samples)!=2 or any(h is None for h in samples):
+        samples=[describe_pair_hand(h,width,height) for h in hands]
+        if len(samples)!=2 or any(h is None or not h.fist for h in samples):
             self.reset();return None,0,''
         left,right=sorted(samples,key=lambda h:h.center[0])
         key=(left.hand_id,right.hand_id)
@@ -71,7 +50,9 @@ class ClapRecognizer:
             if at-self.started>650 or separation>self.previous+.35*self.scale:
                 self.reset();return None,0,''
             self.previous=min(self.previous,separation)
-            if separation<=1.1*self.scale and min(inward)>=.45*self.scale:
+            # Fists can touch at the knuckles without their palm centers
+            # overlapping. Do not require an occluding palm-to-palm collision.
+            if separation<=1.35*self.scale and min(inward)>=.45*self.scale:
                 if at-self.started<100:
                     self.reset();return None,0,''
                 self.phase='CONTACT';self.contact_at=at

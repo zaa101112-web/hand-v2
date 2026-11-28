@@ -58,7 +58,7 @@ def test_fist_open_invalid_sequences(kind):
 
 
 def pinched(hand_id,dx,ratio=.1):
-    hand=sample_hand('FIST',hand_id,dx)
+    hand=sample_hand('OPEN',hand_id,dx)
     p=list(hand.landmarks);tip=p[8];p[4]=replace(tip,x=tip.x+.24*ratio)
     return replace(hand,landmarks=tuple(p))
 

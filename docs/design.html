@@ -58,11 +58,11 @@
 <tr><td>G03/G04 · 검지 좌/우 쓸기</td><td>검지만 펴고 150–600ms 동안 가로 폭 15% 이상, 가로/세로 ≥1.8, 직진성 ≥0.90</td><td>BACK <kbd>Alt</kbd>+<kbd>←</kbd><br>FORWARD <kbd>Alt</kbd>+<kbd>→</kbd></td><td>PREV_IMAGE / NEXT_IMAGE<br>실제 키보드 <kbd>←</kbd> / <kbd>→</kbd>도 동일 유스케이스</td></tr>
 <tr><td>G05/G06 · V 좌/우 쓸기</td><td>ACTIVE 재무장 후, G03과 같은 거리/시간. 방향은 시작 후 고정</td><td>PREV_TAB <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd><br>NEXT_TAB <kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>연결 없음. 인식은 안내하되 실행하지 않음</td></tr>
 <tr><td>G07/G08 · V 위/아래 쓸기</td><td>150–600ms, 세로 높이 15% 이상, 세로/가로 ≥1.8</td><td>PAGE_UP <kbd>PageUp</kbd><br>PAGE_DOWN <kbd>PageDown</kbd><br>제스처 한 번에 키 한 번</td><td>연결 없음. 연속 마우스 휠 대신 페이지 단위 이동</td></tr>
-<tr><td>G09/G10 · 양손 집기 벌리기/좁히기</td><td>두 손 집기 120ms로 기준 거리 고정. 비율 ≥1.15 또는 ≤1/1.15를 80ms 유지</td><td>ZOOM_IN <kbd>Ctrl</kbd>+<kbd>+</kbd><br>ZOOM_OUT <kbd>Ctrl</kbd>+<kbd>−</kbd></td><td>한 단계 ×1.15 / ÷1.15. 화면 중앙 기준. 두 손 집기를 풀어야 다음 단계 가능</td></tr>
+<tr><td>G09/G10 · 양손 집기 벌리기/좁히기</td><td>양손 OK(엄지·검지 집고 보조 손가락 펴기) 120ms로 기준 거리 고정. 비율 ≥1.15 또는 ≤1/1.15를 80ms 유지</td><td>ZOOM_IN <kbd>Ctrl</kbd>+<kbd>+</kbd><br>ZOOM_OUT <kbd>Ctrl</kbd>+<kbd>−</kbd></td><td>한 단계 ×1.15 / ÷1.15. 화면 중앙 기준. 두 손 집기를 풀어야 다음 단계 가능</td></tr>
 <tr><td>G11 · 검지로 원 그리기</td><td>0.6–2초, 300–420°, 닫힌 궤적·반지름 안정 조건</td><td>RELOAD <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>연결 없음</td></tr>
 <tr><td>G12 · 엄지 단독 유지</td><td>엄지만 펴기 600ms, 나머지 접기</td><td>OPEN_BOOKMARK_DIALOG <kbd>Ctrl</kbd>+<kbd>D</kbd><br>전송 뒤 ‘북마크 창 확인 필요’로 일시 보류</td><td>연결 없음. 북마크 최종 저장은 사용자가 확인</td></tr>
 <tr><td>G13 · 주먹 → 펼친 손</td><td>주먹 250ms 후 1.2초 이내 펼친 손 150ms</td><td>REOPEN_TAB <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>FIT_IMAGE. 실제 키 <kbd>0</kbd>도 같은 동작. 주먹만으로 STOP하지 않음</td></tr>
-<tr><td>G14 · 양손 L 카메라 프레임</td><td>엄지·검지 L형, 두 손 방향·간격 조건을 800ms 유지</td><td colspan="2">START_CAPTURE. 앱 내부 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 명령과 같은 유스케이스. Chrome에 이 키를 주입하지 않음</td></tr><tr><td>G15 · 양손 박수</td><td>두 손 펼쳐 준비 → 모으기 → 다시 벌리기. <a href="#two-hand-clap">ADR-16 상세</a></td><td>CLOSE_TAB · <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>명령 없음</td></tr>
+<tr><td>G14 · 양손 L 카메라 프레임</td><td>엄지·검지 L형, 두 손 방향·간격 조건을 800ms 유지</td><td colspan="2">START_CAPTURE. 앱 내부 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 명령과 같은 유스케이스. Chrome에 이 키를 주입하지 않음</td></tr><tr><td>G15 · 두 주먹 맞대기</td><td>두 주먹 준비 → 가볍게 맞대기 → 다시 벌리기. <a href="#two-hand-clap">ADR-17 상세</a></td><td>CLOSE_TAB · <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>명령 없음</td></tr>
 </tbody></table></div>
 <p class="small">Chrome 키 조합은 <a href="https://support.google.com/chrome/answer/157179?hl=ko">Chrome 공식 단축키 안내</a>를 기준으로 합니다. 페이지 이동 키는 현재 웹 콘텐츠의 포커스나 페이지 자체 키 처리에 영향을 받을 수 있습니다. 자체 앱의 키 연결은 이 프로젝트가 정의한 규칙입니다.</p>
 <div class="note"><strong>단축키로 통일한다는 의미</strong><p>Chrome에는 키 조합을 보내고, HAND 내부에서는 같은 의미 명령을 직접 호출합니다. 내부 기능까지 OS 키로 우회 실행하지 않습니다. 손의 위치를 마우스 위치·클릭·휠 값으로 변환하는 경로는 없습니다.</p></div>
@@ -160,7 +160,7 @@ packaging/hand.spec    scripts/verify_release.py</code></pre>
 <div class="table-wrap"><table><thead><tr><th>규칙</th><th>초기 설계값 / 실패 처리</th></tr></thead><tbody>
 <tr><td>검지 단독 보정 · 2026-11-17</td><td>검지는 엄격한 폄(PIP/DIP ≥160°)이어야 한다. 중지·약지·소지는 기존 접힘 또는 PIP ≤145°이면서 PIP+DIP ≤285°(두 관절의 굽힘 합 ≥75°)를 만족해야 한다. 굽힘이 두 관절에 나뉘는 비율만으로 접힘을 거절하지 않는다. 엄지는 기존 접힘 또는 UNKNOWN이면서 MCP/IP 중 하나가 145° 이하인 경우만 허용한다. 원래 손가락 상태는 보존하고 최종 INDEX 자세만 보정하며 V/숫자3/L에는 적용하지 않는다. 20px 미만 손바닥, 검지 UNKNOWN, 보조 접힘에도 해당하지 않는 손가락, 엄지 두 관절 모두 145° 초과 UNKNOWN은 거절한다.</td></tr>
 <tr><td>기본 자세</td><td>검지~소지 PIP/DIP ≥160°를 폄, PIP ≤120°를 접음. 사이 값은 UNKNOWN. 엄지 MCP/IP ≥150° 및 엄지 끝~검지 MCP ≥0.6L을 폄, MCP 또는 IP ≤130° 또는 거리 ≤0.4L을 접음. L=검지 MCP~소지 MCP 거리, 영상 기준 20px 미만은 불확실</td></tr>
-<tr><td>집기</td><td>엄지 끝~검지 끝 / L ≤0.30 진입, ≥0.45 해제. 중간 구간은 현재 집기 상태 유지. 양손 거리 ≥1.5×평균 L에서 기준점 설정. 한 손 집기는 명령 없음</td></tr>
+<tr><td>집기</td><td>양손 OK에만 적용. 3D 손바닥 크기 L과 경계 흔들림 처리는 <a href="#two-hand-clap">ADR-17</a>을 따른다. ≤0.30 진입, ≥0.45 해제, 기준 거리 ≥1.5L. 한 손 집기는 명령 없음</td></tr>
 <tr><td>프레임과 좌우</td><td>모델에는 반전 없는 영상, 기하 계산은 x×폭/y×높이. 사용자 방향 변환 u′=1−u는 판정 직전에 한 번만. 미리보기 반전은 별도 렌더링. 이름만 LEFT/RIGHT라고 손 ID를 교환하지 않음</td></tr>
 <tr><td>손 소유권</td><td>이전 손 중심·크기와 이동 거리로 ID 연결. 교차·연결 불명확 시 후보 취소. 유실 후 새 ID에는 새 기준점. 손 바뀜으로 동작 시간을 이어붙이지 않음</td></tr>
 <tr><td>안정화</td><td>이동 궤적·두 손 거리만 시간 기반 EMA, α=1−exp(−Δt/60ms). ID/epoch/동작 시작에 초기화. STOP 자세 판단에는 위치 EMA로 지연을 추가하지 않음</td></tr>
@@ -324,15 +324,19 @@ def test_stale_target_does_not_receive_back_shortcut():
 <div class="grid2"><div class="panel"><h3>이번 산출물</h3><p>설계 HTML·화면 예시·명령표·경계/상태/실패 계약·40개 검증 시나리오·원본 52항목 대응표·개발 지침. 문서 표시 점검 결과는 <a href="validation/design-qa.json">문서 QA 기록</a>에 별도 보관합니다.</p></div><div class="panel"><h3>아직 수행하지 않은 것</h3><p>v2 앱 소스 구현, 새 실행 파일 빌드, 실제 카메라 제스처 평가, Chrome 실제 조작 검증, 새 PC 설치 검증. 문서 화면의 예시 값은 실측 결과가 아닙니다.</p></div></div>
 </section>
 <footer class="doc-footer">HAND v2 · Baseline 1.0 · 2026-11-16<br>문서의 목표는 다음 개발이 같은 기능·같은 상태·같은 완료 기준을 따르게 하는 것입니다. 변경 시 결정 기록과 검증 대응표를 함께 갱신합니다.</footer>
-<section class="doc-section" id="two-hand-clap"><div class="section-no">18 / TWO HANDS · 2026-11-27</div><h2>양손 확대·축소와 박수 탭 닫기</h2>
-<p><strong>ADR-16 / 최신 요청:</strong> 복원한 M08을 기준으로 G09/G10 양손 집기 확대·축소를 유지하고 G15 박수를 추가한다. 되돌린 M09 연속 재무장 정책은 적용하지 않는다. 이 절은 새 G15의 설계 기준이다.</p>
+<section class="doc-section" id="two-hand-clap"><div class="section-no">18 / TWO HANDS · 2026-11-28</div><h2>양손 OK 확대·축소와 두 주먹 맞대기</h2>
+<p><strong>ADR-17 / 사용자 수정 요청:</strong> 펼친 손 박수의 인식 어려움에 따라 G15를 두 주먹 맞대기로 교체한다. G15 → CLOSE_TAB → Ctrl+W 연결과 M08의 한 동작 한 명령·OPEN 재무장은 유지한다. M09 연속 동작은 적용하지 않는다. <a href="validation/m10-qa.html">이전 ADR-16 박수 빌드의 검증 기록</a>은 과거 결과이며 새 동작의 실손 검증이 아니다.</p>
 <table><thead><tr><th>동작</th><th>Chrome</th><th>이미지·발표</th></tr></thead><tbody>
-<tr><td>양손 엄지·검지 집기, 120ms 기준 간격 → 15% 벌리기/좁히기, 80ms 확정</td><td>Ctrl+Add / Ctrl+Subtract 한 단계</td><td>내부 확대 / 축소</td></tr>
-<tr><td>G15: 두 손 펼침 → 함께 모으기 → 다시 벌리기</td><td>CLOSE_TAB → Ctrl+W, 현재 탭 한 개</td><td>명령 없음. 캡처에서도 STOP만 허용</td></tr></tbody></table>
-<h3>카메라 박수 판단</h3><p>소리가 아닌 21개 관절 좌표로 판단한다. 네 긴 손가락 PIP ≥155°, DIP ≥150°가 필요하며 엄지는 편하게 둘 수 있다. 손 크기는 MCP 너비와 손목–중지 MCP 높이 중 큰 영상 거리(최소 20px)다. 엄지–검지 거리가 손 크기 0.5배 이하이면 집기로 보고 박수에서 제외한다.</p>
-<ol><li>비슷한 높이(차이 ≤평균 손 크기 0.8배)의 두 손을 평균 크기 2.5배 이상 벌려 180ms 안정시킨다. 좌우 손 크기 차이가 1.8배를 넘으면 취소한다.</li><li>준비 상태에서 두 손을 안쪽으로 움직인다. 각 손이 처음 위치에서 0.45배 이상 이동하고 두 중심 간격이 1.1배 이하가 되어야 한다. 직전 정지 표본부터 모임까지 100–650ms. 뒤로 크게 움직이거나 손 크기가 처음 대비 0.65–1.45 범위를 벗어나면 취소한다.</li><li>근접 확인 뒤 500ms 이내에 간격을 1.8배 이상 다시 벌리면 G15를 한 번 발행한다. 모으기 시작 후 준비 상태가 되어도 소급 실행하지 않는다.</li></ol>
-<p>두 손 ID/좌우 순서 변화, 손 유실, 100ms 초과 프레임 공백, STOP, 문맥·전경 Chrome 창 변화는 후보를 버린다. 카메라에서 손이 겹쳐 추적이 끊기면 탭을 닫지 않는다. 한 손 움직임·모은 손 유지·집기 확대축소·주먹은 박수가 아니다. G02 STOP은 항상 우선한다.</p>
-<p>Ctrl+W는 기존 전경 Chrome 검사와 실제 전송 직전 HWND/PID/시작 시각 검사를 모두 거친다. 실행 후 1,500ms 쿨다운과 OPEN 180ms 해제가 필요하다. 저장 확인창을 자동 승인하지 않는다. 마지막 탭이면 Chrome 창이 닫힐 수 있다. 잘못 닫았을 때 기존 주먹→펼침 또는 Ctrl+Shift+T로 복구한다.</p>
-<h3 id="v2-t41">V2-T41 · 박수와 양손 충돌 회귀</h3><p>33/50/66/90ms 간격·측면 손·순서 변경에서 박수 1개, 근접 유지/한 손/집기/준비 전/유실/ID 변경/공백/느린 동작/STOP에서 닫기 0개. 양손 줌 후 닫기 0개. 전경 변경·이미지 모드·연습 출력 격리·부분 전송 해제·쿨다운을 검사한다. 기존 V2-T18/T31/T32/T33/T35와 함께 평가한다.</p>
-<p>실제 Chrome 효과는 합성 관절 → 제품 인식기 → Windows 키 어댑터 → 별도 시험 탭의 변화로 확인한다. 실손 성공률·새 PC 검증과 구분하며 미실행을 PASS로 쓰지 않는다.</p></section>
+<tr><td>양손 OK: 엄지·검지를 붙이고 나머지 손가락을 펴기. 120ms 기준 간격 → 15% 벌리기/좁히기 → 80ms 유지</td><td>Ctrl+Add / Ctrl+Subtract 한 단계</td><td>내부 확대 / 축소</td></tr>
+<tr><td>G15: 두 주먹을 벌려 준비 → 가볍게 맞대기 → 다시 벌리기</td><td>CLOSE_TAB → Ctrl+W 한 번</td><td>명령 없음. 캡처에서는 STOP만 허용</td></tr></tbody></table>
+<h3>두 동작의 구분과 회전 보정</h3>
+<p>양손 명령의 크기 L은 3D 검지–소지 MCP 너비와 손목–중지 MCP 높이 중 큰 값이다. 엄지–검지 끝 거리도 같은 3D 단위로 측정하며, 영상에서 두 손바닥 축 모두 20px 미만이면 거절한다. 줌은 중지·약지·소지 중 두 개 이상이 PIP ≥150° 및 DIP ≥145°여야 한다. 두 주먹은 네 긴 손가락 모두 PIP ≤120° 또는 PIP ≤145°이면서 PIP+DIP ≤285°인 접힘을 요구한다. 엄지 위치만으로 주먹과 집기를 구별하지 않는다. 이 보정은 한 손 V/3/검지 판정을 변경하지 않는다.</p>
+<p>집기 진입 ≤설정값(기본 0.30), 해제 ≥설정값(0.45). 이미 집던 두 손이 같은 ID·OK 형태를 유지하며 해제값+0.20 미만의 경계 흔들림만 보이면 최대 80ms까지 기준 간격을 보존한다. 이 구간에서는 확정하지 않고 확정 유지 시간을 초기화한다. 긴 흔들림, 명확한 집기 해제, 자세·ID·손 유실은 초기화한다. 새 유효 표본에서 80ms 확정을 다시 만족해야 한다.</p>
+<h3>두 주먹 시퀀스</h3>
+<ol><li>손을 펼쳐 READY를 만든 뒤 두 주먹을 L의 2.5배 이상 벌려 180ms 준비한다. 두 손의 높이 차이 ≤0.8L, 크기 비율 ≤1.8을 만족해야 한다. 주먹 자체는 재무장하지 않는다.</li><li>READY에서 두 주먹 모두 안쪽으로 0.45L 이상 움직이고 두 중심 간격이 1.35L 이하가 되면 근접으로 본다. 실제 충돌·소리는 필요 없다. 직전 정지 표본부터 100–650ms, 큰 역방향 이동이나 크기 변화(0.65–1.45배 밖)는 취소한다.</li><li>500ms 이내에 1.8L 이상 다시 벌려야 G15 한 번을 확정한다. 모으기 시작 후 READY가 되어도 소급 허용하지 않는다.</li></ol>
+<p>손 추적의 근접 모호성 기준은 화면 대각선 6% 대신 max(12px, 작은 쪽 영상 손바닥 크기의 35%)이다. 두 배정 비용 차이의 기존 검사, 새 ID/좌우 교차/유실/100ms 초과 공백 취소는 유지한다. 단순히 가까워진 작은 주먹을 유실로 처리하지 않되, 겹치거나 식별이 모호한 손은 이어붙이지 않는다.</p>
+<p>STOP 우선, 문맥·전경 Chrome 변경 취소, 전송 직전 대상 재검사, 1,500ms 닫기 쿨다운과 OPEN 180ms를 유지한다. 펼친 손 박수·양손 OK·한쪽 손만 이동·두 주먹 정지·근접 유지로는 닫지 않는다. 마지막 탭이면 Chrome 창도 닫힌다. 복구는 Ctrl+Shift+T 또는 기존 한 손 주먹→펼침이다.</p>
+<h3 id="v2-t41">V2-T41 / <span id="v2-t42">V2-T42</span> · 회귀와 진단</h3>
+<p>V2-T41의 쿨다운·출력 격리·전경 보호를 유지하며 V2-T42에 ±80° 손바닥 회전 줌, 경계 흔들림, 실제 ID 추적기를 거치는 33/50/66/90ms 주먹 경로, 펼친 손 박수 무효, 주먹과 OK 충돌 거절을 추가한다. 후보 사유/READY/REARM/WAITING 코드만 상태 변화 시 최대 4회/초로 로컬 순환 로그에 기록한다. 영상·관절 좌표·Chrome URL은 기록하지 않는다.</p>
+<p>합성 관절→실제 Chrome 효과, 실행 파일 카메라, 실제 사람의 손 성공률을 구분한다. 자동 시험 성공으로 실손 성공률을 주장하지 않는다. 이번 변경은 M10 후속 수정이며 새 5 MD 완료로 세지 않는다. 결과: <a href="validation/m10-fist-zoom-qa.html">후속 QA</a>.</p></section>
 </main><script src="design.js"></script></body></html>

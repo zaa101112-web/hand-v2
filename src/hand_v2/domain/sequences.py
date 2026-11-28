@@ -1,5 +1,6 @@
 from .features import TimeEMA,angle,distance
 from .models import Gesture
+from .pair_geometry import describe_pair_hand
 
 
 class FistOpenRecognizer:
@@ -40,6 +41,7 @@ class PairRecognizer:
     def reset(self):
         self.key=None;self.pinch={};self.pinch_since=None;self.baseline=None
         self.zoom_fired=False;self.zoom_direction=None;self.zoom_since=None;self.ema=TimeEMA(self.smoothing_tau_ms)
+        self.pinch_dropout=None
         self.l_since=None;self.l_fired=False
 
     def update(self,features,hands,width,height,at):
@@ -55,9 +57,24 @@ class PairRecognizer:
             if progress>=1 and not self.l_fired:self.l_fired=True;gesture=Gesture.FRAME
             return gesture,progress,'L_FRAME'
         self.l_since=None;self.l_fired=False
-        for f in features:
-            previous=self.pinch.get(f.hand_id,False)
-            self.pinch[f.hand_id]=f.palm_size>=20 and (f.pinch_ratio<self.pinch_exit if previous else f.pinch_ratio<=self.pinch_enter)
+        samples=[describe_pair_hand(h,width,height) for h in hands]
+        if any(s is None or not s.zoom_shape for s in samples):
+            self.reset();self.key=key
+            return None,0,'PINCH_SHAPE'
+        scale=sum(s.size for s in samples)/2
+        current={s.hand_id:(s.pinch_ratio<self.pinch_exit if self.pinch.get(s.hand_id,False)
+                            else s.pinch_ratio<=self.pinch_enter) for s in samples}
+        if not all(current.values()) and all(self.pinch.values()) and self.pinch:
+            # An 80ms boundary wobble preserves the established baseline only.
+            # It never advances confirmation; clear release and shape/ID loss
+            # cancel immediately. Confirm again using fresh valid samples.
+            if all(s.pinch_ratio<self.pinch_exit+.20 for s in samples):
+                if self.pinch_dropout is None:self.pinch_dropout=at
+                if at-self.pinch_dropout<80:
+                    self.zoom_direction=None;self.zoom_since=None
+                    return None,0,'PINCH_ADJUST'
+        self.pinch_dropout=None
+        self.pinch=current
         if not all(self.pinch.values()):
             self.pinch_since=None;self.baseline=None;self.ema.reset();self.zoom_direction=None;self.zoom_since=None
             if not any(self.pinch.values()):self.zoom_fired=False

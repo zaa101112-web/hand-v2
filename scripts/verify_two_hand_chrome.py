@@ -38,7 +38,9 @@ def frames(interval=25):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--ack-real-input',action='store_true',required=True)
     parser.add_argument('--port',type=int,default=0)
+    parser.add_argument('--label',default='m10-chrome')
     args=parser.parse_args()
+    if not args.label.replace('-','').isalnum():parser.error('invalid label')
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
     from hand_v2.bootstrap import build_runtime
@@ -55,8 +57,8 @@ def main():
             if name not in ('A','B'):return self.send_error(404)
             html='''<!doctype html><meta charset="utf-8"><title>HAND two hand QA NAME</title>
 <style>body{font:24px system-ui;background:#f4f7fa;color:#17342f;margin:40px}button{font:24px system-ui;padding:20px}#metrics{margin-top:40px}</style>
-<h1>HAND 양손·박수 QA · NAME</h1><p>별도 시험 탭. 합성 관절 → 제품 인식기 → 실제 Chrome.</p>
-<p>자동 순서: 확대 → 축소 → 박수로 B 탭 닫기. A 탭은 남습니다.</p>
+<h1>HAND 양손 OK·두 주먹 QA · NAME</h1><p>별도 시험 탭. 합성 관절 → 제품 인식기 → 실제 Chrome.</p>
+<p>자동 순서: 확대 → 축소 → 두 주먹 맞대기로 B 탭 닫기. A 탭은 남습니다.</p>
 <button id="start">검증 시작 (B 탭)</button><pre id="metrics"></pre>
 <script>const token='TOKEN',name='NAME';
 function data(){return {token,name,ratio:devicePixelRatio,focused:document.hasFocus(),visible:document.visibilityState==='visible'};}
@@ -80,7 +82,7 @@ addEventListener('pagehide',()=>navigator.sendBeacon('/report',JSON.stringify({.
             except (ValueError,UnicodeDecodeError):self.send_error(400)
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.daemon_threads=True
     Thread(target=server.serve_forever,daemon=True).start()
-    (ROOT/'.build-staging/m10-chrome-session.json').write_text(json.dumps({'url':f'http://127.0.0.1:{server.server_port}','pid':__import__('os').getpid()}),encoding='utf-8')
+    (ROOT/f'.build-staging/{args.label}-session.json').write_text(json.dumps({'url':f'http://127.0.0.1:{server.server_port}','pid':__import__('os').getpid()}),encoding='utf-8')
     print('Waiting for explicit Start on local B page',flush=True)
 
     def finish(value,reason=None):
@@ -91,7 +93,7 @@ addEventListener('pagehide',()=>navigator.sendBeacon('/report',JSON.stringify({.
             source='AUTHORED_LANDMARKS_PRODUCT_RECOGNIZER_REAL_CHROME',human_accuracy='NOT_RUN',camera_tested=False,nominal_synthetic_interval_ms=25,
             shutdown_ok=closed,max_frame_gap_ms=max_gap,foreground_hwnd=hwnd,unloaded=sorted(unloaded),
             owned_keys=list(r.controller.state.keyboard_state.owned_keys))
-        (ROOT/'docs/validation/m10-chrome.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+        (ROOT/f'docs/validation/{args.label}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
         print(json.dumps(dict(status=status,error=reason,checks=len(checks))),flush=True);app.quit()
 
     def pump():
