@@ -41,18 +41,32 @@
   "native_test_note": {
     "first_run": "455 passed, exit 0; Windows native exception diagnostic 0x8001010d in pytestqt _process_events.",
     "repeat": "Explicit QT_QPA_PLATFORM=offscreen: 455 passed, exit 0, no native diagnostic.",
-    "conclusion": "Original diagnostic retained; not evidence of a fixed Qt issue. Native application checked separately."
+    "conclusion": "Original pytestqt diagnostic retained. Offscreen suite passes; R3 native camera probe and interactive window verified separately. No claim that the Qt diagnostic itself was fixed."
   },
   "fixture_scope": "MediaPipe static fist geometry transformed into authored two-hand motion; not a recording of the user performing the gesture.",
   "chrome": {
-    "status": "PENDING_UNLOCK"
+    "status": "PASS",
+    "report": "m10-fist-close-chrome.json",
+    "summary": "작성한 관절 경로 → 제품 인식기 → 실제 Chrome 확대·축소·B 탭 닫기 3개 확인. 최대 공급 공백 47ms, 잔류 키 0. 실제 손 정확도는 미측정."
   },
   "camera": {
-    "status": "PENDING_UNLOCK"
+    "status": "PASS",
+    "report": "m10-fist-close-camera.json",
+    "summary": "R3 실행 파일 · 카메라 1 · 301프레임 · 29.73fps · 오류 0 · 906ms 정상 종료. 손동작 정확도 시험은 아님."
   },
   "human_accuracy": "NOT_RUN",
   "clean_pc_test": "NOT_RUN",
-  "handoff": "PENDING_UNLOCK",
+  "handoff": {
+    "status": "READY_FOR_USER",
+    "exe": "dist/HAND-v2-M10-Fist-R3-20261128/HAND-v2.exe",
+    "camera_index": 1,
+    "observed_fps": 30.0,
+    "activation": "WAITING",
+    "small_panel": "Visible with current recognition cue; no foreground activation",
+    "chrome": "Local manual A/B/C pages; C selected, body focused, scroll 0; HAND target label Chrome",
+    "ui_observed": "2026-11-28",
+    "prior_session": "Previous handoff stopped at Windows lock; this session explicitly launched and observed R3. Prior gesture failure is not assumed to be solved by synthetic QA."
+  },
   "build": {
     "exe": "dist/HAND-v2-M10-Fist-R3-20261128/HAND-v2.exe",
     "exe_sha256": "285702155fc74fc8a59dfc9a73c6ed002b0f0d34a06584496566bdb7bd1e4d75",
