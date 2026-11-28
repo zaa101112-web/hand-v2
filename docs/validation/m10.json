@@ -1,0 +1,118 @@
+{
+  "milestone": "M10",
+  "date": "2026-11-27",
+  "base_commit": "433b00bf5eee88426c1ce1a8b2c19be070c6f4b7",
+  "branch": "codex/two-hand-clap",
+  "scope": "D46-D50 additional 5 estimated man-day work package, not 5 elapsed days; M09 continuous rearm not merged",
+  "requirements": [
+    "G09",
+    "G10",
+    "G15",
+    "V2-T18",
+    "V2-T31",
+    "V2-T32",
+    "V2-T33",
+    "V2-T35",
+    "V2-T41"
+  ],
+  "automatic": {
+    "passed": 411,
+    "failed": 0,
+    "evidence": "tdd/m10-release-regression.xml"
+  },
+  "tdd": {
+    "red": "tdd/m10-two-hand-red.txt",
+    "first_red_failed": 27,
+    "practice_red": "tdd/m10-practice-red.txt",
+    "final_green": "tdd/m10-release-regression.txt",
+    "chrome_harness_red": "tdd/m10-chrome-qa-red.txt"
+  },
+  "qa_fixes": [
+    "Clap output arbitration accepts PINCH_RELEASE, preserving zoom exclusivity",
+    "90ms sampling uses previous stationary sample for motion onset",
+    "Practice QComboBox converts stored text back to Gesture enum",
+    "Shutdown test cleanup reserve changed from 20ms to 200ms; production watchdog unchanged",
+    "QA observer waits briefly without input for expected closed-tab handoff; synthetic delivery interval 25ms retains production 100ms gap rejection"
+  ],
+  "environment_interruption": {
+    "evidence": "tdd/m10-full-2.txt",
+    "result": "one camera shutdown test failed during 1791-second run; unchanged camera code passed complete rerun in 14.24 seconds and final run in 13.39 seconds"
+  },
+  "camera": {
+    "evidence": "m10-camera.json",
+    "frozen": true,
+    "frames": 167,
+    "fps_after_start": 16.94,
+    "errors": 0,
+    "shutdown_ms": 1360,
+    "forced": false,
+    "human_accuracy": "NOT_RUN"
+  },
+  "chrome": {
+    "status": "PASS",
+    "evidence": "m10-chrome.json",
+    "input": "Synthetic landmarks through production recognizer and Windows adapter",
+    "effects": [
+      "zoom in: devicePixelRatio 1.5 -> 1.65",
+      "zoom out: 1.65 -> 1.5",
+      "clap: one B tab closed, A remained"
+    ],
+    "commands_sent": 3,
+    "owned_keys_after": [],
+    "synthetic_interval_ms": 25,
+    "max_observed_gap_ms": 47,
+    "human_accuracy": "NOT_RUN"
+  },
+  "not_run": [
+    "Real human two-hand/clap accuracy",
+    "New PC without Python",
+    "Full performance/long-run gate for M10",
+    "Frozen EXE plus real human hand -> Chrome end-to-end"
+  ],
+  "release_status": "LOCAL_CANDIDATE_NOT_PUBLIC_RELEASE",
+  "recorded_utc": "2026-11-27T11:50:12.574354+00:00",
+  "build": {
+    "exe": "dist/HAND-v2-M10-20261127/HAND-v2.exe",
+    "exe_sha256": "43890eaa79b2f990e2610e49070eb753fd4aa8c93d2f3ca30f322676adfda9ce",
+    "verified_copy_files": 1302,
+    "bytes": 408375448,
+    "offscreen_smoke_exit_code": 0,
+    "manifest": "m10-artifact-manifest.json",
+    "source_manifest": "m10-source-manifest.json",
+    "source_matches_after_qa": true
+  },
+  "chrome_prior_runs": [
+    {
+      "evidence": "m10-chrome-first-run.json",
+      "issue": "Tab handoff heartbeat pause, zoom effects and visible B closure observed; harness fixed to pause without input for at most 1s only after confirmed close"
+    },
+    {
+      "evidence": "m10-chrome-scheduling-gap.json",
+      "issue": "140ms synthetic frame delivery gap caused candidate reset"
+    },
+    {
+      "evidence": "m10-chrome-scheduling-gap-2.json",
+      "issue": "110ms gap; no relaxation of production 100ms rule; QA frame interval changed from 50ms to 25ms"
+    }
+  ],
+  "desktop_ui": {
+    "status": "PASS",
+    "date": "2026-11-28",
+    "exe": "dist/HAND-v2-M10-20261127/HAND-v2.exe",
+    "observed": [
+      "Native executable opened",
+      "WAITING with camera off",
+      "Global F8 registered",
+      "Two-hand zoom and clap instructions visible"
+    ],
+    "left_open": "gesture guide; camera off"
+  },
+  "last_updated_utc": "2026-11-27T18:52:47.954531+00:00",
+  "portable_archive": {
+    "path": "dist/HAND-v2-M10-20261127.zip",
+    "bytes": 162783454,
+    "sha256": "b109fb1a6c9aeca727de7c2419cfdc2c696ac2c1affa2ae2d8003ab615faceae",
+    "files": 1304,
+    "crc_verified": true
+  }
+}

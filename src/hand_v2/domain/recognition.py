@@ -3,6 +3,7 @@ from .features import describe_hand,FingerState
 from .models import Gesture
 from .motion import MotionRecognizer
 from .sequences import PairRecognizer,FistOpenRecognizer
+from .clap import ClapRecognizer
 
 
 @dataclass(frozen=True,slots=True)
@@ -27,6 +28,7 @@ class GestureRecognizer:
         self.motion=MotionRecognizer(s.get('swipe_distance',.15),s.get('smoothing_tau_ms',60))
         self.pair=PairRecognizer(s.get('pinch_enter',.30),s.get('pinch_exit',.45),s.get('zoom_step_ratio',1.15),s.get('smoothing_tau_ms',60))
         self.fist=FistOpenRecognizer()
+        self.clap=ClapRecognizer()
 
     def _hold(self,key,at,ms,gesture,label):
         if key!=self._hold_key:
@@ -50,7 +52,7 @@ class GestureRecognizer:
             self.reset();return Recognition(candidate='손 없음',reason='NO_HAND')
         stop=next((f for f in features if f.pose=='THREE'),None)
         if stop:
-            self.motion.reset();self.pair.reset();self.fist.reset()
+            self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
             if not active:
                 self._hold_key=None;self._hold_since=None;self._hold_fired=False
                 return Recognition(hand_ids=(stop.hand_id,),candidate='제어 대기 · V로 시작하세요')
@@ -58,15 +60,24 @@ class GestureRecognizer:
         if len(features)==1 and features[0].pose=='V' and not active:
             return self._hold(('V',features[0].hand_id),at,600,Gesture.START,'V · 시작 준비')
         if active and len(features)==1 and features[0].pose=='THUMB':
-            self.motion.reset();self.pair.reset();self.fist.reset()
+            self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
             return self._hold(('THUMB',features[0].hand_id),at,600,Gesture.THUMB,'엄지 · 북마크 준비')
         self._hold_key=None;self._hold_since=None;self._hold_fired=False
         if active and len(features)==2:
             self.motion.reset();self.fist.reset()
             gesture,progress,reason=self.pair.update(features,frame.hands,frame.image_width,frame.image_height,at)
+            clap,clap_progress,clap_reason=self.clap.update(frame.hands,frame.image_width,frame.image_height,at,ready)
+            if clap_reason and reason=='PINCH_RELEASE' and not any(self.pair.pinch.values()):
+                labels={'CLAP_APART':'박수 준비 · 두 손을 모았다가 벌리세요',
+                        'CLAP_CLOSING':'박수 인식 중 · 모은 뒤 다시 벌리세요',
+                        'CLAP_REOPEN':'두 손을 다시 벌리면 탭 닫기',
+                        'CLAP_CONFIRMED':'박수 확정 · 현재 탭 닫기',
+                        'CLAP_NOT_READY':'손을 펼쳐 동작 가능 상태를 기다리세요'}
+                neutral=clap_reason=='CLAP_APART' and all(f.pose=='OPEN' for f in features)
+                return Recognition(clap,tuple(f.hand_id for f in features),neutral,labels[clap_reason],clap_progress,clap_reason)
             labels={'L_FRAME':'양손 L · 캡처 준비','PINCH_BASELINE':'양손 집기 · 기준 잡기','PINCH_ZOOM':'양손을 벌리거나 모으세요','RELEASE_REQUIRED':'양손 집기를 풀어주세요'}
             return Recognition(gesture,tuple(f.hand_id for f in features),all(f.pose=='OPEN' for f in features),labels.get(reason,'두 손 인식 중'),progress,reason)
-        self.pair.reset()
+        self.pair.reset();self.clap.reset()
         if active and len(features)==1:
             gesture=self.fist.update(features[0],at,ready)
             if gesture:

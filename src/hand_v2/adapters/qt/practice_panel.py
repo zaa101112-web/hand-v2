@@ -15,7 +15,7 @@ class PracticePanel(QWidget):
         stop=QPushButton('연습 중단');stop.clicked.connect(lambda:runtime.stop('연습 중단'));row.addWidget(stop)
         self.tasks=QLabel();self.tasks.setWordWrap(True);v.addWidget(self.tasks)
         self.feedback=QLabel();self.feedback.setWordWrap(True);v.addWidget(self.feedback)
-        explanation=QLabel('V 0.6초 → 손 펼침 → 검지 좌우 쓸기 → 손 펼침 → 양손 집기 확대 → 숫자 3 0.35초.\n카메라가 없으면 아래 예시로 화면 흐름만 확인할 수 있습니다. 예시는 손 인식 검증으로 세지 않습니다.')
+        explanation=QLabel('V 0.6초 → 손 펼침 → 검지 좌우 쓸기 → 양손 엄지·검지 집기로 확대·축소 → 두 손 펼쳐 박수 → 숫자 3 0.35초.\n각 동작 전에 손을 펼쳐 동작 가능 상태를 확인하세요. 박수는 두 손을 모았다가 다시 벌립니다.\n카메라가 없으면 아래 예시로 화면 흐름만 확인할 수 있습니다. 예시는 손 인식 검증으로 세지 않습니다.')
         explanation.setWordWrap(True);v.addWidget(explanation)
         demo_row=QHBoxLayout();v.addLayout(demo_row);self.gestures=QComboBox()
         for g in Gesture:self.gestures.addItem(g.value+' '+g.name,g)
@@ -52,8 +52,9 @@ class PracticePanel(QWidget):
         p=self.runtime.practice_runtime
         if not p:return
         self.demo=True;p.controller.camera_connected(p.controller.state.camera_epoch)
-        now=p.clock.now_ms();g=self.gestures.currentData();s=p.controller.state
-        p.controller.handle(GestureEvent(p.ids.next_id('demo'),g,('demo-hand',),now,now,s.context_version,s.camera_epoch))
+        now=p.clock.now_ms();g=Gesture(self.gestures.currentData());s=p.controller.state
+        hands=('demo-left','demo-right') if g in (Gesture.ZOOM_IN,Gesture.ZOOM_OUT,Gesture.FRAME,Gesture.CLAP) else ('demo-hand',)
+        p.controller.handle(GestureEvent(p.ids.next_id('demo'),g,hands,now,now,s.context_version,s.camera_epoch))
         p.controller.flush_executor();self.refresh()
 
     def neutral(self):

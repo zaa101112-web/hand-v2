@@ -1,0 +1,166 @@
+FFFFFFFF...............F..F............................................. [ 80%]
+..................                                                       [100%]
+================================== FAILURES ===================================
+_________ test_open_approach_contact_reopen_emits_one_clap[False-33] __________
+
+interval = 33, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-50] __________
+
+interval = 50, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-66] __________
+
+interval = 66, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-90] __________
+
+interval = 90, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-33] __________
+
+interval = 33, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-50] __________
+
+interval = 50, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-66] __________
+
+interval = 66, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-90] __________
+
+interval = 90, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+_________________ test_pair_input_order_does_not_change_clap __________________
+
+    def test_pair_input_order_does_not_change_clap():
+        r=GestureRecognizer()
+>       assert events([r.process(replace(f,hands=tuple(reversed(f.hands))) if i%2 else f,True)
+                       for i,f in enumerate(clap_sequence())])==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:52: AssertionError
+_______ test_one_clap_sends_one_close_and_requires_release_and_cooldown _______
+
+    def test_one_clap_sends_one_close_and_requires_release_and_cooldown():
+        r,v=prepared();send(r,v,clap_sequence(1900))
+>       assert r.keyboard.sent_chords==[('CTRL','W')]
+E       AssertionError: assert [] == [('CTRL', 'W')]
+E         
+E         Right contains one more item: ('CTRL', 'W')
+E         Use -v to get more diff
+
+tests\integration\test_two_hand_commands.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-33]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-50]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-66]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-90]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-33]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-50]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-66]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-90]
+FAILED tests/unit/test_clap.py::test_pair_input_order_does_not_change_clap - ...
+FAILED tests/integration/test_two_hand_commands.py::test_one_clap_sends_one_close_and_requires_release_and_cooldown
+10 failed, 80 passed in 1.92s

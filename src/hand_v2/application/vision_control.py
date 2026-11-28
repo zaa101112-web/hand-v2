@@ -8,6 +8,7 @@ class VisionControl:
         self.context=None;self.epoch=None;self.last_frame=-1;self.last_at=-1
         self.last_recognition=None
         self.recognized_events=[]
+        self.target=None
 
     def accept(self,frame):
         core=self.controller;state=core.state;now=core.clock.now_ms()
@@ -19,6 +20,11 @@ class VisionControl:
         self.last_frame=frame.frame_id;self.last_at=frame.captured_at_ms
         if self.context!=state.context_version:
             self.recognizer.reset();self.context=state.context_version
+        if state.mode==Mode.BROWSER:
+            target=core.refresh_target().identity
+            if target!=self.target:
+                self.recognizer.reset();self.target=target
+            state=core.state
         # UI capture may start while WAITING; numeric-three must still cancel it.
         result=self.recognizer.process(frame,state.activation==Activation.ACTIVE or state.mode==Mode.CAPTURE,ready=state.ready)
         self.last_recognition=result

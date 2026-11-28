@@ -1,0 +1,32 @@
+[
+  {
+    "file": "docs/design.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  },
+  {
+    "file": "docs/implementation-plan.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  },
+  {
+    "file": "docs/user-guide.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  },
+  {
+    "file": "docs/progress.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  },
+  {
+    "file": "docs/validation/m10-qa.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  },
+  {
+    "file": "README.html",
+    "unique_ids": true,
+    "local_file_links_valid": true
+  }
+]

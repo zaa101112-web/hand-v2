@@ -7,6 +7,7 @@ _BROWSER = {
     Gesture.ZOOM_IN: Action.ZOOM_IN, Gesture.ZOOM_OUT: Action.ZOOM_OUT,
     Gesture.CIRCLE: Action.RELOAD, Gesture.THUMB: Action.BOOKMARK,
     Gesture.FIST_OPEN: Action.REOPEN_TAB,
+    Gesture.CLAP: Action.CLOSE_TAB,
 }
 _IMAGE = {
     Gesture.LEFT: Action.PREV_IMAGE, Gesture.RIGHT: Action.NEXT_IMAGE,
@@ -20,6 +21,7 @@ _CHORDS = {
     Action.ZOOM_IN: ("CTRL", "ADD"), Action.ZOOM_OUT: ("CTRL", "SUBTRACT"),
     Action.RELOAD: ("CTRL", "R"), Action.BOOKMARK: ("CTRL", "D"),
     Action.REOPEN_TAB: ("CTRL", "SHIFT", "T"),
+    Action.CLOSE_TAB: ("CTRL", "W"),
 }
 
 

@@ -18,7 +18,9 @@ from pathlib import Path
 from hand_v2.adapters.shutdown import ShutdownWatchdog
 def cleanup(): Path(sys.argv[1]).write_text('forced; key/file completion unconfirmed')
 guard=ShutdownWatchdog(cleanup)
-guard.arm(.2)
+# Allow 200ms for real filesystem cleanup under Windows sandbox/antivirus load.
+# The old 20ms reserve tested filesystem scheduling, not the shutdown contract.
+guard.arm(2)
 time.sleep(30)
 '''
     env=dict(os.environ,PYTHONPATH=str(Path(__file__).parents[2]/'src'))

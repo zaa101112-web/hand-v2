@@ -1,0 +1,72 @@
+{
+  "status": "FAIL",
+  "error": "QA frame delivery gap exceeded production 100ms tracking limit",
+  "checks": [
+    {
+      "task": "zoom_in",
+      "sent": 1,
+      "page": {
+        "name": "B",
+        "ratio": 1.6500000953674316,
+        "focused": true,
+        "visible": true,
+        "arm": false,
+        "received": 511528.921
+      },
+      "passed": true
+    },
+    {
+      "task": "zoom_out",
+      "sent": 2,
+      "page": {
+        "name": "B",
+        "ratio": 1.5,
+        "focused": true,
+        "visible": true,
+        "arm": false,
+        "received": 511531.031
+      },
+      "passed": true
+    }
+  ],
+  "trace": [
+    {
+      "at_ms": 610,
+      "gesture": "G01"
+    },
+    {
+      "at_ms": 1610,
+      "gesture": "G09"
+    },
+    {
+      "at_ms": 3750,
+      "gesture": "G10"
+    }
+  ],
+  "executions": [
+    {
+      "command_id": "command-000004",
+      "context_version": 0,
+      "completed_at_ms": 511527750,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    {
+      "command_id": "command-000006",
+      "context_version": 0,
+      "completed_at_ms": 511529906,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    }
+  ],
+  "source": "AUTHORED_LANDMARKS_PRODUCT_RECOGNIZER_REAL_CHROME",
+  "human_accuracy": "NOT_RUN",
+  "camera_tested": false,
+  "shutdown_ok": true,
+  "max_frame_gap_ms": 110,
+  "foreground_hwnd": 657772,
+  "unloaded": [],
+  "owned_keys": []
+}

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="90" time="1.682" timestamp="2026-11-27T19:25:34.083066+09:00" hostname="준식"><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[False-33]" time="0.016"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[False-50]" time="0.008"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[False-66]" time="0.006"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[False-90]" time="0.005"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[True-33]" time="0.012"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[True-50]" time="0.009"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[True-66]" time="0.006"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_open_approach_contact_reopen_emits_one_clap[True-90]" time="0.005"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+&gt;       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_clap_is_browser_only_ctrl_w" time="0.000" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[still_apart]" time="0.012" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[still_near]" time="0.011" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[prayer]" time="0.012" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[one_moves]" time="0.015" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[vertical]" time="0.012" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[fists]" time="0.010" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[pinch]" time="0.009" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[inactive]" time="0.006" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[not_ready]" time="0.008" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[loss]" time="0.008" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[changed_id]" time="0.009" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[gap]" time="0.008" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[no_reopen]" time="0.010" /><testcase classname="tests.unit.test_clap" name="test_non_claps_never_close_tabs[slow]" time="0.012" /><testcase classname="tests.unit.test_clap" name="test_pair_input_order_does_not_change_clap" time="0.008"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">def test_pair_input_order_does_not_change_clap():
+        r=GestureRecognizer()
+&gt;       assert events([r.process(replace(f,hands=tuple(reversed(f.hands))) if i%2 else f,True)
+                       for i,f in enumerate(clap_sequence())])==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:52: AssertionError</failure></testcase><testcase classname="tests.unit.test_clap" name="test_late_ready_cannot_authorize_existing_clap" time="0.010" /><testcase classname="tests.unit.test_clap" name="test_stopped_clap_is_not_resumed" time="0.007" /><testcase classname="tests.integration.test_two_hand_commands" name="test_one_clap_sends_one_close_and_requires_release_and_cooldown" time="0.108"><failure message="AssertionError: assert [] == [('CTRL', 'W')]&#10;  &#10;  Right contains one more item: ('CTRL', 'W')&#10;  Use -v to get more diff">def test_one_clap_sends_one_close_and_requires_release_and_cooldown():
+        r,v=prepared();send(r,v,clap_sequence(1900))
+&gt;       assert r.keyboard.sent_chords==[('CTRL','W')]
+E       AssertionError: assert [] == [('CTRL', 'W')]
+E         
+E         Right contains one more item: ('CTRL', 'W')
+E         Use -v to get more diff
+
+tests\integration\test_two_hand_commands.py:22: AssertionError</failure></testcase><testcase classname="tests.integration.test_two_hand_commands" name="test_two_hand_zoom_reaches_keyboard_without_closing_tab[0.7-chord0]" time="0.009" /><testcase classname="tests.integration.test_two_hand_commands" name="test_two_hand_zoom_reaches_keyboard_without_closing_tab[0.38-chord1]" time="0.009" /><testcase classname="tests.integration.test_two_hand_commands" name="test_switching_chrome_during_clap_discards_candidate" time="0.012" /><testcase classname="tests.integration.test_two_hand_commands" name="test_image_mode_clap_cannot_send_chrome_keys" time="0.012" /><testcase classname="tests.integration.test_two_hand_commands" name="test_close_tab_native_key_order_and_cleanup[False]" time="0.001" /><testcase classname="tests.integration.test_two_hand_commands" name="test_close_tab_native_key_order_and_cleanup[True]" time="0.001" /><testcase classname="tests.unit.test_extended_recognition" name="test_v_axis_swipes_emit_one_command[0.24-0-G05]" time="0.003" /><testcase classname="tests.unit.test_extended_recognition" name="test_v_axis_swipes_emit_one_command[-0.24-0-G06]" time="0.003" /><testcase classname="tests.unit.test_extended_recognition" name="test_v_axis_swipes_emit_one_command[0--0.24-G07]" time="0.003" /><testcase classname="tests.unit.test_extended_recognition" name="test_v_axis_swipes_emit_one_command[0-0.24-G08]" time="0.003" /><testcase classname="tests.unit.test_extended_recognition" name="test_v_axis_cannot_switch_and_diagonal_is_not_a_command" time="0.006" /><testcase classname="tests.unit.test_extended_recognition" name="test_thumb_hold_boundary_once[599-want0]" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_thumb_hold_boundary_once[600-want1]" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_thumb_hold_boundary_once[1200-want2]" time="0.003" /><testcase classname="tests.unit.test_extended_recognition" name="test_fist_open_requires_both_durations_and_never_stops" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_fist_open_invalid_sequences[short_fist]" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_fist_open_invalid_sequences[late_open]" time="0.004" /><testcase classname="tests.unit.test_extended_recognition" name="test_fist_open_invalid_sequences[hand_change]" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_fist_open_invalid_sequences[unknown]" time="0.002" /><testcase classname="tests.unit.test_extended_recognition" name="test_two_hand_zoom_baseline_confirmation_and_hold_once[0.7-G09]" time="0.011" /><testcase classname="tests.unit.test_extended_recognition" name="test_two_hand_zoom_baseline_confirmation_and_hold_once[0.38-G10]" time="0.011" /><testcase classname="tests.unit.test_extended_recognition" name="test_zoom_release_hysteresis_loss_and_id_change" time="0.006" /><testcase classname="tests.unit.test_extended_recognition" name="test_circle_both_directions_excludes_swipe[-1]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_circle_both_directions_excludes_swipe[1]" time="0.008" /><testcase classname="tests.unit.test_extended_recognition" name="test_circle_wrong_radius_or_open_path_is_rejected[0.02-360]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_circle_wrong_radius_or_open_path_is_rejected[0.28-360]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_circle_wrong_radius_or_open_path_is_rejected[0.1-250]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_opposed_l_frame_hold[799-want0]" time="0.006" /><testcase classname="tests.unit.test_extended_recognition" name="test_opposed_l_frame_hold[800-want1]" time="0.006" /><testcase classname="tests.unit.test_extended_recognition" name="test_opposed_l_frame_hold[1000-want2]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_two_v_or_parallel_l_do_not_capture[V-True]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_two_v_or_parallel_l_do_not_capture[L-False]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_stop_preempts_two_hand_candidate" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[0]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[45]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[90]" time="0.008" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[135]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[180]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[225]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[270]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_wide_circle_initial_arc_never_emits_swipe[315]" time="0.007" /><testcase classname="tests.unit.test_extended_recognition" name="test_three_interrupts_waiting_v_hold" time="0.001" /><testcase classname="tests.unit.test_extended_recognition" name="test_short_fists_cannot_accumulate_across_open_pose" time="0.002" /><testcase classname="tests.unit.test_vision_control" name="test_landmarks_start_rearm_swipe_and_stop_reach_controller" time="0.006" /><testcase classname="tests.unit.test_vision_control" name="test_loss_is_not_stop_and_reacquired_command_needs_release" time="0.006" /><testcase classname="tests.unit.test_vision_control" name="test_stale_epoch_or_frame_cannot_affect_activation" time="0.002" /><testcase classname="tests.unit.test_vision_control" name="test_camera_recovery_does_not_clear_unrelated_fault_or_auto_activate" time="0.002" /><testcase classname="tests.unit.test_vision_control" name="test_fist_reposition_after_swipe_cannot_rearm_forward_command" time="0.009" /><testcase classname="tests.unit.test_vision_control" name="test_fist_open_during_rearm_does_not_restore_an_unrelated_tab" time="0.009" /><testcase classname="tests.unit.test_vision_control" name="test_fist_open_from_ready_still_restores_tab_once" time="0.006" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-40]" time="0.010" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-49]" time="0.025" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-60]" time="0.010" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-64]" time="0.009" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-66]" time="0.009" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[False-90]" time="0.008" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-40]" time="0.008" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-49]" time="0.008" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-60]" time="0.008" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-64]" time="0.007" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-66]" time="0.007" /><testcase classname="tests.unit.test_vision_control" name="test_rearm_timer_cannot_make_an_in_progress_fist_open_eligible[True-90]" time="0.008" /><testcase classname="tests.unit.test_vision_control" name="test_three_prepared_swipes_reach_keyboard_after_explicit_open_release" time="0.065" /></testsuite></testsuites>

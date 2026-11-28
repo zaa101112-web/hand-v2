@@ -271,7 +271,7 @@ class Controller:
         self._command_times[cmd.command_id]=(now,event.captured_at_ms)
         self.events.record('gesture',event_id=event.event_id,command_id=cmd.command_id,context=event.context_version,
                            epoch=event.camera_epoch,gesture=event.gesture,action=action,target=target,at_ms=now)
-        self._cooldown_until = now + (1500 if action in (Action.BOOKMARK, Action.CAPTURE) else 600)
+        self._cooldown_until = now + (1500 if action in (Action.BOOKMARK, Action.CAPTURE, Action.CLOSE_TAB) else 600)
         self._reset_neutral()
         self._set(ready=False)
         return cmd

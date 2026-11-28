@@ -45,6 +45,7 @@ class Gesture(StrEnum):
     THUMB = "G12"
     FIST_OPEN = "G13"
     FRAME = "G14"
+    CLAP = "G15"
 
 
 class Action(StrEnum):
@@ -61,6 +62,7 @@ class Action(StrEnum):
     RELOAD = "RELOAD"
     BOOKMARK = "OPEN_BOOKMARK_DIALOG"
     REOPEN_TAB = "REOPEN_TAB"
+    CLOSE_TAB = "CLOSE_TAB"
     PREV_IMAGE = "PREV_IMAGE"
     NEXT_IMAGE = "NEXT_IMAGE"
     FIT_IMAGE = "FIT_IMAGE"
