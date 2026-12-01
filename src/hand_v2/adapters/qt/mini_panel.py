@@ -274,7 +274,7 @@ class MiniPanel(QWidget):
         self.status.setText('HAND · '+control_status(state)+
                             (' · '+', '.join(sorted(state.blocked_reasons)) if state.blocked_reasons else ''))
         self.candidate.setText(state.last_candidate)
-        self.continue_button.setEnabled(state.confirmation_pending)
+        self.continue_button.setEnabled(state.confirmation_pending and state.snipping_stage!='REQUESTED')
         if state.last_execution:
             self.last.setText('최근 실행: '+state.last_execution.status.value+' · '+state.last_execution.reason)
 

@@ -5,8 +5,12 @@ def control_status(state):
     if state.activation!=Activation.ACTIVE:return '제어 대기 · V로 시작하세요'
     if state.blocked_reasons or state.release_pending:return '제어 보류 · 상태를 확인하세요'
     if state.confirmation_pending:
-        return ('캡처를 마치고 계속을 누르세요' if state.confirmation_reason=='SNIPPING_TOOL'
-                else '확인 창을 닫고 계속을 누르세요')
+        if state.confirmation_reason=='SNIPPING_TOOL':
+            return {'REARM':'캡처 도구에서 손을 펼쳐 준비하세요',
+                    'READY':'V 좌우 쓸기 · 전체 화면 캡처 가능',
+                    'REQUESTED':'전체 화면 캡처 요청 중',
+                    'DONE':'캡처 요청 완료 · 확인 후 계속을 누르세요'}.get(state.snipping_stage,'캡처를 마치고 계속을 누르세요')
+        return '확인 창을 닫고 계속을 누르세요'
     if state.dialog_lock:return '열린 창에서 작업을 마쳐주세요'
     if state.burst_remaining:
         return f'연속 {state.burst_remaining}회 남음 · '+('동작 가능' if state.ready else '잠깐 멈춰 준비')

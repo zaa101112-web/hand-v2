@@ -10,6 +10,7 @@ class VisionControl:
         self.recognized_events=[]
         self.target=None
         self.diagnostic_key=None;self.diagnostic_at=None
+        self.snipping_stage=''
 
     def accept(self,frame):
         self.controller.expire_burst()
@@ -27,9 +28,11 @@ class VisionControl:
             if target!=self.target:
                 self.recognizer.reset();self.target=target
             state=core.state
+        if self.snipping_stage!=state.snipping_stage:
+            self.recognizer.reset();self.snipping_stage=state.snipping_stage
         # UI capture may start while WAITING; numeric-three must still cancel it.
         result=self.recognizer.process(frame,state.activation==Activation.ACTIVE or state.mode==Mode.CAPTURE,
-                                       ready=state.ready,continuous=state.burst_remaining>0)
+                                       ready=state.ready or state.snipping_stage=='READY',continuous=state.burst_remaining>0)
         self.last_recognition=result
         diagnostic=(result.reason or 'POSE', 'WAITING' if state.activation!=Activation.ACTIVE
                     else 'READY' if state.ready else 'REARM')

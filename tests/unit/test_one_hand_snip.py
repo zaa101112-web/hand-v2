@@ -128,7 +128,7 @@ def test_fixed_windows_launcher_requests_overlay_without_keyboard_or_shell_comma
     from hand_v2.adapters.windows.snipping import WindowsSnippingTool
     requests=[]
     WindowsSnippingTool(startfile=requests.append).open_overlay()
-    assert requests==['ms-screenclip:']
+    assert requests==['ms-screensketch:']
 
 
 def test_landmarks_to_launcher_pending_stop_and_practice_isolation():

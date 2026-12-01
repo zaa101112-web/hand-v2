@@ -381,13 +381,17 @@ class MainWindow(QMainWindow):
             result=state.last_execution
             titles={Status.SENT:"가상 전송 기록",Status.APPLIED:"앱 내부 적용",Status.BLOCKED:"실행 보류",Status.FAILED:"입력 실패",Status.CANCELLED:"취소"}
             if state.execution_mode==ExecutionMode.REAL:titles[Status.SENT]='OS 키 전송 완료'
-            if result.reason.startswith('SNIPPING_TOOL_'):
+            if result.reason.startswith(('SNIPPING_TOOL_','SNIPPING_CAPTURE_','SNIPPING_FULLSCREEN_')):
                 titles[Status.SENT]='Windows 캡처 실행 요청'
                 titles[Status.FAILED]='캡처 도구 실행 실패'
             self.command_label.setText(titles[result.status])
             reasons={"SIMULATED":"실제 키 입력을 보내지 않은 시뮬레이션입니다.","WAITING":"V로 먼저 시작하세요.","REARM_REQUIRED":"손을 펼쳐 ‘동작 가능’이 되면 다시 쓸어주세요.","TARGET_NOT_CHROME":"Chrome 창을 선택하세요.","TARGET_CHANGED":"대상 창이 바뀌어 전송하지 않았습니다.","NOT_IMPLEMENTED":"이 기능은 아직 구현 중입니다.","INPUT_BLOCKED":"입력 보류 중입니다. 상태를 확인하세요.","DUPLICATE":"같은 동작을 중복 실행하지 않았습니다."}
             reasons.update({'OS_INPUT_SENT':'OS에 키 입력을 전송했습니다. 페이지 동작까지 확인한 결과는 아닙니다.',
-                            'SNIPPING_TOOL_REQUESTED':'Windows 캡처에서 영역을 선택하세요. 완료 또는 Esc 취소 후 작은 상태창의 계속을 누르세요. 저장 완료를 확인한 결과는 아닙니다.',
+                            'SNIPPING_TOOL_REQUESTED':'캡처 도구에서 손을 펼쳐 준비한 뒤 V로 좌우를 쓸면 전체 화면을 한 번 캡처합니다. 직접 영역을 선택할 수도 있습니다.',
+                            'SNIPPING_FULLSCREEN_REQUESTED':'전체 화면 캡처를 Windows에 요청했습니다. 결과 확인 후 계속을 누르세요. 파일 저장 완료를 확인한 표시는 아닙니다.',
+                            'SNIPPING_CAPTURE_FAILED':'전체 화면 캡처를 요청하지 못했습니다. 캡처 도구를 앞에 두고 손을 펼쳐 다시 시도하세요.',
+                            'SNIPPING_CAPTURE_UNAVAILABLE':'현재는 캡처할 수 없습니다. 캡처 도구를 다시 열어 준비하세요.',
+                            'TARGET_NOT_SNIPPING_TOOL':'Windows 캡처 도구가 앞에 있을 때만 전체 화면을 캡처합니다. Chrome 탭 이동은 보내지 않았습니다.',
                             'SNIPPING_TOOL_FAILED':'Windows 캡처 도구를 열지 못했습니다. 설치 상태를 확인한 뒤 손을 펼쳐 다시 시도하세요.',
                             'SNIPPING_TOOL_UNAVAILABLE':'연습·재생에서는 Windows 캡처를 열지 않습니다. 진행 중인 작업이 있으면 먼저 마쳐주세요.',
                             'IMAGE_APPLIED':'이미지에 동작을 적용했습니다.',

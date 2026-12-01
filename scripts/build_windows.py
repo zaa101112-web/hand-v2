@@ -31,6 +31,9 @@ cmd=[sys.executable,'-m','PyInstaller','--onedir','--windowed','--clean','--name
      '--add-data',str(ROOT/'config')+':config','--collect-all','mediapipe','--collect-all','cv2',
      '--hidden-import','mss','--hidden-import','numpy',str(ROOT/'run.py')]
 started=time.monotonic()
+from comtypes.client import GetModule
+GetModule('UIAutomationCore.dll')
+cmd.insert(-1,'--collect-all=comtypes')
 source_files=sorted(set(ROOT.glob('src/**/*.py'))|set(ROOT.glob('config/*.json'))|{ROOT/'run.py',ROOT/'requirements-lock.txt'})
 source_before={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
 log=ROOT/f'docs/validation/{label}-build.log'

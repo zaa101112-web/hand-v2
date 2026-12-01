@@ -29,11 +29,12 @@ class UiPort(Protocol):
 
 
 class AppActionPort(Protocol):
-    def execute(self, command: Command) -> Result: ...
+    def execute(self, command: Command) -> Result | None: ...
 
 
 class SnippingToolPort(Protocol):
     def open_overlay(self) -> None: ...
+    def submit_fullscreen(self, command: Command) -> Result | None: ...
 
 
 class EventSink:

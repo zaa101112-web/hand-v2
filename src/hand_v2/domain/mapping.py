@@ -46,4 +46,5 @@ def chord_for(action):
 
 
 def target_for(mode, action):
+    if action==Action.SNIP_FULLSCREEN:return 'SNIPPING_TOOL'
     return "CHROME" if mode == Mode.BROWSER and action not in (Action.ACTIVATE, Action.START_BURST, Action.STOP, Action.CAPTURE, Action.OPEN_SNIPPING_TOOL) else "APP"
