@@ -38,9 +38,12 @@ class VisionControl:
                                frame_id=frame.frame_id,epoch=frame.camera_epoch,at_ms=now)
             self.diagnostic_key=diagnostic;self.diagnostic_at=now
         if not frame.hands:
-            core.hands_lost();return True
+            core.hands_lost(brief=True);return True
         core.show_candidate(result.candidate,tuple(h.hand_id for h in frame.hands))
-        core.neutral(result.neutral or (state.burst_remaining>0 and result.prepared))
+        if state.burst_remaining and result.prepared_ms>=180:
+            core.prepare_continuous()
+        else:
+            core.neutral(result.neutral or (state.burst_remaining>0 and result.prepared))
         if result.gesture:
             event=GestureEvent(core.ids.next_id('gesture'),result.gesture,result.hand_ids,
                                frame.captured_at_ms,now,state.context_version,frame.camera_epoch)

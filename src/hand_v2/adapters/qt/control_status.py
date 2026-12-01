@@ -9,5 +9,8 @@ def control_status(state):
     if state.burst_remaining:
         return f'연속 {state.burst_remaining}회 남음 · '+('동작 가능' if state.ready else '잠깐 멈춰 준비')
     if state.ready:return '제어 중 · 동작 가능'
-    if state.burst_end_reason:return '연속 종료 · 손을 펼쳐 일반 동작 준비'
+    if state.burst_end_reason:
+        reason={'TIMEOUT':'12초간 동작 없음','HANDS_LOST':'손 추적 끊김','FINISHED':'3회 또는 단일 동작 완료',
+                'TARGET_CHANGED':'대상 창 변경','INPUT_RESULT':'입력 중단','CONTEXT':'상태 변경'}.get(state.burst_end_reason,'종료')
+        return f'연속 종료 ({reason}) · 손을 펼쳐 일반 동작 준비'
     return '제어 중 · 손을 펼쳐 준비하세요'

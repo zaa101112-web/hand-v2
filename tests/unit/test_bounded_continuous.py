@@ -93,7 +93,7 @@ def test_session_is_cancelled_at_context_boundaries(change):
     r,v=rig();start(r,v);c=r.controller
     if change=='stop':feed(r,v,'THREE',2550,2900)
     elif change=='lost':
-        send(r,v,[replace(sample_frame(2550),hands=())])
+        send(r,v,[replace(sample_frame(t),hands=()) for t in range(2550,2801,50)])
     elif change=='target':r.foreground.set_chrome(99);c.refresh_target()
     elif change=='mode':c.set_mode(Mode.IMAGE)
     elif change=='dialog':c.set_dialog_lock(True)

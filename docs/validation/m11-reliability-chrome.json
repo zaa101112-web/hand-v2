@@ -1,0 +1,153 @@
+{
+  "source": "AUTHORED_LANDMARKS_PRODUCTION_RECOGNIZER_REAL_CHROME",
+  "status": "PASS",
+  "error": null,
+  "checks": [
+    {
+      "case": 1,
+      "direction": "BACK",
+      "pause_ms": 450,
+      "expected_step": 19,
+      "expected_events": 1,
+      "actual_step": 19,
+      "actual_events": 1,
+      "sent_commands": 1,
+      "status": "PASS"
+    },
+    {
+      "case": 2,
+      "direction": "FORWARD",
+      "pause_ms": 450,
+      "expected_step": 20,
+      "expected_events": 2,
+      "actual_step": 20,
+      "actual_events": 2,
+      "sent_commands": 2,
+      "status": "PASS"
+    },
+    {
+      "case": 3,
+      "direction": "BACK",
+      "pause_ms": 450,
+      "expected_step": 19,
+      "expected_events": 3,
+      "actual_step": 19,
+      "actual_events": 3,
+      "sent_commands": 3,
+      "status": "PASS"
+    },
+    {
+      "case": 4,
+      "direction": "FORWARD",
+      "pause_ms": 450,
+      "expected_step": 19,
+      "expected_events": 3,
+      "actual_step": 19,
+      "actual_events": 3,
+      "sent_commands": 3,
+      "status": "PASS"
+    }
+  ],
+  "history": [
+    {
+      "at_utc": "2026-12-01T02:25:46.809149+00:00",
+      "step": 20,
+      "event": "load"
+    },
+    {
+      "at_utc": "2026-12-01T02:26:09.076165+00:00",
+      "step": 20,
+      "event": "load"
+    },
+    {
+      "at_utc": "2026-12-01T02:26:20.881908+00:00",
+      "step": 19,
+      "event": "popstate"
+    },
+    {
+      "at_utc": "2026-12-01T02:26:22.208422+00:00",
+      "step": 20,
+      "event": "popstate"
+    },
+    {
+      "at_utc": "2026-12-01T02:26:23.465320+00:00",
+      "step": 19,
+      "event": "popstate"
+    }
+  ],
+  "executions": [
+    {
+      "command_id": "command-000004",
+      "context_version": 0,
+      "completed_at_ms": 798214437,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    {
+      "command_id": "command-000006",
+      "context_version": 0,
+      "completed_at_ms": 798215781,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    {
+      "command_id": "command-000008",
+      "context_version": 0,
+      "completed_at_ms": 798217031,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    }
+  ],
+  "frames": 649,
+  "max_frame_gap_ms": 110,
+  "camera_tested": false,
+  "human_accuracy_evaluated": false,
+  "scenario": "reliability",
+  "initial_preparation_ms": 9500,
+  "endpoint_jitter_normalized": 0.009,
+  "tracking_dropout_ms": 75,
+  "foreground_hwnd": 6949338,
+  "state": {
+    "revision": 674,
+    "context_version": 1,
+    "mode": "BROWSER",
+    "phase": "RUNNING",
+    "activation": "WAITING",
+    "ready": false,
+    "execution_mode": "WINDOWS_REAL",
+    "camera_status": "DISCONNECTED",
+    "camera_epoch": 0,
+    "blocked_reasons": [],
+    "confirmation_pending": false,
+    "release_pending": false,
+    "keyboard_state": {
+      "revision": 6,
+      "observed_at_ms": 798218984,
+      "owned_keys": [],
+      "release_status": "CONFIRMED",
+      "release_request_id": "release-000009"
+    },
+    "dialog_lock": false,
+    "last_stop_reason": "Autonomous QA complete",
+    "last_stop_at_ms": 798218984,
+    "last_candidate": "검지를 좌우로 쓸거나 원을 그리세요",
+    "last_execution": {
+      "command_id": "command-000008",
+      "context_version": 0,
+      "completed_at_ms": 798217031,
+      "status": "SENT",
+      "reason": "OS_INPUT_SENT",
+      "detail": "accepted=4/4; page effect unverified"
+    },
+    "visible_hand_ids": [
+      "h1"
+    ],
+    "burst_remaining": 0,
+    "burst_deadline_ms": 0,
+    "burst_end_reason": "FINISHED"
+  },
+  "owned_keys": []
+}

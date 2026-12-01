@@ -25,15 +25,15 @@ class MotionRecognizer:
         previous=self.path[-1][1] if self.path else None
         self.path.append((at,point));self.path=self.path[-256:]
         if continuous and not ready:
-            settled=self._settled(at,width,height)
+            settled=self._settled(at,width,height,tolerance=.02)
             self.waiting=True
             return None,0,'MOTION_READY' if settled else 'PAUSE_REQUIRED'
         if self.waiting:
-            self.waiting=False;self.fired=False;self.since=None;self.path=[(at,point)]
+            self.waiting=False;self.fired=False;self.since=None
             self.anchor=point;self.anchor_at=at;self.direction_anchor=point
             self.initial_direction=None;self.curved=False;self.curve_reason='';self.axis=None
             return None,0,'MOTION_READY'
-        if continuous and self.fired and self._settled(at,width,height):
+        if continuous and self.fired and self._settled(at,width,height,tolerance=.02):
             self.fired=False;self.since=None;self.path=[(at,point)]
             self.anchor=point;self.anchor_at=at;self.direction_anchor=point
             self.initial_direction=None;self.curved=False;self.curve_reason='';self.axis=None
@@ -56,11 +56,18 @@ class MotionRecognizer:
             # Start the motion clock after actual displacement, not when the
             # user first forms the pose. Stationary samples refresh its anchor.
             if distance(point,self.anchor)<.02:
-                if previous is not None and distance(point,previous)<.002:
-                    self.anchor=point;self.anchor_at=at;self.path=[(at,point)]
+                stable=self._settled(at,width,height,tolerance=.02) if continuous else (
+                    previous is not None and distance(point,previous)<.002)
+                if stable:
+                    self.anchor=point;self.anchor_at=at
+                    if not continuous:self.path=[(at,point)]
                     self.direction_anchor=point
                 return None,0,'MOTION_READY'
             self.since=self.anchor_at
+            if continuous:
+                # Preparation jitter belongs to the pause, not the new path's
+                # straightness/circle test. Retain every point after its anchor.
+                self.path=[entry for entry in self.path if entry[0]>=self.anchor_at]
         elapsed=at-self.since
         start=self.path[0][1];dx,dy=point[0]-start[0],point[1]-start[1]
         length=sum(distance(a[1],b[1]) for a,b in zip(self.path,self.path[1:]))
@@ -95,7 +102,7 @@ class MotionRecognizer:
             self.fired=True;return Gesture.CIRCLE,1,'CONFIRMED'
         return None,min(1,max(abs(dx),abs(dy))/self.swipe_distance),'CIRCLE_CANDIDATE' if self.curved else 'MOTION_IN_PROGRESS'
 
-    def _settled(self,at,width,height):
+    def _settled(self,at,width,height,tolerance=.008):
         # Bound total excursion, not each frame's velocity: a slow continuous
         # movement or a circle must not be mistaken for a stationary pause.
         recent=[]
@@ -104,7 +111,7 @@ class MotionRecognizer:
             if at-timestamp>=180:
                 span_x=max(p[0] for p in recent)-min(p[0] for p in recent)
                 span_y=max(p[1] for p in recent)-min(p[1] for p in recent)
-                return math.hypot(span_x,span_y)<=.008*min(width,height)
+                return math.hypot(span_x,span_y)<=tolerance*min(width,height)
         return False
 
     def _circle(self,width,height):

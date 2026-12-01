@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-01 M11 R2 후속: 최신 기준은 `docs/design.html#continuous-reliability` ADR-21/V2-T46이다. 연속 준비 이중 대기를 제거하고 준비 흔들림과 새 경로를 분리한다. 쿨다운 600ms/최대 3회는 유지, 12초 무동작 시효를 승인마다 갱신, 일시 유실은 즉시 준비를 폐기하되 250ms 미만 횟수 보존. 전체 557개 통과, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과 PASS, 새 EXE 카메라 279프레임/29.76fps/오류 0/정상 종료. 최신 실행 파일과 QA는 `docs/validation/m11-reliability.json` 및 `m11-reliability-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이며 새 5 MD 완료가 아니다. 아래는 이전 기록이다.
+
 2026-12-01 M11 후보 검증: 최신 기준은 `docs/design.html#bounded-continuous` ADR-20/V2-T45 및 계획 M11 D51–D55이다. 팀원 디자인을 현재 M10/R4 기능과 합치며 한 손 주먹 1.5초로 최대 3회/12초 연속 세션을 추가한다. 기본 V 시작과 OPEN 재무장, 두 주먹/양손 OK 보정은 유지한다. 전체 531개, 최종 UI 25개, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과, 새 EXE 카메라 299프레임/29.26fps/오류 0를 확인했다. 최신 실행 파일·QA는 `docs/validation/m11.json`과 `m11-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이다. 아래는 이전 체크포인트다.
 
 2026-11-28 G15 준비 거리 추가 수정: `docs/design.html#fist-image-distance` ADR-19/V2-T44가 최신 기준이다. 탭 닫기의 2D 중심 이동은 2D 손바닥 크기로 정규화하고, READY가 아닌 두 주먹에는 자세 해제 안내를 우선한다. 손가락 각도/OK 집기는 3D 유지. 전체 471개 통과. 최신 빌드/실기/실손 상태는 `docs/validation/m10-fist-image.json` 및 `m10-fist-image-qa.html`을 따른다. M10 후속이며 추가 5 MD 완료가 아니다. 아래는 이전 수정 기록이다.

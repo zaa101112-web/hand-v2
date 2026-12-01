@@ -1,0 +1,18 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_ui_ticks_do_not_shorten_the_explicit_dropout_grace ___________
+
+    def test_ui_ticks_do_not_shorten_the_explicit_dropout_grace():
+        r,v=rig();start(r,v)
+        send(r,v,[replace(sample_frame(2550),hands=())])
+        r.scheduler.advance_to(2799);r.controller.tick()
+>       assert r.controller.state.burst_remaining==3 and not r.controller.state.ready
+E       AssertionError: assert (0 == 3)
+E        +  where 0 = AppState(revision=46, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�� ����', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST').burst_remaining
+E        +    where AppState(revision=46, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�� ����', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST') = <hand_v2.application.controller.Controller object at 0x00000153AFE222D0>.state
+E        +      where <hand_v2.application.controller.Controller object at 0x00000153AFE222D0> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x00000153AFE222D0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x00000153AFE22300>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_continuous_reliability.py::test_ui_ticks_do_not_shorten_the_explicit_dropout_grace
+1 failed in 0.99s

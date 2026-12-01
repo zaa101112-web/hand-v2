@@ -28,3 +28,10 @@ def test_practice_long_fist_example_does_not_start_real_control(qtbot):
     assert r.practice_runtime.controller.state.burst_remaining==3
     assert r.controller.state.burst_remaining==0
     assert not r.keyboard.sent_chords
+
+
+def test_main_and_mini_explain_idle_timeout(qtbot):
+    r=build_runtime(clock=ManualClock(1000));w=MainWindow(r);qtbot.addWidget(w)
+    r.controller.start_burst();r.controller.cancel_burst('TIMEOUT')
+    assert '12초간 동작 없음' in w.state_label.text()
+    assert '12초간 동작 없음' in w.mini_panel.status.text()

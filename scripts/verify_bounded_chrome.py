@@ -9,6 +9,7 @@ from dataclasses import asdict,replace
 from datetime import datetime,timezone
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 import secrets
 import sys
@@ -24,6 +25,7 @@ def main():
     parser.add_argument('--ack-real-input',action='store_true',required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--session',type=Path,required=True)
+    parser.add_argument('--scenario',choices=('baseline','reliability'),default='baseline')
     args=parser.parse_args()
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
@@ -38,25 +40,29 @@ def main():
     status='WAITING_FOR_QA_PAGE';error=None;initial_hwnd=None;started=None;cursor=0
     plan=[];at=0;expected_step=20
 
-    def hold(pose,duration,dx=0,dy=0):
+    def hold(pose,duration,dx=0,dy=0,jitter=False):
         nonlocal at
         for _ in range(duration//25):
-            plan.append((at,'frame',(pose,dx,dy)));at+=25
+            noise=.009*math.sin(at*math.pi/200) if jitter else 0
+            plan.append((at,'frame',(pose,dx+noise,dy)));at+=25
 
     # Explicit long fist starts a maximum-three session. Four distinct swipes
     # follow without OPEN; the fourth must not navigate. Authored geometry.
     hold('FIST',1650)
+    reliability=args.scenario=='reliability'
+    if reliability:hold('INDEX',9500,jitter=True)
     position=0
     for case in range(4):
         direction=1 if case%2==0 else -1
-        hold('INDEX',400,dx=position)
+        hold('INDEX',250 if reliability else 400,dx=position,jitter=reliability)
         for t in range(25,551,25):
             plan.append((at,'frame',('INDEX',position+direction*.25*t/500,0)));at+=25
         position+=direction*.275
-        hold('INDEX',700,dx=position)
+        hold('INDEX',450 if reliability else 700,dx=position,jitter=reliability)
         if case<3:expected_step-=direction
         plan.append((at,'check',{'case':case+1,'direction':'BACK' if direction==1 else 'FORWARD',
-            'pause_ms':700,'expected_step':expected_step,'expected_events':min(case+1,3)}));at+=25
+            'pause_ms':450 if reliability else 700,'expected_step':expected_step,'expected_events':min(case+1,3)}));at+=25
+        if reliability and case==0:hold('NONE',75)
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -95,6 +101,8 @@ addEventListener('popstate',()=>report('popstate'));setInterval(()=>report('hear
         args.output.write_text(json.dumps({'source':'AUTHORED_LANDMARKS_PRODUCTION_RECOGNIZER_REAL_CHROME',
             'status':status,'error':error,'checks':checks,'history':history,'executions':list(executions.values()),
             'frames':frames,'max_frame_gap_ms':max_gap,'camera_tested':False,'human_accuracy_evaluated':False,
+            'scenario':args.scenario,'initial_preparation_ms':9500 if reliability else 0,
+            'endpoint_jitter_normalized':.009 if reliability else 0,'tracking_dropout_ms':75 if reliability else 0,
             'foreground_hwnd':initial_hwnd,'state':asdict(runtime.controller.state),'owned_keys':list(runtime.controller.state.keyboard_state.owned_keys)},ensure_ascii=False,indent=2,
             default=lambda value:sorted(value) if isinstance(value,frozenset) else str(value)),encoding='utf-8')
     def finish(new_status,why=None):
@@ -129,8 +137,9 @@ addEventListener('popstate',()=>report('popstate'));setInterval(()=>report('hear
             if not ok:finish('FAIL','Browser effect or unexpected extra navigation')
             return
         pose,dx,dy=data
-        frame=sample_frame(now,pose,dx,epoch=runtime.controller.state.camera_epoch)
+        frame=sample_frame(now,'INDEX' if pose=='NONE' else pose,dx,epoch=runtime.controller.state.camera_epoch)
         hand=frame.hands[0];frame=replace(frame,hands=(replace(hand,landmarks=tuple(replace(p,y=p.y+dy) for p in hand.landmarks)),))
+        if pose=='NONE':frame=replace(frame,hands=())
         if last_frame is not None:max_gap=max(max_gap,now-last_frame)
         last_frame=now;frames+=1;runtime.vision.accept(frame);runtime.controller.flush_executor()
     def guarded_pump():

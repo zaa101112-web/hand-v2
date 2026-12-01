@@ -30,12 +30,14 @@ class Controller:
         self._release_revision = 0
         self._target_identity = None
         self._candidate_at = None
+        self._hands_lost_since = None
         self._publish()
 
     def _publish(self):
         self.ui.render_state(self.state)
 
     def _set(self, **changes):
+        previous_remaining=self.state.burst_remaining
         if self.state.burst_remaining and (
                 changes.get('context_version',self.state.context_version)!=self.state.context_version
                 or changes.get('activation')==Activation.WAITING
@@ -43,6 +45,12 @@ class Controller:
                 or changes.get('blocked_reasons')):
             changes.update(burst_remaining=0,burst_deadline_ms=0,burst_end_reason='CONTEXT')
         self.state = replace(self.state, revision=self.state.revision+1, **changes)
+        if previous_remaining!=self.state.burst_remaining:
+            self.events.record('burst',status='STARTED' if not previous_remaining else
+                               'PROGRESS' if self.state.burst_remaining else 'ENDED',
+                               reason=self.state.burst_end_reason or 'APPROVED',
+                               remaining=self.state.burst_remaining,deadline_ms=self.state.burst_deadline_ms,
+                               context=self.state.context_version,at_ms=self.clock.now_ms())
         self._publish()
 
     def start_burst(self):
@@ -135,6 +143,19 @@ class Controller:
         if self.clock.now_ms() < deadline:
             self._neutral_timer = self.scheduler.call_at(deadline, self._try_ready)
             return
+        self._allow_ready()
+
+    def prepare_continuous(self):
+        """Credit a fresh, already measured 180ms pause without counting it twice.
+
+        Do not schedule future readiness: movement during cooldown must be
+        discarded, and a current stable sample is required at/after its end.
+        """
+        self._reset_neutral()
+        if self.state.burst_remaining and self.clock.now_ms()>=self._cooldown_until:
+            self._allow_ready()
+
+    def _allow_ready(self):
         if (self.state.phase == "RUNNING" and self.state.activation == Activation.ACTIVE
                 and not self.state.blocked_reasons and not self.state.release_pending
                 and not self.state.confirmation_pending and not self.state.dialog_lock):
@@ -202,12 +223,15 @@ class Controller:
         self._clear_queue('CAPTURE_CLOSED')
         self.request_release()
 
-    def hands_lost(self):
-        self.cancel_burst('HANDS_LOST')
+    def hands_lost(self,brief=False):
+        if self._hands_lost_since is None:self._hands_lost_since=self.clock.now_ms()
+        if not brief or self.clock.now_ms()-self._hands_lost_since>=250:
+            self.cancel_burst('HANDS_LOST')
         self._reset_neutral()
         self._set(ready=False, visible_hand_ids=(), last_candidate="손 없음")
 
     def show_candidate(self, text, hands=()):
+        self._hands_lost_since=None
         self._candidate_at = self.clock.now_ms()
         self._set(last_candidate=text, visible_hand_ids=hands)
 
@@ -224,7 +248,10 @@ class Controller:
     def tick(self):
         self.expire_burst()
         self.refresh_target()
-        if self._candidate_at is not None and self.clock.now_ms()-self._candidate_at > 250:
+        if self._hands_lost_since is not None and self.clock.now_ms()-self._hands_lost_since>=250:
+            self.hands_lost()
+        if (self._hands_lost_since is None and self._candidate_at is not None
+                and self.clock.now_ms()-self._candidate_at > 250):
             self._candidate_at = None
             self.hands_lost()
         cutoff = self.clock.now_ms()-60_000
@@ -309,7 +336,7 @@ class Controller:
         if remaining:
             remaining=remaining-1 if action in CONTINUOUS_ACTIONS else 0
             self._set(ready=False,burst_remaining=remaining,
-                      burst_deadline_ms=self.state.burst_deadline_ms if remaining else 0,
+                      burst_deadline_ms=now+12000 if remaining else 0,
                       burst_end_reason='' if remaining else 'FINISHED')
         else:self._set(ready=False)
         return cmd

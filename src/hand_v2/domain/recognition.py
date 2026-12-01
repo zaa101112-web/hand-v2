@@ -16,6 +16,8 @@ class Recognition:
     progress: float = 0.0
     reason: str = ''
     prepared: bool = False
+    # A measured motion pause, unlike a newly observed OPEN/OK pose.
+    prepared_ms: int = 0
 
 
 class GestureRecognizer:
@@ -122,7 +124,9 @@ class GestureRecognizer:
                 if reason=='MOTION_TOO_SLOW':label='손을 펼친 뒤 조금 더 빠르게 쓸어주세요'
                 if reason=='RELEASE_REQUIRED':label='자세를 풀고 다시 동작하세요'
                 if continuous and reason in ('RELEASE_REQUIRED','PAUSE_REQUIRED'):label='동작 끝에서 잠깐 멈춰 다음 동작을 준비하세요'
-                return Recognition(gesture,(features[0].hand_id,),False,label,progress,reason,continuous and reason=='MOTION_READY')
+                prepared=continuous and reason=='MOTION_READY'
+                return Recognition(gesture,(features[0].hand_id,),False,label,progress,reason,prepared,
+                                   180 if prepared and not ready else 0)
         else:self.fist.reset()
         self.motion.reset()
         ids=tuple(f.hand_id for f in features)
