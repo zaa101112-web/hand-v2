@@ -13,7 +13,43 @@
   "exe_sha256": "238375657e574d032099b26066b639b0df9b65e8ace4a6d8aca8434767ec664f",
   "verified_binary_files": 1475,
   "verified_source_files": 68,
-  "public_status": "PREPARED",
+  "public_status": "PUBLISHED_PRERELEASE",
   "new_pc": "NOT_RUN",
-  "human_accuracy": "NOT_RUN"
+  "human_accuracy": "NOT_RUN",
+  "anonymous_download": {
+    "anonymous_download": "PASS",
+    "sha256": "884c029212a6309c1292a76c64e43dce666ba5503a812b046dec2b82602de8cc",
+    "bytes": 165018831,
+    "source_commit": "cbebbcd7a671571efec67d23fa86637be56a5e35"
+  },
+  "release": {
+    "id": 465120544,
+    "tag_name": "m11-r6-20261202",
+    "target_commitish": "cbebbcd7a671571efec67d23fa86637be56a5e35",
+    "draft": false,
+    "prerelease": true,
+    "html_url": "https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202",
+    "upload_url": "https://uploads.github.com/repos/zaa101112-web/hand-v2/releases/465120544/assets{?name,label}",
+    "assets": [
+      {
+        "id": 818434281,
+        "name": "HAND-v2-M11-R6-20261202.zip",
+        "size": 165018831,
+        "state": "uploaded",
+        "digest": "sha256:884c029212a6309c1292a76c64e43dce666ba5503a812b046dec2b82602de8cc",
+        "browser_download_url": "https://github.com/zaa101112-web/hand-v2/releases/download/m11-r6-20261202/HAND-v2-M11-R6-20261202.zip"
+      },
+      {
+        "id": 818439531,
+        "name": "SHA256SUMS.txt",
+        "size": 198,
+        "state": "uploaded",
+        "digest": "sha256:4c3f16daaacca30153ced75c1174b403fff61f0636c8d80dba89b8e57f940570",
+        "browser_download_url": "https://github.com/zaa101112-web/hand-v2/releases/download/m11-r6-20261202/SHA256SUMS.txt"
+      }
+    ]
+  },
+  "default_branch": "master",
+  "source_branch": "codex/design-burst-three",
+  "default_source_merge": "add6b90"
 }

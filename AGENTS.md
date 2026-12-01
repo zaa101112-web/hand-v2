@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-02 R6 팀 공유: 사용자 요청으로 검증한 R6 ZIP을 `m11-r6-20261202` GitHub 사전 배포로 공개했다. 기본 `master`와 `codex/design-burst-three`에 최신 소스·다운로드 안내를 반영한다. 앱 소스 기준 `cbebbcd`, 재빌드 없음. 비로그인 전체 ZIP 다운로드 SHA-256 일치까지 확인했다. `docs/validation/m11-r6-publication.json`과 `docs/sharing-release-notes.md` 참조. 실손·새 PC 미검증은 유지한다. 아래 로컬 전용/R2 공개 설명은 이전 시점 기록이다.
+
 2026-12-02 M11 R6: ADR-25/V2-T50 (`docs/design.html#snip-photo-mode`)를 따른다. 캡처 도구의 기억된 녹화 모드를 사진으로 전환·확인한 뒤 촬영한다. 전환 실패/미확정은 실행 금지. 전체 639개와 실제 Windows 2560×1600/4색 샘플 일치 PASS. 실손·새 PC는 미검증. `docs/validation/m11-snip-photo.json` 참고. 로컬 R6이며 공개 R2는 유지, 새 5 MD 완료가 아니다.
 
 2026-12-02 M11 R5 후속: ADR-24/V2-T49 (`docs/design.html#snip-v-fullscreen`)를 우선한다. L은 편집 창을 열고 OPEN 재무장 후 V 좌우로 전체 화면을 한 번 요청한다. UIA 포트·별도 작업 스레드·전경/STOP 보호를 사용하며 Chrome 입력을 합성하지 않는다. 최신 결과는 `docs/validation/m11-snip-swipe.json`과 `m11-snip-swipe-qa.html`. 사용자 Esc로 UI 검증을 중단했으며 최종 편집 창 흐름·실손·새 PC는 미검증이다. 로컬 R5이며 GitHub 공개 R2는 유지한다. 새 5 MD 완료가 아니다.

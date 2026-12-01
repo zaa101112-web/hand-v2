@@ -467,7 +467,7 @@
   ],
   "human_accuracy": "NOT_RUN",
   "new_pc": "NOT_RUN",
-  "public_release": "Unchanged R2; R6 local only",
+  "public_release": "Published R6 prerelease m11-r6-20261202; see m11-r6-publication.json",
   "camera_relaunch": {
     "status": "PASS_UI_OBSERVATION",
     "camera_index": 1,
