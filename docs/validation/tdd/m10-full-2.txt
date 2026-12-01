@@ -1,0 +1,32 @@
+..F..................................................................... [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 72%]
+........................................................................ [ 90%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+_ test_owned_spawned_camera_is_terminated_without_freezing_parent[hanging_release] _
+
+target = <function hanging_release at 0x000002FF6EEEDBC0>
+
+    @pytest.mark.parametrize('target',[hanging_read,hanging_release])
+    def test_owned_spawned_camera_is_terminated_without_freezing_parent(target):
+        supervisor=CameraSupervisor(MonotonicClock(),lambda e,i,p:SpawnSession(e,i,p,child_target=target))
+        supervisor.start(0)
+        session=supervisor.session
+        started=time.monotonic()
+        try:
+            while supervisor.status=='STARTING' and time.monotonic()-started<5:
+                supervisor.poll();time.sleep(.01)
+            assert supervisor.status=='CONNECTED'
+            supervisor.stop();stopped=time.monotonic();polls=0
+            while supervisor.session and time.monotonic()-stopped<4:
+                supervisor.poll();polls+=1;time.sleep(.01)
+>           assert supervisor.session is None
+E           assert <hand_v2.adapters.vision.process.SpawnSession object at 0x000002FF70A68E90> is None
+E            +  where <hand_v2.adapters.vision.process.SpawnSession object at 0x000002FF70A68E90> = <hand_v2.adapters.vision.supervisor.CameraSupervisor object at 0x000002FF70A6B980>.session
+
+tests\integration\test_camera_process.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_camera_process.py::test_owned_spawned_camera_is_terminated_without_freezing_parent[hanging_release]
+1 failed, 396 passed in 1791.13s (0:29:51)

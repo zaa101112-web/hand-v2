@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.729" timestamp="2026-12-01T11:27:09.144307+09:00" hostname="준식"><testcase classname="tests.unit.test_continuous_reliability" name="test_ui_ticks_do_not_shorten_the_explicit_dropout_grace" time="0.132"><failure message="AssertionError: assert (0 == 3)&#10; +  where 0 = AppState(revision=46, context_version=1, mode=&lt;Mode.BROWSER: 'BROWSER'&gt;, phase='RUNNING', activation=&lt;Activation.ACTIV...손 없음', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST').burst_remaining&#10;[+2 more lines; full report in element text]">def test_ui_ticks_do_not_shorten_the_explicit_dropout_grace():
+        r,v=rig();start(r,v)
+        send(r,v,[replace(sample_frame(2550),hands=())])
+        r.scheduler.advance_to(2799);r.controller.tick()
+&gt;       assert r.controller.state.burst_remaining==3 and not r.controller.state.ready
+E       AssertionError: assert (0 == 3)
+E        +  where 0 = AppState(revision=46, context_version=1, mode=&lt;Mode.BROWSER: 'BROWSER'&gt;, phase='RUNNING', activation=&lt;Activation.ACTIV...손 없음', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST').burst_remaining
+E        +    where AppState(revision=46, context_version=1, mode=&lt;Mode.BROWSER: 'BROWSER'&gt;, phase='RUNNING', activation=&lt;Activation.ACTIV...손 없음', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST') = &lt;hand_v2.application.controller.Controller object at 0x00000153AFE222D0&gt;.state
+E        +      where &lt;hand_v2.application.controller.Controller object at 0x00000153AFE222D0&gt; = Runtime(controller=&lt;hand_v2.application.controller.Controller object at 0x00000153AFE222D0&gt;, clock=&lt;hand_v2.adapters.t...v2.application.ports.EventSink object at 0x00000153AFE22300&gt;, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:79: AssertionError</failure></testcase></testsuite></testsuites>

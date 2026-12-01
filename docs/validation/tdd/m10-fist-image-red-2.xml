@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="15" time="1.293" timestamp="2026-11-28T19:16:13.780045+09:00" hostname="준식"><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[33-60]" time="0.098"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 60, interval = 33
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[33-70]" time="0.073"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 70, interval = 33
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[33-80]" time="0.070"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 80, interval = 33
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[33--60]" time="0.074"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = -60, interval = 33
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[33--70]" time="0.072"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = -70, interval = 33
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[66-60]" time="0.038"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 60, interval = 66
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[66-70]" time="0.035"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 70, interval = 66
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[66-80]" time="0.042"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = 80, interval = 66
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[66--60]" time="0.035"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = -60, interval = 66
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_apart_close_reopen_works_with_foreshortened_fists[66--70]" time="0.040"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">turn = -70, interval = 66
+
+    @pytest.mark.parametrize('turn',[60,70,80,-60,-70])
+    @pytest.mark.parametrize('interval',[33,66])
+    def test_visible_apart_close_reopen_works_with_foreshortened_fists(turn,interval):
+        recognizer=GestureRecognizer();tracker=HandIdentityTracker();events=[]
+        for frame in projected_bump(turn,interval):
+            assert all(describe_pair_hand(h,640,480).fist for h in frame.hands)
+            frame=replace(frame,hands=tracker.update(frame.hands,640,480))
+            result=recognizer.process(frame,True)
+            if result.gesture:events.append(result.gesture)
+&gt;       assert events==[Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:54: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[1.3]" time="0.003"><failure message="AssertionError: assert 'CLAP_TOO_CLOSE' == 'CLAP_NOT_READY'&#10;  &#10;  - CLAP_NOT_READY&#10;  + CLAP_TOO_CLOSE">separation = 1.3
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+&gt;           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_TOO_CLOSE' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_TOO_CLOSE
+
+tests\unit\test_fist_image_distance.py:63: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[2.2]" time="0.002"><failure message="AssertionError: assert 'CLAP_TOO_CLOSE' == 'CLAP_NOT_READY'&#10;  &#10;  - CLAP_NOT_READY&#10;  + CLAP_TOO_CLOSE">separation = 2.2
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+&gt;           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_TOO_CLOSE' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_TOO_CLOSE
+
+tests\unit\test_fist_image_distance.py:63: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_unarmed_fists_prompt_open_hand_before_spacing_or_movement[4.0]" time="0.002"><failure message="AssertionError: assert 'CLAP_HOLD' == 'CLAP_NOT_READY'&#10;  &#10;  - CLAP_NOT_READY&#10;  + CLAP_HOLD">separation = 4.0
+
+    @pytest.mark.parametrize('separation',[1.3,2.2,4.0])
+    def test_unarmed_fists_prompt_open_hand_before_spacing_or_movement(separation):
+        recognizer=GestureRecognizer()
+        for at in range(1000,1401,50):
+            result=recognizer.process(projected_fists(at,separation),True,ready=False)
+            assert result.gesture is None
+&gt;           assert result.reason=='CLAP_NOT_READY'
+E           AssertionError: assert 'CLAP_HOLD' == 'CLAP_NOT_READY'
+E             
+E             - CLAP_NOT_READY
+E             + CLAP_HOLD
+
+tests\unit\test_fist_image_distance.py:63: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_image_distance" name="test_visible_too_close_fists_still_cannot_prepare" time="0.011" /><testcase classname="tests.unit.test_fist_image_distance" name="test_projected_geometry_reaches_ctrl_w_once" time="0.190"><failure message="AssertionError: assert [] == [('CTRL', 'W')]&#10;  &#10;  Right contains one more item: ('CTRL', 'W')&#10;  Use -v to get more diff">def test_projected_geometry_reaches_ctrl_w_once():
+        from tests.integration.test_two_hand_commands import prepared,send
+        runtime,vision=prepared()
+        send(runtime,vision,[replace(f,frame_id=f.frame_id+900,captured_at_ms=f.captured_at_ms+900)
+                             for f in projected_bump()])
+&gt;       assert runtime.keyboard.sent_chords==[('CTRL','W')]
+E       AssertionError: assert [] == [('CTRL', 'W')]
+E         
+E         Right contains one more item: ('CTRL', 'W')
+E         Use -v to get more diff
+
+tests\unit\test_fist_image_distance.py:81: AssertionError</failure></testcase></testsuite></testsuites>

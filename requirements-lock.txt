@@ -3,6 +3,7 @@ altgraph==0.17.5
 certifi==2026.10.23
 cffi==2.1.1
 colorama==0.4.6
+comtypes==1.5.0; sys_platform == "win32"
 contourpy==1.4.0
 cycler==0.12.1
 flatbuffers==25.12.19

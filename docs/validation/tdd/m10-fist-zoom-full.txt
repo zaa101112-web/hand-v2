@@ -1,0 +1,29 @@
+....................................F................................... [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 49%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_offscreen_window_has_renderable_korean_fonts ______________
+
+qtbot = <pytestqt.qtbot.QtBot object at 0x000002517D1E9E80>
+
+    def test_offscreen_window_has_renderable_korean_fonts(qtbot):
+        from PySide6.QtGui import QFontDatabase, QRawFont
+        window=MainWindow(build_runtime(clock=ManualClock(1000)))
+        qtbot.addWidget(window)
+        assert "Malgun Gothic" in QFontDatabase.families()
+        raw=QRawFont.fromFont(window.gesture_label.font())
+        assert raw.isValid()
+>       assert raw.supportsCharacter(ord("��"))
+E       AssertionError: assert False
+E        +  where False = <built-in method supportsCharacter of PySide6.QtGui.QRawFont object at 0x000002517F2AA3C0>(54620)
+E        +    where <built-in method supportsCharacter of PySide6.QtGui.QRawFont object at 0x000002517F2AA3C0> = <PySide6.QtGui.QRawFont object at 0x000002517F2AA3C0>.supportsCharacter
+E        +    and   54620 = ord('��')
+
+tests\integration\test_ui_architecture.py:69: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_ui_architecture.py::test_offscreen_window_has_renderable_korean_fonts
+1 failed, 432 passed in 20.35s

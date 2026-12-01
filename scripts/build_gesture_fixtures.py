@@ -30,6 +30,8 @@ add('open-circle',[],list(circle_frames(angle=250)))
 add('two-v',[],[l_frame(1000+t,'V') for t in range(0,901,50)])
 add('short-v',[],[sample_frame(1000+t,'V') for t in range(0,551,50)],False)
 report={'kind':'RECOGNITION_LANDMARKS','source':'manually authored geometry, not camera accuracy or OS effects',
-        'source_commit':'38a7d8a','model_sha256':EXPECTED_MODEL_SHA256,
+        'source_commit':'51fc796f35a048f1de3e3f56ca9704aa5fcaaf89',
+        'revision_note':'2026-11-28 V2-T42: G09/G10 use OK-shaped supporting fingers; other expected events unchanged',
+        'model_sha256':EXPECTED_MODEL_SHA256,
         'config_sha256':hashlib.sha256((ROOT/'config/defaults.json').read_bytes()).hexdigest(),'cases':cases}
 (ROOT/'tests/fixtures/gesture_suite.json').write_text(json.dumps(report,separators=(',',':')),encoding='utf-8')

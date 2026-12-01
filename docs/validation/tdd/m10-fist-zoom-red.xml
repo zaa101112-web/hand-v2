@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="21" time="1.047" timestamp="2026-11-28T15:10:02.454411+09:00" hostname="준식"><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-0]" time="0.016" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-45]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09-80]" time="0.024"><failure message="AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;&#10;  Use -v to get more diff">rotation = 80, separation = 0.7, want = &lt;Gesture.ZOOM_IN: 'G09'&gt;
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t &lt; 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+&gt;       assert events(results) == [want]
+E       AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.7-G09--80]" time="0.009"><failure message="AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;&#10;  Use -v to get more diff">rotation = -80, separation = 0.7, want = &lt;Gesture.ZOOM_IN: 'G09'&gt;
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t &lt; 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+&gt;       assert events(results) == [want]
+E       AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-0]" time="0.008" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-45]" time="0.011" /><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10-80]" time="0.011"><failure message="AssertionError: assert [] == [&lt;Gesture.ZOOM_OUT: 'G10'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.ZOOM_OUT: 'G10'&gt;&#10;  Use -v to get more diff">rotation = 80, separation = 0.38, want = &lt;Gesture.ZOOM_OUT: 'G10'&gt;
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t &lt; 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+&gt;       assert events(results) == [want]
+E       AssertionError: assert [] == [&lt;Gesture.ZOOM_OUT: 'G10'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.ZOOM_OUT: 'G10'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_ok_zoom_handles_palm_rotation_and_emits_once[0.38-G10--80]" time="0.013"><failure message="AssertionError: assert [] == [&lt;Gesture.ZOOM_OUT: 'G10'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.ZOOM_OUT: 'G10'&gt;&#10;  Use -v to get more diff">rotation = -80, separation = 0.38, want = &lt;Gesture.ZOOM_OUT: 'G10'&gt;
+
+    @pytest.mark.parametrize('rotation', [0, 45, 80, -80])
+    @pytest.mark.parametrize('separation,want', [(.70, Gesture.ZOOM_IN), (.38, Gesture.ZOOM_OUT)])
+    def test_ok_zoom_handles_palm_rotation_and_emits_once(rotation, separation, want):
+        r = GestureRecognizer()
+        results = [r.process(ok_frame(1000+t, .50 if t &lt; 250 else separation, rotation=rotation), True)
+                   for t in range(0, 901, 50)]
+&gt;       assert events(results) == [want]
+E       AssertionError: assert [] == [&lt;Gesture.ZOOM_OUT: 'G10'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.ZOOM_OUT: 'G10'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:38: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm" time="0.007"><failure message="AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;&#10;  Use -v to get more diff">def test_one_borderline_pinch_frame_preserves_baseline_but_cannot_confirm():
+        r = GestureRecognizer(); results = []
+        for t in range(0, 701, 50):
+            result = r.process(ok_frame(1000+t, .50 if t &lt; 250 else .70,
+                                       ratio=.50 if t == 350 else .10), True)
+            if t == 350:
+                assert result.gesture is None
+            results.append(result)
+&gt;       assert events(results) == [Gesture.ZOOM_IN]
+E       AssertionError: assert [] == [&lt;Gesture.ZOOM_IN: 'G09'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.ZOOM_IN: 'G09'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:49: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[held_borderline]" time="0.009" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[clear_release]" time="0.009" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[new_id]" time="0.010" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[loss]" time="0.012" /><testcase classname="tests.unit.test_pair_usability" name="test_invalid_pinch_cannot_bridge_old_baseline[gap]" time="0.008" /><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[33]" time="0.017"><failure message="AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[50]" time="0.012"><failure message="AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[66]" time="0.009"><failure message="AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_two_fists_close_once_through_real_identity_tracker[90]" time="0.009"><failure message="AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    def test_two_fists_close_once_through_real_identity_tracker(interval):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); results = []
+        for f in clap_sequence(interval=interval, pose='FIST'):
+            f = replace(f, hands=tracker.update(f.hands, f.image_width, f.image_height))
+            results.append(r.process(f, True))
+&gt;       assert events(results) == [Gesture.CLAP]
+E       AssertionError: assert [&lt;Gesture.ZOOM_OUT: 'G10'&gt;] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         At index 0 diff: &lt;Gesture.ZOOM_OUT: 'G10'&gt; != &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_pair_usability.py:76: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_open_palm_clap_no_longer_closes_any_tab" time="0.014"><failure message="AssertionError: assert not [&lt;Gesture.CLAP: 'G15'&gt;]&#10; +  where [&lt;Gesture.CLAP: 'G15'&gt;] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=True, candidate='박수 준비 · 두 손을 모았다가 벌리세요', progress=0.0,...e, hand_ids=('left', 'right'), neutral=True, candidate='박수 준비 · 두 손을 모았다가 벌리세요', progress=1, reason='CLAP_APART'), ...])">def test_open_palm_clap_no_longer_closes_any_tab():
+        r = GestureRecognizer()
+&gt;       assert not events([r.process(f, True) for f in clap_sequence(pose='OPEN')])
+E       AssertionError: assert not [&lt;Gesture.CLAP: 'G15'&gt;]
+E        +  where [&lt;Gesture.CLAP: 'G15'&gt;] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=True, candidate='박수 준비 · 두 손을 모았다가 벌리세요', progress=0.0,...e, hand_ids=('left', 'right'), neutral=True, candidate='박수 준비 · 두 손을 모았다가 벌리세요', progress=1, reason='CLAP_APART'), ...])
+
+tests\unit\test_pair_usability.py:82: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_closed_fists_with_touching_tips_never_zoom" time="0.010"><failure message="AssertionError: assert not [&lt;Gesture.ZOOM_IN: 'G09'&gt;]&#10; +  where [&lt;Gesture.ZOOM_IN: 'G09'&gt;] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=False, candidate='양손 집기 · 기준 잡기', progress=0.0, reason=...re=None, hand_ids=('left', 'right'), neutral=False, candidate='양손을 벌리거나 모으세요', progress=0.0, reason='PINCH_ZOOM'), ...])">def test_closed_fists_with_touching_tips_never_zoom():
+        r = GestureRecognizer(); results = []
+        for t in range(0, 801, 50):
+            f = clap_frame(1000+t, .44 if t &lt; 250 else .65, pose='FIST')
+            hands = []
+            for hand in f.hands:
+                points = list(hand.landmarks); points[4] = points[8]
+                hands.append(replace(hand, landmarks=tuple(points)))
+            results.append(r.process(replace(f, hands=tuple(hands)), True))
+&gt;       assert not events(results)
+E       AssertionError: assert not [&lt;Gesture.ZOOM_IN: 'G09'&gt;]
+E        +  where [&lt;Gesture.ZOOM_IN: 'G09'&gt;] = events([Recognition(gesture=None, hand_ids=('left', 'right'), neutral=False, candidate='양손 집기 · 기준 잡기', progress=0.0, reason=...re=None, hand_ids=('left', 'right'), neutral=False, candidate='양손을 벌리거나 모으세요', progress=0.0, reason='PINCH_ZOOM'), ...])
+
+tests\unit\test_pair_usability.py:94: AssertionError</failure></testcase><testcase classname="tests.unit.test_pair_usability" name="test_repeated_ok_inward_outward_motion_never_closes_a_tab" time="0.010" /></testsuite></testsuites>

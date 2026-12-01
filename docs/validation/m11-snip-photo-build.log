@@ -1,0 +1,280 @@
+848 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+848 INFO: Python: 3.12.10
+1228 INFO: Platform: Windows-11-10.0.26300-SP0
+1228 INFO: Python environment: C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.venv
+1230 INFO: wrote C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\HAND-v2.spec
+1236 INFO: Removing temporary files and cleaning cache in C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\cache\pyinstaller
+4974 INFO: generated new fontManager
+748 INFO: Imported existing <module 'comtypes.gen' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+748 INFO: Using writeable comtypes cache directory: 'C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.venv\Lib\site-packages\comtypes\gen'
+21456 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2',
+ 'C:\\Users\\zaa13\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\zaa13\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\zaa13\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\zaa13\\AppData\\Local\\Programs\\Python\\Python312',
+ 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv',
+ 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2',
+ 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\src']
+23358 INFO: Appending 'binaries' from .spec
+23358 INFO: Appending 'datas' from .spec
+23583 INFO: checking Analysis
+23583 INFO: Building Analysis because Analysis-00.toc is non existent
+23583 INFO: Looking for Python shared library...
+23583 INFO: Using Python shared library: C:\Users\zaa13\AppData\Local\Programs\Python\Python312\python312.dll
+23583 INFO: Running Analysis Analysis-00.toc
+23583 INFO: Target bytecode optimization level: 0
+23583 INFO: Initializing module dependency graph...
+23588 INFO: Initializing module graph hook caches...
+23659 INFO: Analyzing modules for base_library.zip ...
+28719 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+28886 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+32290 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+32593 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+34523 INFO: Caching module dependency graph...
+34573 INFO: Analyzing C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\run.py
+34687 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+34928 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+35339 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+35403 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38237 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+38799 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+38799 INFO: SetuptoolsInfo: initializing cached setuptools info...
+42743 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+42896 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+43086 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+44758 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+45872 INFO: Processing standard module hook 'hook-sounddevice.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+45949 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+46080 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+46375 INFO: Processing standard module hook 'hook-matplotlib.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+47913 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+48324 INFO: Processing standard module hook 'hook-matplotlib.backend_bases.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+48525 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+48653 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+50461 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+50880 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+52116 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+52224 INFO: Processing standard module hook 'hook-matplotlib.pyplot.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+52398 INFO: Processing standard module hook 'hook-matplotlib.figure.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+53269 INFO: Processing standard module hook 'hook-dateutil.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+53427 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+55620 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+56688 INFO: Processing standard module hook 'hook-comtypes.client.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+57302 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+57949 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+58133 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+63002 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+69598 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+76551 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+122372 INFO: Analyzing hidden import 'mediapipe.tasks.c'
+122376 INFO: Analyzing hidden import 'mediapipe.tasks.python.audio.audio_embedder'
+122391 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark'
+122394 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.benchmark_utils'
+122395 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.vision'
+122399 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.vision.benchmark'
+122405 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata'
+122405 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata'
+123288 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_displayer_cli'
+123371 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+123904 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers'
+123908 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.image_classifier'
+124000 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.image_segmenter'
+124011 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.model_asset_bundle_utils'
+124015 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.object_detector'
+124045 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.text_classifier'
+124047 INFO: Analyzing hidden import 'mediapipe.tasks.python.test'
+124051 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.audio'
+124052 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.audio.audio_classifier_test'
+124309 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text'
+124313 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.language_detector_test'
+124321 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.text_classifier_test'
+124326 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.text_embedder_test'
+124326 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision'
+124326 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.face_detector_test'
+124362 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.face_landmarker_test'
+124385 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.hand_landmarker_test'
+124402 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.holistic_landmarker_test'
+124422 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_classifier_test'
+124444 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_embedder_test'
+124461 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_segmenter_test'
+124478 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_test'
+124488 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.interactive_segmenter_legacy_test'
+124494 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.object_detector_test'
+124513 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.pose_landmarker_test'
+124530 INFO: Analyzing hidden import 'cv2.config'
+124532 INFO: Analyzing hidden import 'cv2.config-3'
+124534 INFO: Analyzing hidden import 'cv2.cv2'
+124534 INFO: Analyzing hidden import 'cv2.data'
+124542 INFO: Analyzing hidden import 'cv2.load_config_py2'
+124544 INFO: Analyzing hidden import 'cv2.mat_wrapper'
+124544 INFO: Analyzing hidden import 'cv2.misc'
+124554 INFO: Analyzing hidden import 'cv2.typing'
+124569 INFO: Analyzing hidden import 'cv2.utils'
+124573 INFO: Analyzing hidden import 'comtypes.clear_cache'
+124575 INFO: Analyzing hidden import 'comtypes.gen.stdole'
+124578 INFO: Analyzing hidden import 'comtypes.git'
+124584 INFO: Analyzing hidden import 'comtypes.logutil'
+124585 INFO: Analyzing hidden import 'comtypes.malloc'
+124588 INFO: Analyzing hidden import 'comtypes.server.automation'
+124598 INFO: Analyzing hidden import 'comtypes.server.connectionpoints'
+124608 INFO: Analyzing hidden import 'comtypes.server.inprocserver'
+124615 INFO: Analyzing hidden import 'comtypes.server.localserver'
+124622 INFO: Analyzing hidden import 'comtypes.server.register'
+124637 INFO: Analyzing hidden import 'comtypes.shelllink'
+124654 INFO: Analyzing hidden import 'comtypes.stream'
+124656 INFO: Analyzing hidden import 'comtypes.test'
+124668 INFO: Analyzing hidden import 'comtypes.test.TestComServer'
+124673 INFO: Analyzing hidden import 'comtypes.test.TestDispServer'
+124682 INFO: Analyzing hidden import 'comtypes.test.find_memleak'
+124686 INFO: Analyzing hidden import 'comtypes.test.gdi_helper'
+124692 INFO: Analyzing hidden import 'comtypes.test.monikers_helper'
+124697 INFO: Analyzing hidden import 'comtypes.test.runtests'
+124699 INFO: Analyzing hidden import 'comtypes.test.setup'
+124701 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+124721 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+124792 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+124799 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+124838 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+124855 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+125105 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+125526 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+125532 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+125555 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+125559 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+126353 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+126356 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+127134 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+127134 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+127186 INFO: Analyzing hidden import 'comtypes.test.test_BSTR'
+127192 INFO: Analyzing hidden import 'comtypes.test.test_DISPPARAMS'
+127194 INFO: Analyzing hidden import 'comtypes.test.test_GUID'
+127194 INFO: Analyzing hidden import 'comtypes.test.test_QueryService'
+127205 INFO: Analyzing hidden import 'comtypes.test.test_agilent'
+127211 INFO: Analyzing hidden import 'comtypes.test.test_avmc'
+127212 INFO: Analyzing hidden import 'comtypes.test.test_basic'
+127221 INFO: Analyzing hidden import 'comtypes.test.test_bctx'
+127229 INFO: Analyzing hidden import 'comtypes.test.test_casesensitivity'
+127233 INFO: Analyzing hidden import 'comtypes.test.test_classfactory'
+127238 INFO: Analyzing hidden import 'comtypes.test.test_clear_cache'
+127238 INFO: Analyzing hidden import 'comtypes.test.test_client'
+127261 INFO: Analyzing hidden import 'comtypes.test.test_client_dynamic'
+127268 INFO: Analyzing hidden import 'comtypes.test.test_client_regenerate_modules'
+127273 INFO: Analyzing hidden import 'comtypes.test.test_collections'
+127279 INFO: Analyzing hidden import 'comtypes.test.test_comobject'
+127295 INFO: Analyzing hidden import 'comtypes.test.test_compatibility_tlbparser_VT_I1_assignment'
+127317 INFO: Analyzing hidden import 'comtypes.test.test_comserver'
+127333 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+128290 INFO: Analyzing hidden import 'comtypes.test.test_connectionpoints'
+128307 INFO: Analyzing hidden import 'comtypes.test.test_cpp_safearray'
+128316 INFO: Analyzing hidden import 'comtypes.test.test_createwrappers'
+128316 INFO: Analyzing hidden import 'comtypes.test.test_dict'
+128324 INFO: Analyzing hidden import 'comtypes.test.test_dispifc_records'
+128333 INFO: Analyzing hidden import 'comtypes.test.test_dispifc_safearrays'
+128338 INFO: Analyzing hidden import 'comtypes.test.test_dispinterface'
+128346 INFO: Analyzing hidden import 'comtypes.test.test_dyndispatch'
+128349 INFO: Analyzing hidden import 'comtypes.test.test_errorinfo'
+128359 INFO: Analyzing hidden import 'comtypes.test.test_eventinterface'
+128366 INFO: Analyzing hidden import 'comtypes.test.test_excel'
+128375 INFO: Analyzing hidden import 'comtypes.test.test_findgendir'
+128382 INFO: Analyzing hidden import 'comtypes.test.test_fixed_point_marshaling'
+128398 INFO: Analyzing hidden import 'comtypes.test.test_fixed_point_numbers'
+128428 INFO: Analyzing hidden import 'comtypes.test.test_getactiveobj'
+128432 INFO: Analyzing hidden import 'comtypes.test.test_git'
+128444 INFO: Analyzing hidden import 'comtypes.test.test_hresult'
+128448 INFO: Analyzing hidden import 'comtypes.test.test_ienum'
+128454 INFO: Analyzing hidden import 'comtypes.test.test_imfattributes'
+128456 INFO: Analyzing hidden import 'comtypes.test.test_inout_args'
+128481 INFO: Analyzing hidden import 'comtypes.test.test_logutil'
+128494 INFO: Analyzing hidden import 'comtypes.test.test_malloc'
+128498 INFO: Analyzing hidden import 'comtypes.test.test_messageloop'
+128509 INFO: Analyzing hidden import 'comtypes.test.test_midl_safearray_create'
+128522 INFO: Analyzing hidden import 'comtypes.test.test_moniker'
+128558 INFO: Analyzing hidden import 'comtypes.test.test_msscript'
+128558 INFO: Analyzing hidden import 'comtypes.test.test_npsupport'
+128588 INFO: Analyzing hidden import 'comtypes.test.test_outparam'
+128588 INFO: Analyzing hidden import 'comtypes.test.test_packing'
+128588 INFO: Analyzing hidden import 'comtypes.test.test_persist'
+128603 INFO: Analyzing hidden import 'comtypes.test.test_pump_events'
+128606 INFO: Analyzing hidden import 'comtypes.test.test_puredispatch'
+128612 INFO: Analyzing hidden import 'comtypes.test.test_record_safearray_bstr'
+128631 INFO: Analyzing hidden import 'comtypes.test.test_record_safearray_value'
+128647 INFO: Analyzing hidden import 'comtypes.test.test_recordinfo'
+128654 INFO: Analyzing hidden import 'comtypes.test.test_rot'
+128661 INFO: Analyzing hidden import 'comtypes.test.test_safearray'
+128672 INFO: Analyzing hidden import 'comtypes.test.test_sapi'
+128675 INFO: Analyzing hidden import 'comtypes.test.test_server'
+128687 INFO: Analyzing hidden import 'comtypes.test.test_server_automation'
+128692 INFO: Analyzing hidden import 'comtypes.test.test_server_register'
+128715 INFO: Analyzing hidden import 'comtypes.test.test_shelllink'
+128724 INFO: Analyzing hidden import 'comtypes.test.test_showevents'
+128730 INFO: Analyzing hidden import 'comtypes.test.test_storage'
+128746 INFO: Analyzing hidden import 'comtypes.test.test_stream'
+128772 INFO: Analyzing hidden import 'comtypes.test.test_string_safearray_inside_variant'
+128785 INFO: Analyzing hidden import 'comtypes.test.test_subinterface'
+128788 INFO: Analyzing hidden import 'comtypes.test.test_typeannotator'
+128795 INFO: Analyzing hidden import 'comtypes.test.test_typeinfo'
+128808 INFO: Analyzing hidden import 'comtypes.test.test_typeinfo_create'
+128827 INFO: Analyzing hidden import 'comtypes.test.test_urlhistory'
+128842 INFO: Analyzing hidden import 'comtypes.test.test_util'
+128852 INFO: Analyzing hidden import 'comtypes.test.test_variant'
+128880 INFO: Analyzing hidden import 'comtypes.test.test_variant_error'
+128888 INFO: Analyzing hidden import 'comtypes.test.test_variant_outparam'
+128892 INFO: Analyzing hidden import 'comtypes.test.test_viewobject'
+128912 INFO: Analyzing hidden import 'comtypes.test.test_w_getopt'
+128919 INFO: Analyzing hidden import 'comtypes.test.test_win32com_interop'
+128932 INFO: Analyzing hidden import 'comtypes.test.test_word'
+128939 INFO: Processing module hooks (post-graph stage)...
+128964 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+128968 INFO: Matplotlib backend selection method: automatic discovery of used backends
+130194 INFO: Trying determine the default backend as first importable candidate from the list: ['QtAgg', 'Qt5Agg', 'Gtk4Agg', 'Gtk3Agg', 'TkAgg', 'WxAgg']
+135587 INFO: Selected matplotlib backends: ['QtAgg']
+135587 INFO: Extra dists for selected matplotlib backends: []
+135592 INFO: Processing standard module hook 'hook-matplotlib.backends.backend_qtagg.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+135600 INFO: Processing standard module hook 'hook-matplotlib.backends.qt_compat.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+135604 INFO: hook-matplotlib.backends.qt_compat: selected 'PySide6' as Qt bindings because hook for 'PySide6' has been run before.
+135615 INFO: Processing standard module hook 'hook-PySide6.QtSvg.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+137184 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+137349 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+141062 INFO: Performing binary vs. data reclassification (1367 entries)
+142592 INFO: Looking for ctypes DLLs
+143318 INFO: Analyzing run-time hooks ...
+143334 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143335 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143352 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143358 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143362 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+143380 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+143392 INFO: Including run-time hook 'pyi_rth_mplconfig.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143417 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+143539 INFO: Creating base_library.zip...
+143596 INFO: Looking for dynamic libraries
+149552 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\shiboken6', 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+149552 INFO: Extra DLL search directories (PATH): ['C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin', 'C:\\Users\\zaa13\\OneDrive\\문서\\ChatGPT\\컴퓨터비전\\hand-v2\\.venv\\Lib\\site-packages\\PySide6']
+153026 INFO: Warnings written to C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\work\HAND-v2\warn-HAND-v2.txt
+153165 INFO: Graph cross-reference written to C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\work\HAND-v2\xref-HAND-v2.html
+153291 INFO: checking PYZ
+153291 INFO: Building PYZ because PYZ-00.toc is non existent
+153291 INFO: Building PYZ (ZlibArchive) C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\work\HAND-v2\PYZ-00.pyz
+154867 INFO: Building PYZ (ZlibArchive) C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\work\HAND-v2\PYZ-00.pyz completed successfully.
+154908 INFO: checking PKG
+154908 INFO: Building PKG because PKG-00.toc is non existent
+154908 INFO: Building PKG (CArchive) HAND-v2.pkg
+154989 INFO: Building PKG (CArchive) HAND-v2.pkg completed successfully.
+154992 INFO: Bootloader C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+154992 INFO: checking EXE
+154992 INFO: Building EXE because EXE-00.toc is non existent
+154992 INFO: Building EXE from EXE-00.toc
+154992 INFO: Copying bootloader EXE to C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\work\HAND-v2\HAND-v2.exe
+155186 INFO: Copying icon to EXE
+155326 INFO: Copying 0 resources to EXE
+155326 INFO: Embedding manifest in EXE
+155485 INFO: Appending PKG archive to EXE
+155739 INFO: Fixing EXE headers
+157772 INFO: Building EXE from EXE-00.toc completed successfully.
+157792 INFO: checking COLLECT
+157792 INFO: Building COLLECT because COLLECT-00.toc is non existent
+157792 INFO: Building COLLECT COLLECT-00.toc
+168992 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+169065 INFO: Build complete! The results are available in: C:\Users\zaa13\OneDrive\문서\ChatGPT\컴퓨터비전\hand-v2\.build-staging\20261202-014354-222782\dist

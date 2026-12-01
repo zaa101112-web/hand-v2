@@ -45,10 +45,14 @@ class Gesture(StrEnum):
     THUMB = "G12"
     FIST_OPEN = "G13"
     FRAME = "G14"
+    CLAP = "G15"
+    BURST_START = "G16"
+    SNIP = "G17"
 
 
 class Action(StrEnum):
     ACTIVATE = "ACTIVATE"
+    START_BURST = "START_BURST"
     STOP = "STOP"
     BACK = "BACK"
     FORWARD = "FORWARD"
@@ -61,10 +65,13 @@ class Action(StrEnum):
     RELOAD = "RELOAD"
     BOOKMARK = "OPEN_BOOKMARK_DIALOG"
     REOPEN_TAB = "REOPEN_TAB"
+    CLOSE_TAB = "CLOSE_TAB"
     PREV_IMAGE = "PREV_IMAGE"
     NEXT_IMAGE = "NEXT_IMAGE"
     FIT_IMAGE = "FIT_IMAGE"
     CAPTURE = "START_CAPTURE"
+    OPEN_SNIPPING_TOOL = "OPEN_SNIPPING_TOOL"
+    SNIP_FULLSCREEN = "SNIP_FULLSCREEN"
 
 
 class Status(StrEnum):
@@ -174,6 +181,15 @@ class ForegroundSnapshot:
         return self.query_status == "OK" and self.hwnd > 0 and self.pid > 0 and self.executable_path.replace("\\", "/").rsplit("/", 1)[-1].casefold() == "chrome.exe"
 
     @property
+    def is_snipping_tool(self):
+        path=self.executable_path.replace('\\','/').casefold()
+        parts=path.split('/')
+        return (self.query_status=='OK' and self.hwnd>0 and self.pid>0 and len(parts)>=4
+                and '/windowsapps/' in path and parts[-3].startswith('microsoft.screensketch_')
+                and parts[-3].endswith('__8wekyb3d8bbwe')
+                and parts[-2:]==['snippingtool','snippingtool.exe'])
+
+    @property
     def identity(self):
         return (self.hwnd, self.pid, self.process_start_time, self.executable_path.casefold())
 
@@ -192,17 +208,20 @@ class Command:
     def __post_init__(self):
         identifier(self.command_id)
         identifier(self.source_event_id)
-        if not isinstance(self.action, Action) or self.target not in ("APP","CHROME"):
+        if not isinstance(self.action, Action) or self.target not in ("APP","CHROME","SNIPPING_TOOL"):
             raise ValueError("invalid action or target")
         for name in ("context_version","issued_at_ms","deadline_ms"):
             natural(getattr(self,name),name)
         if self.deadline_ms < self.issued_at_ms:
             raise ValueError("command already expired at issue")
-        app_actions = {Action.ACTIVATE,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.ZOOM_IN,Action.ZOOM_OUT}
+        app_actions = {Action.ACTIVATE,Action.START_BURST,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.OPEN_SNIPPING_TOOL,Action.ZOOM_IN,Action.ZOOM_OUT}
         if self.target == "APP" and (self.action not in app_actions or self.target_snapshot is not None):
             raise ValueError("invalid internal action")
-        if self.target == "CHROME" and (not isinstance(self.target_snapshot,ForegroundSnapshot) or not self.target_snapshot.is_chrome or self.action in app_actions - {Action.ZOOM_IN,Action.ZOOM_OUT}):
+        if self.target == "CHROME" and (not isinstance(self.target_snapshot,ForegroundSnapshot) or not self.target_snapshot.is_chrome or self.action in (app_actions - {Action.ZOOM_IN,Action.ZOOM_OUT}) | {Action.SNIP_FULLSCREEN}):
             raise ValueError("Chrome shortcut requires an approved target")
+        if self.target == 'SNIPPING_TOOL' and (self.action!=Action.SNIP_FULLSCREEN
+                or not isinstance(self.target_snapshot,ForegroundSnapshot) or not self.target_snapshot.is_snipping_tool):
+            raise ValueError('fullscreen snip requires an approved Snipping Tool target')
 
 
 @dataclass(frozen=True, slots=True)
@@ -269,6 +288,8 @@ class AppState:
     camera_epoch: int = 0
     blocked_reasons: frozenset[str] = frozenset({"STARTUP_NOT_READY"})
     confirmation_pending: bool = False
+    confirmation_reason: str = ""
+    snipping_stage: str = ""
     release_pending: bool = False
     keyboard_state: KeyboardState = KeyboardState()
     dialog_lock: bool = False
@@ -277,6 +298,9 @@ class AppState:
     last_candidate: str = "손동작 대기"
     last_execution: Result | None = None
     visible_hand_ids: tuple[str, ...] = ()
+    burst_remaining: int = 0
+    burst_deadline_ms: int = 0
+    burst_end_reason: str = ""
 
     def __post_init__(self):
         if not isinstance(self.mode,Mode) or not isinstance(self.activation,Activation) or not isinstance(self.execution_mode,ExecutionMode):
@@ -287,3 +311,6 @@ class AppState:
             raise ValueError("application collections must be immutable")
         if not isinstance(self.keyboard_state,KeyboardState):
             raise ValueError("keyboard state required")
+        natural(self.burst_remaining,'burst_remaining')
+        natural(self.burst_deadline_ms,'burst_deadline_ms')
+        if self.burst_remaining>3:raise ValueError('at most three continuous commands')

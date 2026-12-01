@@ -1,0 +1,142 @@
+FFFF.FFF..F                                                              [100%]
+================================== FAILURES ===================================
+__________ test_one_observed_pause_is_enough_to_prepare[False-INDEX] __________
+
+pose = 'INDEX', jitter = False
+
+    @pytest.mark.parametrize('pose', ['INDEX', 'V'])
+    @pytest.mark.parametrize('jitter', [False, True])
+    def test_one_observed_pause_is_enough_to_prepare(pose, jitter):
+        r,v=rig();start(r,v)
+        # 200ms observed pause; a second 180ms wait must not be added.
+        send(r,v,[sample_frame(t,pose,.009*math.sin((t-2550)*math.pi/200) if jitter else 0)
+                  for t in range(2550,2751,50)])
+>       assert r.controller.state.ready
+E       AssertionError: assert False
+E        +  where False = AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�����̼���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='').ready
+E        +    where AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�����̼���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='') = <hand_v2.application.controller.Controller object at 0x000002B60E9D6BD0>.state
+E        +      where <hand_v2.application.controller.Controller object at 0x000002B60E9D6BD0> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x000002B60E9D6BD0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x000002B60E9D6AB0>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:21: AssertionError
+____________ test_one_observed_pause_is_enough_to_prepare[False-V] ____________
+
+pose = 'V', jitter = False
+
+    @pytest.mark.parametrize('pose', ['INDEX', 'V'])
+    @pytest.mark.parametrize('jitter', [False, True])
+    def test_one_observed_pause_is_enough_to_prepare(pose, jitter):
+        r,v=rig();start(r,v)
+        # 200ms observed pause; a second 180ms wait must not be added.
+        send(r,v,[sample_frame(t,pose,.009*math.sin((t-2550)*math.pi/200) if jitter else 0)
+                  for t in range(2550,2751,50)])
+>       assert r.controller.state.ready
+E       AssertionError: assert False
+E        +  where False = AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...���� �غ�', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='').ready
+E        +    where AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...���� �غ�', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='') = <hand_v2.application.controller.Controller object at 0x000002B60EB4FAA0>.state
+E        +      where <hand_v2.application.controller.Controller object at 0x000002B60EB4FAA0> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x000002B60EB4FAA0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x000002B60EB4F5C0>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:21: AssertionError
+__________ test_one_observed_pause_is_enough_to_prepare[True-INDEX] ___________
+
+pose = 'INDEX', jitter = True
+
+    @pytest.mark.parametrize('pose', ['INDEX', 'V'])
+    @pytest.mark.parametrize('jitter', [False, True])
+    def test_one_observed_pause_is_enough_to_prepare(pose, jitter):
+        r,v=rig();start(r,v)
+        # 200ms observed pause; a second 180ms wait must not be added.
+        send(r,v,[sample_frame(t,pose,.009*math.sin((t-2550)*math.pi/200) if jitter else 0)
+                  for t in range(2550,2751,50)])
+>       assert r.controller.state.ready
+E       AssertionError: assert False
+E        +  where False = AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�غ��ϼ���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='').ready
+E        +    where AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�غ��ϼ���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='') = <hand_v2.application.controller.Controller object at 0x000002B60EB4F1D0>.state
+E        +      where <hand_v2.application.controller.Controller object at 0x000002B60EB4F1D0> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x000002B60EB4F1D0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x000002B60EB4F5F0>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:21: AssertionError
+____________ test_one_observed_pause_is_enough_to_prepare[True-V] _____________
+
+pose = 'V', jitter = True
+
+    @pytest.mark.parametrize('pose', ['INDEX', 'V'])
+    @pytest.mark.parametrize('jitter', [False, True])
+    def test_one_observed_pause_is_enough_to_prepare(pose, jitter):
+        r,v=rig();start(r,v)
+        # 200ms observed pause; a second 180ms wait must not be added.
+        send(r,v,[sample_frame(t,pose,.009*math.sin((t-2550)*math.pi/200) if jitter else 0)
+                  for t in range(2550,2751,50)])
+>       assert r.controller.state.ready
+E       AssertionError: assert False
+E        +  where False = AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�غ��ϼ���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='').ready
+E        +    where AppState(revision=48, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�غ��ϼ���', last_execution=None, visible_hand_ids=('h1',), burst_remaining=3, burst_deadline_ms=14500, burst_end_reason='') = <hand_v2.application.controller.Controller object at 0x000002B60EB99820>.state
+E        +      where <hand_v2.application.controller.Controller object at 0x000002B60EB99820> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x000002B60EB99820>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x000002B60EB99490>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:21: AssertionError
+_____ test_first_command_after_ten_seconds_does_not_expire_the_other_two ______
+
+    def test_first_command_after_ten_seconds_does_not_expire_the_other_two():
+        r,v=rig();start(r,v);feed(r,v,'INDEX',2550,12000)
+        send(r,v,[replace(f,frame_id=f.frame_id+9500,captured_at_ms=f.captured_at_ms+9500)
+                  for f in swipe_series()])
+>       assert r.keyboard.sent_chords==[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]
+E       AssertionError: assert [('ALT', 'LEF...LT', 'RIGHT')] == [('ALT', 'LEF...ALT', 'LEFT')]
+E
+E         Right contains one more item: ('ALT', 'LEFT')
+E         Use -v to get more diff
+
+tests\unit\test_continuous_reliability.py:35: AssertionError
+_ test_approved_command_refreshes_idle_timeout_but_rejected_command_does_not __
+
+    def test_approved_command_refreshes_idle_timeout_but_rejected_command_does_not():
+        c,clock,scheduler,kb,fg=make_app();c.start_burst()
+        scheduler.advance_to(11000);c.neutral(True);scheduler.advance_to(11200)
+        c.handle(event(c,clock));c.flush_executor()
+>       assert c.state.burst_deadline_ms==23200 and c.state.burst_remaining==2
+E       AssertionError: assert (13000 == 23200)
+E        +  where 13000 = AppState(revision=10, context_version=0, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV..., reason='SIMULATED', detail=''), visible_hand_ids=(), burst_remaining=2, burst_deadline_ms=13000, burst_end_reason='').burst_deadline_ms
+E        +    where AppState(revision=10, context_version=0, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV..., reason='SIMULATED', detail=''), visible_hand_ids=(), burst_remaining=2, burst_deadline_ms=13000, burst_end_reason='') = <hand_v2.application.controller.Controller object at 0x000002B60EB4E810>.state
+
+tests\unit\test_continuous_reliability.py:43: AssertionError
+____ test_short_tracking_dropout_pauses_input_without_throwing_away_budget ____
+
+    def test_short_tracking_dropout_pauses_input_without_throwing_away_budget():
+        r,v=rig();start(r,v);feed(r,v,'INDEX',2550,3000)
+        for at in (3050,3100,3150):
+            send(r,v,[replace(sample_frame(at),hands=())])
+            assert not r.controller.state.ready
+>           assert r.controller.state.burst_remaining==3
+E           AssertionError: assert 0 == 3
+E            +  where 0 = AppState(revision=56, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�� ����', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST').burst_remaining
+E            +    where AppState(revision=56, context_version=1, mode=<Mode.BROWSER: 'BROWSER'>, phase='RUNNING', activation=<Activation.ACTIV...�� ����', last_execution=None, visible_hand_ids=(), burst_remaining=0, burst_deadline_ms=0, burst_end_reason='HANDS_LOST') = <hand_v2.application.controller.Controller object at 0x000002B60EBE3D10>.state
+E            +      where <hand_v2.application.controller.Controller object at 0x000002B60EBE3D10> = Runtime(controller=<hand_v2.application.controller.Controller object at 0x000002B60EBE3D10>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x000002B60EBE3D40>, calibration=None, last_camera_log=0, shutdown_guard=None).controller
+
+tests\unit\test_continuous_reliability.py:55: AssertionError
+______ test_jittery_endpoints_allow_three_distinct_swipes_but_no_fourth _______
+
+    def test_jittery_endpoints_allow_three_distinct_swipes_but_no_fourth():
+        r,v=rig();start(r,v)
+        frames=[]
+        for f in swipe_series(interval=50):
+            phase=(f.captured_at_ms-2550)%1400
+            offset=f.hands[0].landmarks[0].x-.5
+            if phase<350 or phase>=850:
+                offset+=.009*math.sin(phase*math.pi/200)
+            frames.append(sample_frame(f.captured_at_ms,'INDEX',offset))
+        send(r,v,frames)
+>       assert r.keyboard.sent_chords==[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]
+E       AssertionError: assert [] == [('ALT', 'LEF...ALT', 'LEFT')]
+E
+E         Right contains 3 more items, first extra item: ('ALT', 'LEFT')
+E         Use -v to get more diff
+
+tests\unit\test_continuous_reliability.py:85: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_continuous_reliability.py::test_one_observed_pause_is_enough_to_prepare[False-INDEX]
+FAILED tests/unit/test_continuous_reliability.py::test_one_observed_pause_is_enough_to_prepare[False-V]
+FAILED tests/unit/test_continuous_reliability.py::test_one_observed_pause_is_enough_to_prepare[True-INDEX]
+FAILED tests/unit/test_continuous_reliability.py::test_one_observed_pause_is_enough_to_prepare[True-V]
+FAILED tests/unit/test_continuous_reliability.py::test_first_command_after_ten_seconds_does_not_expire_the_other_two
+FAILED tests/unit/test_continuous_reliability.py::test_approved_command_refreshes_idle_timeout_but_rejected_command_does_not
+FAILED tests/unit/test_continuous_reliability.py::test_short_tracking_dropout_pauses_input_without_throwing_away_budget
+FAILED tests/unit/test_continuous_reliability.py::test_jittery_endpoints_allow_three_distinct_swipes_but_no_fourth
+8 failed, 3 passed in 1.23s

@@ -1,0 +1,22 @@
+...F.................................................................... [ 80%]
+..................                                                       [100%]
+================================== FAILURES ===================================
+_________ test_open_approach_contact_reopen_emits_one_clap[False-90] __________
+
+interval = 90, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+E       AssertionError: assert [] == [<Gesture.CLAP: 'G15'>]
+E         
+E         Right contains one more item: <Gesture.CLAP: 'G15'>
+E         Use -v to get more diff
+
+tests\unit\test_clap.py:15: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-90]
+1 failed, 89 passed in 2.38s

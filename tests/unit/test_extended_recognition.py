@@ -54,11 +54,11 @@ def test_fist_open_invalid_sequences(kind):
     out=[r.process(sample_frame(1000+t,'FIST'),True) for t in range(0,duration+1,50)]
     if kind=='unknown':out.append(r.process(frame(1000+duration+25,sample_hand('L')),True))
     out += [r.process(sample_frame(1050+duration+t,'OPEN',hand_id='h2' if kind=='hand_change' else 'h1'),True) for t in range(0,301,50)]
-    assert events(out)==[]
+    assert events(out)==([Gesture.BURST_START] if kind=='late_open' else [])
 
 
 def pinched(hand_id,dx,ratio=.1):
-    hand=sample_hand('FIST',hand_id,dx)
+    hand=sample_hand('OPEN',hand_id,dx)
     p=list(hand.landmarks);tip=p[8];p[4]=replace(tip,x=tip.x+.24*ratio)
     return replace(hand,landmarks=tuple(p))
 

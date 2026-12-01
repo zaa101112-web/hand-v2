@@ -1,0 +1,632 @@
+FFFFFFFFFFFFFFFFFFFFFFFF..F....FF                                        [100%]
+================================== FAILURES ===================================
+_________ test_open_approach_contact_reopen_emits_one_clap[False-33] __________
+
+interval = 33, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-50] __________
+
+interval = 50, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-66] __________
+
+interval = 66, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+_________ test_open_approach_contact_reopen_emits_one_clap[False-90] __________
+
+interval = 90, edge = False
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-33] __________
+
+interval = 33, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-50] __________
+
+interval = 50, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-66] __________
+
+interval = 66, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+__________ test_open_approach_contact_reopen_emits_one_clap[True-90] __________
+
+interval = 90, edge = True
+
+    @pytest.mark.parametrize('interval',[33,50,66,90])
+    @pytest.mark.parametrize('edge',[False,True])
+    def test_open_approach_contact_reopen_emits_one_clap(interval,edge):
+        r=GestureRecognizer()
+        output=[r.process(f,True) for f in clap_sequence(interval=interval,edge=edge)]
+>       assert events(output)==[Gesture.CLAP]
+                                ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:15: AttributeError
+______________________ test_clap_is_browser_only_ctrl_w _______________________
+
+    def test_clap_is_browser_only_ctrl_w():
+>       assert action_for(Mode.BROWSER,Gesture.CLAP)==Action.CLOSE_TAB
+                                       ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:20: AttributeError
+________________ test_non_claps_never_close_tabs[still_apart] _________________
+
+kind = 'still_apart'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_non_claps_never_close_tabs[still_near] _________________
+
+kind = 'still_near'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+___________________ test_non_claps_never_close_tabs[prayer] ___________________
+
+kind = 'prayer'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_non_claps_never_close_tabs[one_moves] __________________
+
+kind = 'one_moves'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+__________________ test_non_claps_never_close_tabs[vertical] __________________
+
+kind = 'vertical'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+___________________ test_non_claps_never_close_tabs[fists] ____________________
+
+kind = 'fists'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+___________________ test_non_claps_never_close_tabs[pinch] ____________________
+
+kind = 'pinch'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+__________________ test_non_claps_never_close_tabs[inactive] __________________
+
+kind = 'inactive'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_non_claps_never_close_tabs[not_ready] __________________
+
+kind = 'not_ready'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+____________________ test_non_claps_never_close_tabs[loss] ____________________
+
+kind = 'loss'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_non_claps_never_close_tabs[changed_id] _________________
+
+kind = 'changed_id'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+____________________ test_non_claps_never_close_tabs[gap] _____________________
+
+kind = 'gap'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_non_claps_never_close_tabs[no_reopen] __________________
+
+kind = 'no_reopen'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+____________________ test_non_claps_never_close_tabs[slow] ____________________
+
+kind = 'slow'
+
+    @pytest.mark.parametrize('kind',['still_apart','still_near','prayer','one_moves','vertical','fists','pinch','inactive','not_ready','loss','changed_id','gap','no_reopen','slow'])
+    def test_non_claps_never_close_tabs(kind):
+        r=GestureRecognizer();out=[]
+        for f in clap_sequence():
+            t=f.captured_at_ms-1000
+            if kind=='still_apart':f=clap_frame(f.captured_at_ms)
+            if kind=='still_near':f=clap_frame(f.captured_at_ms,.1)
+            if kind=='prayer':f=clap_frame(f.captured_at_ms,.1 if t<600 else .44)
+            if kind=='one_moves':
+                fixed=clap_frame(f.captured_at_ms).hands[0]
+                # Right hand reaches the fixed left hand; one-hand motion is insufficient.
+                moving=clap_frame(f.captured_at_ms,.44 if t<=250 else max(-.24,.44-(t-250)/300*.68)).hands[1]
+                f=replace(f,hands=(fixed,moving))
+            if kind=='vertical':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,vertical=.35)
+            if kind=='fists':f=clap_frame(f.captured_at_ms,.44 if t<300 else .1,pose='FIST')
+            if kind=='pinch':f=zoom_frame(f.captured_at_ms,.50 if t<300 else .38)
+            if kind=='loss' and t==500:f=replace(f,hands=())
+            if kind=='changed_id' and t>=500:f=replace(f,hands=(replace(f.hands[0],hand_id='replacement'),f.hands[1]))
+            if kind=='gap' and 400<=t<600:continue
+            if kind=='no_reopen' and t>=550:f=clap_frame(f.captured_at_ms,.1)
+            if kind=='slow':f=clap_frame(f.captured_at_ms,.44-t/1100*.34)
+            out.append(r.process(f,kind!='inactive',ready=kind!='not_ready'))
+>       assert Gesture.CLAP not in events(out)
+               ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:47: AttributeError
+_________________ test_pair_input_order_does_not_change_clap __________________
+
+    def test_pair_input_order_does_not_change_clap():
+        r=GestureRecognizer()
+        assert events([r.process(replace(f,hands=tuple(reversed(f.hands))) if i%2 else f,True)
+>                      for i,f in enumerate(clap_sequence())])==[Gesture.CLAP]
+                                                                 ^^^^^^^^^^^^
+E       AttributeError: type object 'Gesture' has no attribute 'CLAP'
+
+tests\unit\test_clap.py:53: AttributeError
+_______ test_one_clap_sends_one_close_and_requires_release_and_cooldown _______
+
+    def test_one_clap_sends_one_close_and_requires_release_and_cooldown():
+        r,v=prepared();send(r,v,clap_sequence(1900))
+>       assert r.keyboard.sent_chords==[('CTRL','W')]
+E       AssertionError: assert [] == [('CTRL', 'W')]
+E         
+E         Right contains one more item: ('CTRL', 'W')
+E         Use -v to get more diff
+
+tests\integration\test_two_hand_commands.py:22: AssertionError
+_____________ test_close_tab_native_key_order_and_cleanup[False] ______________
+
+partial = False
+
+    @pytest.mark.parametrize('partial',[False,True])
+    def test_close_tab_native_key_order_and_cleanup(partial):
+        _,api,_,keyboard,cmd=keyboard_rig()
+        if partial:api.counts=[2]
+>       result,state=keyboard.submit_chord(replace(cmd,action=Action.CLOSE_TAB),('CTRL','W'))
+                                                              ^^^^^^^^^^^^^^^^
+E       AttributeError: type object 'Action' has no attribute 'CLOSE_TAB'
+
+tests\integration\test_two_hand_commands.py:56: AttributeError
+______________ test_close_tab_native_key_order_and_cleanup[True] ______________
+
+partial = True
+
+    @pytest.mark.parametrize('partial',[False,True])
+    def test_close_tab_native_key_order_and_cleanup(partial):
+        _,api,_,keyboard,cmd=keyboard_rig()
+        if partial:api.counts=[2]
+>       result,state=keyboard.submit_chord(replace(cmd,action=Action.CLOSE_TAB),('CTRL','W'))
+                                                              ^^^^^^^^^^^^^^^^
+E       AttributeError: type object 'Action' has no attribute 'CLOSE_TAB'
+
+tests\integration\test_two_hand_commands.py:56: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-33]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-50]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-66]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[False-90]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-33]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-50]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-66]
+FAILED tests/unit/test_clap.py::test_open_approach_contact_reopen_emits_one_clap[True-90]
+FAILED tests/unit/test_clap.py::test_clap_is_browser_only_ctrl_w - AttributeE...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[still_apart]
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[still_near]
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[prayer] - Att...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[one_moves] - ...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[vertical] - A...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[fists] - Attr...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[pinch] - Attr...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[inactive] - A...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[not_ready] - ...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[loss] - Attri...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[changed_id]
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[gap] - Attrib...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[no_reopen] - ...
+FAILED tests/unit/test_clap.py::test_non_claps_never_close_tabs[slow] - Attri...
+FAILED tests/unit/test_clap.py::test_pair_input_order_does_not_change_clap - ...
+FAILED tests/integration/test_two_hand_commands.py::test_one_clap_sends_one_close_and_requires_release_and_cooldown
+FAILED tests/integration/test_two_hand_commands.py::test_close_tab_native_key_order_and_cleanup[False]
+FAILED tests/integration/test_two_hand_commands.py::test_close_tab_native_key_order_and_cleanup[True]
+27 failed, 6 passed in 2.51s

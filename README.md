@@ -4,14 +4,14 @@
 
 **현재 버전은 최종 사용자 확인용 후보입니다.** 자동 테스트 통과가 사람별 손 인식 정확도 검증 완료를 뜻하지는 않습니다.
 
-**최신 실행 파일: [HAND v2 M11 R2 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201) · 2026-12-01**
+**최신 공개 실행 파일: [HAND v2 M11 R6 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202) · 2026-12-02**
 
-사용자가 확인한 M11 R2와 같은 실행 파일입니다. hosu113의 카드형 디자인과 작은 상태창, 양손 OK 확대·축소, 두 주먹 탭 닫기, 최대 3회 연속 동작과 2·3번째 동작 준비 보정을 포함합니다. 최신 소스는 [`codex/design-burst-three`](https://github.com/zaa101112-web/hand-v2/tree/codex/design-burst-three)이며 실행 파일의 코드 기준은 `bc060d3`입니다. 아래 다운로드는 이전 M08이 아닌 **M11 R2**입니다.
+검증한 최신 R6 실행 파일입니다. 한 손 L → V 전체 화면 캡처와 녹화 모드 충돌 수정을 포함합니다. hosu113의 카드형 디자인과 작은 상태창, 양손 OK 확대·축소, 두 주먹 탭 닫기, 최대 3회 연속 동작과 2·3번째 동작 준비 보정을 포함합니다. 최신 소스는 [`codex/design-burst-three`](https://github.com/zaa101112-web/hand-v2/tree/codex/design-burst-three)이며 실행 파일의 코드 기준은 `cbebbcd`입니다. 아래 다운로드는 이전 M08이 아닌 **M11 R6**입니다.
 
 ## 친구가 앱을 실행하려면
 
-1. [M11 R2 실행 파일 다운로드 페이지](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201)를 엽니다.
-2. Assets의 **HAND-v2-M11-R2-20261201.zip**을 받습니다. `Source code (zip)`은 개발용 소스입니다.
+1. [M11 R6 실행 파일 다운로드 페이지](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202)를 엽니다.
+2. Assets의 **HAND-v2-M11-R6-20261202.zip**을 받습니다. `Source code (zip)`은 개발용 소스입니다.
 3. 압축을 모두 풀고 **새 폴더의 HAND-v2.exe**를 실행합니다. `_internal` 폴더도 함께 있어야 합니다. 예전 바로가기 대신 새 EXE를 실행하세요.
 4. 카메라를 선택하고 **카메라 켜기 → V 0.6초 → 손 펼침 → 동작 가능** 순서로 시작합니다. 카메라 번호는 PC마다 다릅니다.
 5. Chrome 창을 앞에 두고 본문을 한 번 클릭한 뒤 손동작을 합니다. 매 동작 후 손을 펼쳐 다시 준비합니다.
@@ -34,6 +34,7 @@ ZIP 안의 **사용안내.html**에 이미지·캡처·연습·설정 사용법�
 | 엄지 0.6초 유지 | 북마크 창 | Ctrl + D |
 | 주먹 0.25초 → 1.2초 안에 펼침 | 닫은 탭 복구 | Ctrl + Shift + T |
 | 양손 L 0.8초 유지 | 앱의 영역 캡처 시작 | 앱 내부 기능 |
+| 한 손 L 0.8초 → 손 펼침 → V 좌우 쓸기 (R6) | Windows 캡처 도구 → 전체 화면 한 번 캡처 | 캡처 도구 전경에서만; 확인 후 계속 + 손 펼침 |
 | 두 주먹을 벌려 준비 → 모으기 → 다시 벌리기 | 현재 탭 닫기 | Ctrl + W |
 
 탭 닫기는 두 주먹을 벌려 멈추고 ‘준비 완료’를 확인한 뒤, 가볍게 모아 ‘다시 벌리면 탭 닫기’가 표시되면 주먹을 유지하며 다시 벌립니다. 펼친 손 박수는 사용하지 않습니다. 줌은 양손 OK 모양으로 구별합니다. 닫기 후 1.5초와 손 펼침이 필요하며, 손이 겹쳐 추적이 끊기면 취소합니다. 마지막 탭이면 Chrome 창도 닫힙니다. `Ctrl+Shift+T`로 복구할 수 있습니다.
@@ -41,8 +42,6 @@ ZIP 안의 **사용안내.html**에 이미지·캡처·연습·설정 사용법�
 뒤로/앞으로는 방문 기록이 있는 탭에서 확인하세요. 북마크 창을 닫은 뒤 작은 상태창에서 **계속**을 누르고 손을 펼쳐야 다음 명령을 실행합니다. 캡처 영역은 실제 마우스나 키보드로 선택하고 Enter로 저장합니다.
 
 ## 코드를 함께 개발하려면
-
-기본 `master` 브랜치는 이전 앱 소스를 보존합니다. 아래 명령으로 **최신 `codex/design-burst-three` 브랜치**를 받으세요. 앱을 실행만 할 때는 위의 M11 R2 ZIP을 받으면 됩니다.
 
 Windows 11 x64와 Python 3.12를 기준으로 개발했습니다. 저장소에는 모델과 기본 설정이 포함되어 있습니다.
 
@@ -65,17 +64,16 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe scripts/build_windows.py --label local-build
 ```
 
-개발할 때 [개발 원칙](https://github.com/zaa101112-web/hand-v2/blob/codex/design-burst-three/AGENTS.md), [설계서](https://github.com/zaa101112-web/hand-v2/blob/codex/design-burst-three/docs/design.html), [1 MD 구현 계획](https://github.com/zaa101112-web/hand-v2/blob/codex/design-burst-three/docs/implementation-plan.html)을 먼저 참고합니다. HTML 문서는 내려받아 브라우저로 열면 원래 레이아웃으로 볼 수 있습니다. 경량 헥사고날·생성자 의존성 주입·TDD를 적용하며 5 MD 범위별 검증 커밋을 보존했습니다.
+개발할 때 [개발 원칙](AGENTS.md), [설계서](docs/design.html), [1 MD 구현 계획](docs/implementation-plan.html)을 먼저 참고합니다. HTML 문서는 내려받아 브라우저로 열면 원래 레이아웃으로 볼 수 있습니다. 경량 헥사고날·생성자 의존성 주입·TDD를 적용하며 5 MD 범위별 검증 커밋을 보존했습니다.
 
 ## 확인한 범위
 
-- 최신 M11 R2 자동 회귀 **557개 통과, 실패 0개**.
-- 작성한 관절 경로 → 제품 인식기 → 실제 Chrome: 연속 3회 실행·4회차 차단, 양손 확대·축소·두 주먹 탭 닫기 확인. 사람별 손 인식률 측정과는 구분합니다.
-- 이 EXE의 카메라 검사: **279프레임, 29.76fps, 오류 0건, 정상 종료 813ms**.
-- 배포 ZIP CRC와 바이너리·소스 해시를 검증했습니다. `BUILD-INFO.json`에 M11 R2가 표시됩니다.
-- 이전 M07의 20분 기록과 M08의 캡처 검증은 과거 결과이며 최신 EXE의 장기 시험으로 표시하지 않습니다.
-- 사람별 손 인식률, 새 PC 및 실제 100/125% 화면 배율 등의 검증은 남아 있어 사전 배포로 공유합니다.
+- 자동 테스트 **639개 통과**.
+- 작성 관절 → 실제 Windows 캡처 도구: 전체 화면 2560×1600 및 네 지점 색상 일치, 잔류 키 0.
+- 새 R6 앱 카메라 연결·약 29.5fps 표시, 개발/실사용 모드 offscreen 정상 시작·종료.
+- ZIP CRC와 포함 바이너리·소스 해시 검증. `BUILD-INFO.json`에 M11 R6와 소스 커밋 표시.
+- 실손 인식률·새 PC·다중 모니터 미검증. 이전 버전의 Chrome·장기 카메라 검사는 R6 실측으로 표시하지 않습니다.
 
-[최신 QA](https://github.com/zaa101112-web/hand-v2/blob/codex/design-burst-three/docs/validation/m11-reliability-qa.html) · [기계 판독 결과](https://github.com/zaa101112-web/hand-v2/blob/codex/design-burst-three/docs/validation/m11-reliability.json) · [공유 배포 설명](docs/sharing-release-notes.md)
+[최신 QA](docs/validation/m11-snip-photo-qa.html) · [기계 판독 결과](docs/validation/m11-snip-photo.json) · [공유 안내](docs/sharing-release-notes.md)
 
 설정과 진단 로그는 `%LOCALAPPDATA%/HAND-v2`에 저장됩니다. 사용자 설정·카메라 영상·로컬 가상환경·배포 ZIP은 소스 Git에 포함하지 않습니다. 실행 ZIP은 GitHub Releases에서 제공합니다.

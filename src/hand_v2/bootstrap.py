@@ -111,6 +111,10 @@ class Runtime:
 
     def pump(self):
         if self.workspace:self.workspace.tick()
+        snipping=self.workspace.snipping_tool if self.workspace else None
+        if snipping and hasattr(snipping,'drain'):
+            from hand_v2.domain.models import Action
+            for result in snipping.drain():self.controller.on_execution_result(result,Action.SNIP_FULLSCREEN)
         if self.practice_runtime:
             self.practice_runtime.scheduler.run_due();self.practice_runtime.controller.tick()
         if hasattr(self.keyboard, 'drain'):
@@ -188,6 +192,8 @@ class Runtime:
         if self.camera:self.camera.set_preview(enabled)
 
     def close(self):
+        snipping=self.workspace.snipping_tool if self.workspace else None
+        if snipping and hasattr(snipping,'close') and not snipping.close():return False
         if self.image_loader:self.image_loader.close()
         if self.camera and self.camera.session is not None:return False
         closed = self.keyboard.close() if hasattr(self.keyboard,'close') else True
@@ -231,7 +237,11 @@ def build_runtime(mode=ExecutionMode.SIMULATED, clock=None, initialize=True,sett
     runtime.settings=validate_config(settings or read_defaults());runtime.config_store=config_store
     runtime.camera_index=runtime.settings['camera']['index'];runtime.preview_enabled=runtime.settings['display']['preview']
     from hand_v2.application.workspace import DesktopWorkspace
-    runtime.workspace=DesktopWorkspace(controller,clock,ids)
+    snipping_tool=None
+    if mode==ExecutionMode.REAL:
+        from hand_v2.adapters.windows.snipping import WindowsSnippingTool,AsyncSnippingTool
+        snipping_tool=AsyncSnippingTool(WindowsSnippingTool(foreground=foreground,clock=clock),clock)
+    runtime.workspace=DesktopWorkspace(controller,clock,ids,snipping_tool)
     controller.app_actions=runtime.workspace
     from hand_v2.adapters.jobs import LatestJob
     from hand_v2.adapters.image_files import load_images

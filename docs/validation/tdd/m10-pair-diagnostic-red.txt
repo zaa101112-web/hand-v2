@@ -1,0 +1,23 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_pair_reason_diagnostics_are_bounded_and_exclude_landmarks ________
+
+    def test_pair_reason_diagnostics_are_bounded_and_exclude_landmarks():
+        from tests.unit.test_vision_control import rig
+        class Sink:
+            def __init__(self):self.rows=[]
+            def record(self, kind, **fields):self.rows.append((kind, fields))
+        runtime, vision = rig(); sink = Sink(); runtime.controller.events = sink
+        runtime.controller.activate()
+        for t in range(0, 1001, 25):
+            runtime.scheduler.advance_to(1000+t)
+            vision.accept(ok_frame(1000+t, ratio=.8 if t%50 else .1))
+        rows = [fields for kind, fields in sink.rows if kind == 'state']
+>       assert 1 <= len(rows) <= 5
+E       assert 1 <= 0
+E        +  where 0 = len([])
+
+tests\unit\test_pair_usability.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_pair_usability.py::test_pair_reason_diagnostics_are_bounded_and_exclude_landmarks
+1 failed in 0.58s

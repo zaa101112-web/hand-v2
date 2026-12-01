@@ -7,6 +7,7 @@ _BROWSER = {
     Gesture.ZOOM_IN: Action.ZOOM_IN, Gesture.ZOOM_OUT: Action.ZOOM_OUT,
     Gesture.CIRCLE: Action.RELOAD, Gesture.THUMB: Action.BOOKMARK,
     Gesture.FIST_OPEN: Action.REOPEN_TAB,
+    Gesture.CLAP: Action.CLOSE_TAB,
 }
 _IMAGE = {
     Gesture.LEFT: Action.PREV_IMAGE, Gesture.RIGHT: Action.NEXT_IMAGE,
@@ -20,6 +21,7 @@ _CHORDS = {
     Action.ZOOM_IN: ("CTRL", "ADD"), Action.ZOOM_OUT: ("CTRL", "SUBTRACT"),
     Action.RELOAD: ("CTRL", "R"), Action.BOOKMARK: ("CTRL", "D"),
     Action.REOPEN_TAB: ("CTRL", "SHIFT", "T"),
+    Action.CLOSE_TAB: ("CTRL", "W"),
 }
 
 
@@ -30,8 +32,12 @@ def action_for(mode, gesture):
         return None
     if gesture == Gesture.START:
         return Action.ACTIVATE
+    if gesture == Gesture.BURST_START:
+        return Action.START_BURST
     if gesture == Gesture.FRAME:
         return Action.CAPTURE
+    if gesture == Gesture.SNIP:
+        return Action.OPEN_SNIPPING_TOOL
     return (_BROWSER if mode == Mode.BROWSER else _IMAGE).get(gesture)
 
 
@@ -40,4 +46,5 @@ def chord_for(action):
 
 
 def target_for(mode, action):
-    return "CHROME" if mode == Mode.BROWSER and action not in (Action.ACTIVATE, Action.STOP, Action.CAPTURE) else "APP"
+    if action==Action.SNIP_FULLSCREEN:return 'SNIPPING_TOOL'
+    return "CHROME" if mode == Mode.BROWSER and action not in (Action.ACTIVATE, Action.START_BURST, Action.STOP, Action.CAPTURE, Action.OPEN_SNIPPING_TOOL) else "APP"

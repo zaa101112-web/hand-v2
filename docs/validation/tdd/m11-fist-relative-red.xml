@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="24" time="3.845" timestamp="2026-12-01T15:07:24.461127+09:00" hostname="준식"><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.5-33]" time="0.134"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, left_share = 0.5
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.5-50]" time="0.094"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, left_share = 0.5
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.5-66]" time="0.070"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, left_share = 0.5
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.5-90]" time="0.052"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, left_share = 0.5
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.85-33]" time="0.137"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, left_share = 0.85
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.85-50]" time="0.089"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, left_share = 0.85
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.85-66]" time="0.064"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, left_share = 0.85
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.85-90]" time="0.048"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, left_share = 0.85
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[1.0-33]" time="0.142"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, left_share = 1.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[1.0-50]" time="0.080"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, left_share = 1.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[1.0-66]" time="0.056"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, left_share = 1.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[1.0-90]" time="0.043"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, left_share = 1.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.0-33]" time="0.116"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 33, left_share = 0.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.0-50]" time="0.080"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 50, left_share = 0.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.0-66]" time="0.054"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 66, left_share = 0.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_visible_fists_near_and_reopen_once_with_unequal_hand_motion[0.0-90]" time="0.044"><failure message="AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]&#10;  &#10;  Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;&#10;  Use -v to get more diff">interval = 90, left_share = 0.0
+
+    @pytest.mark.parametrize('interval', [33, 50, 66, 90])
+    @pytest.mark.parametrize('left_share', [.5, .85, 1.0, 0.0])
+    def test_visible_fists_near_and_reopen_once_with_unequal_hand_motion(interval, left_share):
+        r = GestureRecognizer(); tracker = HandIdentityTracker(); out = []
+        for frame in near_bump(interval=interval, left_share=left_share):
+            frame = replace(frame, hands=tracker.update(frame.hands,640,480))
+            out.append(r.process(frame, True))
+&gt;       assert events(out) == [Gesture.CLAP]
+E       AssertionError: assert [] == [&lt;Gesture.CLAP: 'G15'&gt;]
+E         
+E         Right contains one more item: &lt;Gesture.CLAP: 'G15'&gt;
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:40: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_small_preparation_adjustment_does_not_start_close_timeout" time="0.032"><failure message="AssertionError: assert 'CLAP_CLOSING' == 'CLAP_APART'&#10;  &#10;  - CLAP_APART&#10;  + CLAP_CLOSING">def test_small_preparation_adjustment_does_not_start_close_timeout():
+        r = GestureRecognizer()
+        for at in range(1000, 1301, 50): r.process(near_frame(at,2.4),True)
+        for at in range(1350, 3101, 50):
+            result = r.process(near_frame(at,2.28,left_share=1),True)
+            assert result.gesture is None
+&gt;           assert result.reason == 'CLAP_APART'
+E           AssertionError: assert 'CLAP_CLOSING' == 'CLAP_APART'
+E             
+E             - CLAP_APART
+E             + CLAP_CLOSING
+
+tests\unit\test_fist_relative_contact.py:49: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_small_or_distant_approach_does_not_close[1.9]" time="0.075" /><testcase classname="tests.unit.test_fist_relative_contact" name="test_small_or_distant_approach_does_not_close[2.0]" time="0.076" /><testcase classname="tests.unit.test_fist_relative_contact" name="test_small_or_distant_approach_does_not_close[2.2]" time="0.072" /><testcase classname="tests.unit.test_fist_relative_contact" name="test_near_fists_without_reopen_never_close" time="0.104" /><testcase classname="tests.unit.test_fist_relative_contact" name="test_translating_both_fists_together_never_closes" time="0.095" /><testcase classname="tests.unit.test_fist_relative_contact" name="test_near_path_reaches_controller_once_and_requires_rearm" time="0.893"><failure message="AssertionError: assert [] == [('CTRL', 'W')]&#10;  &#10;  Right contains one more item: ('CTRL', 'W')&#10;  Use -v to get more diff">def test_near_path_reaches_controller_once_and_requires_rearm():
+        from tests.integration.test_two_hand_commands import prepared, send
+        r,v=prepared()
+        send(r,v,near_bump(start=1900,left_share=1))
+&gt;       assert r.keyboard.sent_chords == [('CTRL','W')]
+E       AssertionError: assert [] == [('CTRL', 'W')]
+E         
+E         Right contains one more item: ('CTRL', 'W')
+E         Use -v to get more diff
+
+tests\unit\test_fist_relative_contact.py:77: AssertionError</failure></testcase><testcase classname="tests.unit.test_fist_relative_contact" name="test_waiting_and_wrong_foreground_still_block_close" time="0.171" /></testsuite></testsuites>

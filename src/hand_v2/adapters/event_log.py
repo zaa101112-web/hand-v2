@@ -7,7 +7,7 @@ from threading import Thread
 
 class JsonlEvents:
     FIELDS={'command_id','event_id','frame_id','context','epoch','status','reason','action','gesture','target',
-            'input_ms','capture_to_result_ms','release_ms','frame_age_ms','inference_ms','fps','at_ms','revision','owned_count','dropped'}
+            'input_ms','capture_to_result_ms','release_ms','frame_age_ms','inference_ms','fps','at_ms','revision','owned_count','dropped','remaining','deadline_ms'}
     LEVELS={'DEBUG':10,'INFO':20,'WARNING':30,'ERROR':40}
     def __init__(self,folder,max_bytes=5*1024*1024,max_files=3,level='INFO'):
         self.queue=Queue(maxsize=2048);self.error='';self.dropped=0;self.closed=False;self.level=level
@@ -15,7 +15,7 @@ class JsonlEvents:
         self.thread=Thread(target=self._run,name='HAND-event-log',daemon=True);self.thread.start()
     def record(self,kind,level='INFO',**fields):
         if self.closed or self.LEVELS.get(level,20)<self.LEVELS.get(self.level,20):return
-        row={'kind':kind if kind in ('command','gesture','stop','release','camera','state','shutdown','capture') else 'event',
+        row={'kind':kind if kind in ('command','gesture','stop','release','camera','state','shutdown','capture','burst') else 'event',
              'utc':datetime.now(timezone.utc).isoformat(),'level':level}
         for key,value in fields.items():
             if key not in self.FIELDS:continue

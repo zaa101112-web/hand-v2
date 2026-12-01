@@ -16,8 +16,13 @@ class HandIdentityTracker:
         diag=math.hypot(width,height)
         centers=[(sum(h.landmarks[i].x for i in (0,5,9,13,17))*width/5,
                   sum(h.landmarks[i].y for i in (0,5,9,13,17))*height/5) for h in hands]
+        spans=[max(distance((h.landmarks[a].x*width,h.landmarks[a].y*height),
+                            (h.landmarks[b].x*width,h.landmarks[b].y*height))
+                   for a,b in ((5,17),(0,9))) for h in hands]
         previous=list(self.previous.items())
-        ambiguous=len(centers)==2 and distance(centers[0],centers[1])<diag*.06
+        # A fixed fraction of the entire frame rejected distinct small fists
+        # near contact. Use visible palm scale, with a 12px resolution floor.
+        ambiguous=len(centers)==2 and distance(centers[0],centers[1])<max(12,min(spans)*.35)
         assignments={};used=set()
         candidates=sorted((distance(center,old)/diag,i,key) for i,center in enumerate(centers) for key,old in previous)
         if not ambiguous:

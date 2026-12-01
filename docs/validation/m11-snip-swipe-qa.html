@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAND M11 R5 전체 화면 캡처 QA</title>
+<style>body{font:16px/1.7 system-ui,"Malgun Gothic",sans-serif;margin:40px auto;padding:0 24px;max-width:960px;color:#163d39}h1,h2{color:#087f76}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #ccdcd9;text-align:left}aside{background:#fff4d9;padding:18px}</style>
+<h1>M11 R5 · V 좌우 쓸기로 전체 화면 캡처</h1><p>2026-12-02 · ADR-24 / V2-T49 · M11 후속. 추가 5 MD 완료로 계산하지 않습니다.</p>
+<aside>구현·자동 테스트·실행 파일 준비 완료. Windows 전체 화면 크기 이미지 생성은 이전 UIA 오버레이 경로에서 관측했습니다. 테스트 화면 일치 검사는 실패했고, 최종 편집 창 경로의 실기 재검증은 사용자 Esc로 중단되어 미실행입니다. 실손 성공률·새 PC 검증 완료를 뜻하지 않습니다.</aside>
+<h2>사용 순서와 변경</h2><p>제어 시작 → 한 손 L 0.8초로 캡처 도구 편집 창 → 손 펼침·캡처 가능 확인 → V를 잠깐 멈춘 뒤 좌우 쓸기 → 전체 화면 캡처 요청 한 번 → Windows에서 결과 확인·저장 → HAND 계속. 기존 Chrome V 탭 이동과 양손 동작, 3회 연속 기능은 유지합니다.</p>
+<p>캡처 전경·문맥·시효를 재확인하며 마우스·키보드 입력은 합성하지 않습니다. UIA는 별도 스레드에서 취소 신호를 검사합니다. 요청 중 계속을 차단하고 완료/실패 결과를 받은 뒤 상태를 갱신합니다. 연습·재생은 외부 캡처 실행이 없습니다.</p>
+<h2>자동 검증</h2><table><tr><th>검사</th><th>관측</th></tr>
+<tr><td>TDD RED</td><td>기능 11 실패 / 13 통과 → 구현. 비동기 계속/예외 2 실패 / 1 통과 → 수정.</td></tr>
+<tr><td>최종 전체 회귀</td><td>635 통과 / 실패·오류·건너뜀 0. 20.47초, offscreen. <a href="m11-snip-swipe-tests.xml">JUnit XML</a></td></tr>
+<tr><td>최종 경계 검사</td><td>기능·작업 스레드 27개, UIA 계약 5개. 편집 창 New 1회/오버레이 중복 방지, 다른 프로세스·접힌·숨긴 항목 제외, 모호성 거절, 모드 선택 후 취소를 확인했습니다. 가짜 UI 트리 검사이며 Windows 실기 결과로 세지 않습니다.</td></tr>
+<tr><td>새 실행 파일</td><td>새 staging 빌드 성공·빌드 중 소스 불변·복사한 1475개 파일 SHA-256 일치. DEV_SIMULATED 및 WINDOWS_REAL offscreen 시작·종료 정상. 실사용 모드에서 comtypes/UIAutomation 래퍼 로드를 확인했으며 실제 캡처·카메라는 실행하지 않았습니다.</td></tr></table>
+<h2>Windows 실제 관측</h2><table><tr><th>검사</th><th>결과와 제한</th></tr>
+<tr><td>초기 URI 방식 2회</td><td>클립보드 변경 없음. 실행 요청 성공을 캡처 성공으로 간주하지 않았으며 UIA 방식으로 교체했습니다. 원본 실패 기록을 보존합니다.</td></tr>
+<tr><td>이전 UIA 오버레이 경로</td><td>작성 관절 → 제품 인식기 G01/G17/G05 → 실제 캡처 도구. 클립보드 변경 및 2560×1600 이미지(현재 화면 크기) 확인, 잔류 키 0. 그러나 4색 시험 창이 앞에 오지 않아 픽셀 검사 실패. 해당 보고서 success=false를 그대로 유지합니다.</td></tr>
+<tr><td>최종 편집 창 + 좁힌 UIA 탐색</td><td>실기 미실행. L만으로 자동 촬영되는 것을 방지하려고 편집 창 진입으로 변경했고, 기존 편집 창의 접힌 모드 항목과 중복 매칭하지 않도록 탐색을 제한했습니다. 이 최종 경로는 계약 테스트 통과 후 새 번들에 포함했으나 사용자 Esc로 화면 조작을 멈춰 실제 재검증하지 못했습니다.</td></tr>
+<tr><td>실손·새 PC·다른 언어·다중 모니터</td><td>미실행. 합성 관절 경로와 자동 시험을 실손 인식률로 표시하지 않습니다.</td></tr></table>
+<h2>파일</h2><p>로컬 실행 파일: dist/HAND-v2-M11-R5-20261202/HAND-v2.exe<br>SHA-256: 3ea7b4187beb2bf71372af4d3451fed17b798623c000e950342cf0222d071ec2<br>GitHub 공개 실행 파일은 M11 R2 그대로입니다.</p>
+<p><a href="m11-snip-swipe.json">기계 판독 결과</a> · <a href="../design.html#snip-v-fullscreen">설계</a> · <a href="../user-guide.html#one-hand-windows-capture">사용법</a></p></html>

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-01",
+  "requirements": [
+    "ADR-21",
+    "V2-T46"
+  ],
+  "base": "5dafd70",
+  "scope": "M11 follow-up; not another five man-days",
+  "automatic": {
+    "passed": 557,
+    "failed": 0,
+    "seconds": 26.904,
+    "evidence": "tdd/m11-reliability-final-green.xml"
+  },
+  "tdd": {
+    "initial_red_failed": 8,
+    "initial_red_passed": 3,
+    "evidence": "tdd/m11-reliability-red.xml",
+    "dropout_tick_red_failed": 1,
+    "dropout_tick_evidence": "tdd/m11-reliability-loss-red.xml"
+  },
+  "changes": [
+    "Measured preparation pause credited once; fresh stable sample after 600ms cooldown",
+    "Continuous-only 2% short-edge pause excursion; preparation jitter excluded from new path",
+    "Twelve-second inactivity deadline refreshed only by approved commands; maximum three unchanged",
+    "Temporary tracking dropout pauses and resets paths; 250ms loss cancels session",
+    "Visible exit cause and bounded session event logging"
+  ],
+  "diagnosis": {
+    "observed": "G16 entry followed by first BACK after about 10.6s; later REARM_REQUIRED",
+    "limitation": "Event records are transitions, not attempts or human accuracy. No camera frames or landmarks stored."
+  },
+  "chrome": {
+    "status": "PASS",
+    "continuous_report": "m11-reliability-final-chrome.json",
+    "checks": 4,
+    "max_frame_gap_ms": 63,
+    "scenario": "9.5s initial preparation; 0.009 normalized endpoint oscillation; 75ms empty-hand frames; three navigations, fourth blocked",
+    "two_hand_report": "m11-reliability-two-hand.json",
+    "two_hand_checks": 3,
+    "two_hand_max_gap_ms": 31,
+    "owned_keys": [],
+    "limitation": "Authored landmarks through production recognizer into real Chrome; not human accuracy."
+  },
+  "camera": {
+    "status": "PASS",
+    "report": "m11-reliability-camera.json",
+    "frames": 279,
+    "fps": 29.76,
+    "startup_seconds": 5.625,
+    "stop_ms": 813,
+    "errors": []
+  },
+  "human_accuracy": "NOT_RUN",
+  "clean_pc_test": "NOT_RUN",
+  "earlier_candidate": "m11-reliability-build.json; superseded by final build after UI tick/dropout boundary regression",
+  "build": {
+    "exe": "dist/HAND-v2-M11-R2-20261201/HAND-v2.exe",
+    "exe_sha256": "935a7d2152930f85d980523e092598ab81ef1c60c8e7d270efae011870e202ca",
+    "verified_copy_files": 1302,
+    "bytes": 408415390,
+    "offscreen_smoke_exit_code": 0,
+    "manifest": "m11-reliability-final-artifact-manifest.json",
+    "source_manifest": "m11-reliability-final-source-manifest.json"
+  },
+  "portable_archive": {
+    "path": "dist/HAND-v2-M11-R2-20261201.zip",
+    "bytes": 162830301,
+    "sha256": "c0a235e6168237031a5f3561e90427f473f642dfc63c294eabe480eafd00416c",
+    "files": 1304,
+    "crc_verified": true
+  },
+  "ui": {
+    "status": "PASS",
+    "offscreen_images": [
+      "m11-reliability-timeout-ui.png",
+      "m11-reliability-timeout-mini.png"
+    ],
+    "main_size": [
+      1040,
+      720
+    ],
+    "status_label_width": 335,
+    "text_width": 305,
+    "camera_images_saved": false
+  },
+  "source_verified_against_final_build": true,
+  "handoff": {
+    "status": "READY_FOR_USER",
+    "exe": "dist/HAND-v2-M11-R2-20261201/HAND-v2.exe",
+    "camera_index": 1,
+    "observed_fps": 30.0,
+    "control_state": "WAITING",
+    "mini_panel_visible": true,
+    "foreground": "Chrome",
+    "manual_tabs": "A/B/C; C selected; history 10; zoom 100%; scroll 0",
+    "human_accuracy_evaluated": false
+  }
+}
