@@ -4,6 +4,7 @@ from hand_v2.domain.mapping import action_for, chord_for, target_for
 from hand_v2.domain.models import (Action, Activation, AppState, Command, ExecutionMode,
                                    Gesture, Mode, Result, Status)
 from hand_v2.domain.queue import CommandQueue
+from hand_v2.domain.continuous import CONTINUOUS_ACTIONS
 from .ports import Clock, ForegroundPort, IdSource, KeyboardPort, TimerPort, UiPort,EventSink
 
 
@@ -35,8 +36,32 @@ class Controller:
         self.ui.render_state(self.state)
 
     def _set(self, **changes):
+        if self.state.burst_remaining and (
+                changes.get('context_version',self.state.context_version)!=self.state.context_version
+                or changes.get('activation')==Activation.WAITING
+                or changes.get('dialog_lock') or changes.get('confirmation_pending')
+                or changes.get('blocked_reasons')):
+            changes.update(burst_remaining=0,burst_deadline_ms=0,burst_end_reason='CONTEXT')
         self.state = replace(self.state, revision=self.state.revision+1, **changes)
         self._publish()
+
+    def start_burst(self):
+        if self.state.burst_remaining or self.state.mode==Mode.CAPTURE:return False
+        if self.state.mode==Mode.BROWSER and not self.refresh_target().is_chrome:return False
+        if not self.activate():return False
+        self._reset_neutral()
+        self._set(burst_remaining=3,burst_deadline_ms=self.clock.now_ms()+12000,
+                  burst_end_reason='',ready=False)
+        return True
+
+    def cancel_burst(self,reason):
+        if self.state.burst_remaining:
+            self._reset_neutral()
+            self._set(burst_remaining=0,burst_deadline_ms=0,burst_end_reason=reason,ready=False)
+
+    def expire_burst(self):
+        if self.state.burst_remaining and self.clock.now_ms()>=self.state.burst_deadline_ms:
+            self.cancel_burst('TIMEOUT')
 
     def initialize(self, camera_ready=False):
         blocked = frozenset() if camera_ready else frozenset({"CAMERA_UNAVAILABLE"})
@@ -178,6 +203,7 @@ class Controller:
         self.request_release()
 
     def hands_lost(self):
+        self.cancel_burst('HANDS_LOST')
         self._reset_neutral()
         self._set(ready=False, visible_hand_ids=(), last_candidate="손 없음")
 
@@ -190,11 +216,13 @@ class Controller:
         if snapshot.identity != self._target_identity:
             self._target_identity = snapshot.identity
             if self.state.mode == Mode.BROWSER:
+                self.cancel_burst('TARGET_CHANGED')
                 self._reset_neutral()
                 self._set(ready=False)
         return snapshot
 
     def tick(self):
+        self.expire_burst()
         self.refresh_target()
         if self._candidate_at is not None and self.clock.now_ms()-self._candidate_at > 250:
             self._candidate_at = None
@@ -235,6 +263,7 @@ class Controller:
         return self._record(Result(source_id, self.state.context_version, self.clock.now_ms(), Status.BLOCKED, reason))
 
     def handle(self, event):
+        self.expire_burst()
         now = self.clock.now_ms()
         if event.event_id in self._seen:
             return self._blocked(event.event_id, "DUPLICATE")
@@ -249,6 +278,9 @@ class Controller:
             return None
         if action == Action.ACTIVATE:
             self.activate()
+            return None
+        if action == Action.START_BURST:
+            self.start_burst()
             return None
         if action is None:
             return self._blocked(event.event_id, "UNBOUND_GESTURE")
@@ -273,7 +305,13 @@ class Controller:
                            epoch=event.camera_epoch,gesture=event.gesture,action=action,target=target,at_ms=now)
         self._cooldown_until = now + (1500 if action in (Action.BOOKMARK, Action.CAPTURE, Action.CLOSE_TAB) else 600)
         self._reset_neutral()
-        self._set(ready=False)
+        remaining=self.state.burst_remaining
+        if remaining:
+            remaining=remaining-1 if action in CONTINUOUS_ACTIONS else 0
+            self._set(ready=False,burst_remaining=remaining,
+                      burst_deadline_ms=self.state.burst_deadline_ms if remaining else 0,
+                      burst_end_reason='' if remaining else 'FINISHED')
+        else:self._set(ready=False)
         return cmd
 
     def flush_executor(self):
@@ -295,6 +333,7 @@ class Controller:
             else:
                 current = self.foreground.snapshot()
                 if not current.is_chrome or current.identity != cmd.target_snapshot.identity:
+                    self.cancel_burst('TARGET_CHANGED')
                     self._blocked(cmd.command_id, "TARGET_CHANGED")
                     self._reset_neutral()
                     self._set(ready=False)
@@ -310,6 +349,8 @@ class Controller:
         if result.context_version != self.state.context_version:
             return
         self._record(result)
+        if result.status in (Status.BLOCKED,Status.FAILED,Status.CANCELLED):
+            self.cancel_burst('INPUT_RESULT')
         if result.status == Status.FAILED:
             self.block("INPUT_FAILED")
         elif result.status == Status.SENT and action == Action.BOOKMARK:

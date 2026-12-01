@@ -2,6 +2,7 @@ from PySide6.QtCore import Qt, QVariantAnimation, QRectF, QEasingCurve
 from PySide6.QtGui import QPainter, QImage, QColor,QShortcut,QKeySequence
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel
 from hand_v2.domain.models import Action
+from .presentation import label
 
 
 class ImageCanvas(QWidget):
@@ -28,28 +29,33 @@ class ImageCanvas(QWidget):
         self.update()
 
     def paintEvent(self,event):
-        p=QPainter(self);p.fillRect(self.rect(),QColor('#e7edf2'))
+        p=QPainter(self);p.setRenderHint(QPainter.RenderHint.Antialiasing);p.setPen(QColor('#e1e7ed'));p.setBrush(QColor('#f5f7fa'));p.drawRoundedRect(QRectF(self.rect()).adjusted(1,1,-1,-1),14,14)
         if self.image and not self.image.isNull():
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             factor=min(self.width()/self.image.width(),self.height()/self.image.height())*self.gallery.scale
             w,h=self.image.width()*factor,self.image.height()*factor
             p.drawImage(QRectF((self.width()-w)/2+self.offset,(self.height()-h)/2,w,h),self.image)
-        else:p.drawText(self.rect(),Qt.AlignmentFlag.AlignCenter,'이미지 파일 또는 폴더를 여세요.')
+        else:
+            p.setPen(QColor('#64748b'))
+            p.drawText(self.rect(),Qt.AlignmentFlag.AlignCenter,'이미지 파일 또는 폴더를 여세요.')
         p.end()
 
 
 class ImagePanel(QWidget):
     def __init__(self, workspace, open_files, parent=None):
         super().__init__(parent);self.workspace=workspace;self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        layout=QVBoxLayout(self);row=QHBoxLayout();layout.addLayout(row)
+        layout=QVBoxLayout(self);layout.setContentsMargins(0,0,0,0);layout.setSpacing(9);row=QHBoxLayout();layout.addLayout(row)
         for title,callback in [('파일 열기',lambda:open_files(False)),('폴더 열기',lambda:open_files(True))]:
             b=QPushButton(title);b.clicked.connect(callback);row.addWidget(b)
-        self.previous_button=self._button('← 이전',Action.PREV_IMAGE,row)
-        self.next_button=self._button('다음 →',Action.NEXT_IMAGE,row)
-        self._button('−',Action.ZOOM_OUT,row);self._button('+',Action.ZOOM_IN,row);self._button('화면 맞춤 · 0',Action.FIT_IMAGE,row)
+        row.addStretch(1)
+        navigation=QHBoxLayout();layout.addLayout(navigation)
+        self.previous_button=self._button('← 이전',Action.PREV_IMAGE,navigation)
+        self.next_button=self._button('다음 →',Action.NEXT_IMAGE,navigation)
+        navigation.addStretch(1)
+        self._button('-',Action.ZOOM_OUT,navigation);self._button('+',Action.ZOOM_IN,navigation);self._button('화면 맞춤 · 0',Action.FIT_IMAGE,navigation)
         self.canvas=ImageCanvas(workspace.gallery);layout.addWidget(self.canvas,1)
-        self.info=QLabel();self.info.setWordWrap(True);layout.addWidget(self.info)
-        self.excluded=QLabel();self.excluded.setWordWrap(True);layout.addWidget(self.excluded)
+        self.info=label('','Small');self.info.setWordWrap(True);layout.addWidget(self.info)
+        self.excluded=label('','Muted');self.excluded.setWordWrap(True);layout.addWidget(self.excluded)
         self.shortcuts=[]
         for key,action in [('Left',Action.PREV_IMAGE),('Right',Action.NEXT_IMAGE),('+',Action.ZOOM_IN),('=',Action.ZOOM_IN),('-',Action.ZOOM_OUT),('0',Action.FIT_IMAGE)]:
             shortcut=QShortcut(QKeySequence(key),self)

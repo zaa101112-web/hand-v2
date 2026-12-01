@@ -1,0 +1,527 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF                                              [100%]
+================================== FAILURES ===================================
+_ test_fist_starts_exactly_three_distinct_swipes_without_open[33-INDEX-chords0] _
+
+pose = 'INDEX', chords = [('ALT', 'LEFT'), ('ALT', 'RIGHT'), ('ALT', 'LEFT')]
+interval = 33
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B287BFF20>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28616C00>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289066F0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+__ test_fist_starts_exactly_three_distinct_swipes_without_open[33-V-chords1] __
+
+pose = 'V'
+chords = [('CTRL', 'SHIFT', 'TAB'), ('CTRL', 'TAB'), ('CTRL', 'SHIFT', 'TAB')]
+interval = 33
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28911CA0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28911C40>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289109B0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+_ test_fist_starts_exactly_three_distinct_swipes_without_open[50-INDEX-chords0] _
+
+pose = 'INDEX', chords = [('ALT', 'LEFT'), ('ALT', 'RIGHT'), ('ALT', 'LEFT')]
+interval = 50
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28912360>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B289125A0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289130E0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+__ test_fist_starts_exactly_three_distinct_swipes_without_open[50-V-chords1] __
+
+pose = 'V'
+chords = [('CTRL', 'SHIFT', 'TAB'), ('CTRL', 'TAB'), ('CTRL', 'SHIFT', 'TAB')]
+interval = 50
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28976F90>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28976EA0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289753A0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+_ test_fist_starts_exactly_three_distinct_swipes_without_open[66-INDEX-chords0] _
+
+pose = 'INDEX', chords = [('ALT', 'LEFT'), ('ALT', 'RIGHT'), ('ALT', 'LEFT')]
+interval = 66
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289772C0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28976DE0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28977C80>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+__ test_fist_starts_exactly_three_distinct_swipes_without_open[66-V-chords1] __
+
+pose = 'V'
+chords = [('CTRL', 'SHIFT', 'TAB'), ('CTRL', 'TAB'), ('CTRL', 'SHIFT', 'TAB')]
+interval = 66
+
+    @pytest.mark.parametrize('pose,chords',[
+        ('INDEX',[('ALT','LEFT'),('ALT','RIGHT'),('ALT','LEFT')]),
+        ('V',[('CTRL','SHIFT','TAB'),('CTRL','TAB'),('CTRL','SHIFT','TAB')])])
+    @pytest.mark.parametrize('interval',[33,50,66])
+    def test_fist_starts_exactly_three_distinct_swipes_without_open(pose,chords,interval):
+>       r,v=rig();start(r,v);send(r,v,swipe_series(pose,interval))
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28993950>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28993860>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28991D00>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+____________ test_holding_entry_fist_does_not_repeat_or_reopen_tab ____________
+
+    def test_holding_entry_fist_does_not_repeat_or_reopen_tab():
+>       r,v=rig();start(r,v);feed(r,v,'FIST',2550,5500)
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289778C0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28977A70>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289767E0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+_______ test_short_fist_still_restores_and_v_still_starts_ordinary_mode _______
+
+    def test_short_fist_still_restores_and_v_still_starts_ordinary_mode():
+        r,v=rig();feed(r,v,'V',1000,1600);feed(r,v,'OPEN',1650,1900)
+        feed(r,v,'FIST',1950,2250);feed(r,v,'OPEN',2300,2600)
+        assert r.keyboard.sent_chords==[('CTRL','SHIFT','T')]
+>       assert r.controller.state.burst_remaining==0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:60: AttributeError
+____________________ test_moving_fist_cannot_start_session ____________________
+
+    def test_moving_fist_cannot_start_session():
+        r,v=rig();feed(r,v,'FIST',1000,3500,lambda t:.2*t/2500)
+>       assert r.controller.state.burst_remaining==0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:65: AttributeError
+_____________________ test_two_fists_cannot_start_session _____________________
+
+    def test_two_fists_cannot_start_session():
+        from tests.unit.test_fist_image_distance import projected_fists
+        r,v=rig();send(r,v,(projected_fists(t,2.2) for t in range(1000,3001,50)))
+>       assert r.controller.state.burst_remaining==0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:72: AttributeError
+______ test_continuous_zoom_needs_new_displacement_and_stops_after_three ______
+
+    def test_continuous_zoom_needs_new_displacement_and_stops_after_three():
+>       r,v=rig();start(r,v)
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289D0FE0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B289D2750>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289D39B0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+_____________ test_stationary_pose_never_uses_the_command_budget ______________
+
+    def test_stationary_pose_never_uses_the_command_budget():
+>       r,v=rig();start(r,v);feed(r,v,'INDEX',2550,6000)
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289EF590>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B289EF680>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289EDAC0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+____________ test_session_is_cancelled_at_context_boundaries[stop] ____________
+
+change = 'stop'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289EFAD0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B289EFAA0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289F8530>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+____________ test_session_is_cancelled_at_context_boundaries[lost] ____________
+
+change = 'lost'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B289F9DF0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B289F9DC0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289FA780>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+___________ test_session_is_cancelled_at_context_boundaries[target] ___________
+
+change = 'target'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28A12780>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28A12690>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28A10B90>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+____________ test_session_is_cancelled_at_context_boundaries[mode] ____________
+
+change = 'mode'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28A12A80>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28A12A50>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28A134A0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+___________ test_session_is_cancelled_at_context_boundaries[dialog] ___________
+
+change = 'dialog'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28A2B2C0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28A2B1D0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28A29700>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+__________ test_session_is_cancelled_at_context_boundaries[settings] __________
+
+change = 'settings'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28A130B0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28A13290>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28A11FA0>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+__________ test_session_is_cancelled_at_context_boundaries[timeout] ___________
+
+change = 'timeout'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B28A11610>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B28A115B0>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B28A13C50>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+___________ test_session_is_cancelled_at_context_boundaries[camera] ___________
+
+change = 'camera'
+
+    @pytest.mark.parametrize('change',['stop','lost','target','mode','dialog','settings','timeout','camera'])
+    def test_session_is_cancelled_at_context_boundaries(change):
+>       r,v=rig();start(r,v);c=r.controller
+                  ^^^^^^^^^^
+
+tests\unit\test_bounded_continuous.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+r = Runtime(controller=<hand_v2.application.controller.Controller object at 0x0000024B2847F4A0>, clock=<hand_v2.adapters.t...v2.application.ports.EventSink object at 0x0000024B2847F560>, calibration=None, last_camera_log=0, shutdown_guard=None)
+v = <hand_v2.application.vision_control.VisionControl object at 0x0000024B289F9910>
+
+    def start(r,v):
+        feed(r,v,'FIST',1000,2500)
+>       assert r.controller.state.burst_remaining==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:15: AttributeError
+_______ test_session_cannot_be_refilled_midway_or_started_under_a_block _______
+
+    def test_session_cannot_be_refilled_midway_or_started_under_a_block():
+        c,clock,scheduler,kb,fg=make_app()
+>       assert c.start_burst()
+               ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:109: AttributeError
+____ test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G15] ____
+
+gesture = <Gesture.CLAP: 'G15'>
+
+    @pytest.mark.parametrize('gesture',[Gesture.CLAP,Gesture.FIST_OPEN,Gesture.THUMB,Gesture.FRAME,Gesture.CIRCLE])
+    def test_nonrepeatable_command_ends_session_and_uses_ordinary_policy(gesture):
+>       c,clock,scheduler,kb,fg=make_app();c.start_burst()
+                                           ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:120: AttributeError
+____ test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G13] ____
+
+gesture = <Gesture.FIST_OPEN: 'G13'>
+
+    @pytest.mark.parametrize('gesture',[Gesture.CLAP,Gesture.FIST_OPEN,Gesture.THUMB,Gesture.FRAME,Gesture.CIRCLE])
+    def test_nonrepeatable_command_ends_session_and_uses_ordinary_policy(gesture):
+>       c,clock,scheduler,kb,fg=make_app();c.start_burst()
+                                           ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:120: AttributeError
+____ test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G12] ____
+
+gesture = <Gesture.THUMB: 'G12'>
+
+    @pytest.mark.parametrize('gesture',[Gesture.CLAP,Gesture.FIST_OPEN,Gesture.THUMB,Gesture.FRAME,Gesture.CIRCLE])
+    def test_nonrepeatable_command_ends_session_and_uses_ordinary_policy(gesture):
+>       c,clock,scheduler,kb,fg=make_app();c.start_burst()
+                                           ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:120: AttributeError
+____ test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G14] ____
+
+gesture = <Gesture.FRAME: 'G14'>
+
+    @pytest.mark.parametrize('gesture',[Gesture.CLAP,Gesture.FIST_OPEN,Gesture.THUMB,Gesture.FRAME,Gesture.CIRCLE])
+    def test_nonrepeatable_command_ends_session_and_uses_ordinary_policy(gesture):
+>       c,clock,scheduler,kb,fg=make_app();c.start_burst()
+                                           ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:120: AttributeError
+____ test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G11] ____
+
+gesture = <Gesture.CIRCLE: 'G11'>
+
+    @pytest.mark.parametrize('gesture',[Gesture.CLAP,Gesture.FIST_OPEN,Gesture.THUMB,Gesture.FRAME,Gesture.CIRCLE])
+    def test_nonrepeatable_command_ends_session_and_uses_ordinary_policy(gesture):
+>       c,clock,scheduler,kb,fg=make_app();c.start_burst()
+                                           ^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute 'start_burst'
+
+tests\unit\test_bounded_continuous.py:120: AttributeError
+__________________ test_start_fist_at_1499_ms_is_not_enough ___________________
+
+    def test_start_fist_at_1499_ms_is_not_enough():
+        r,v=rig();feed(r,v,'FIST',1000,2450)
+        send(r,v,[sample_frame(2499,'FIST')])
+>       assert r.controller.state.burst_remaining==0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AppState' object has no attribute 'burst_remaining'
+
+tests\unit\test_bounded_continuous.py:129: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[33-INDEX-chords0]
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[33-V-chords1]
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[50-INDEX-chords0]
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[50-V-chords1]
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[66-INDEX-chords0]
+FAILED tests/unit/test_bounded_continuous.py::test_fist_starts_exactly_three_distinct_swipes_without_open[66-V-chords1]
+FAILED tests/unit/test_bounded_continuous.py::test_holding_entry_fist_does_not_repeat_or_reopen_tab
+FAILED tests/unit/test_bounded_continuous.py::test_short_fist_still_restores_and_v_still_starts_ordinary_mode
+FAILED tests/unit/test_bounded_continuous.py::test_moving_fist_cannot_start_session
+FAILED tests/unit/test_bounded_continuous.py::test_two_fists_cannot_start_session
+FAILED tests/unit/test_bounded_continuous.py::test_continuous_zoom_needs_new_displacement_and_stops_after_three
+FAILED tests/unit/test_bounded_continuous.py::test_stationary_pose_never_uses_the_command_budget
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[stop]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[lost]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[target]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[mode]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[dialog]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[settings]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[timeout]
+FAILED tests/unit/test_bounded_continuous.py::test_session_is_cancelled_at_context_boundaries[camera]
+FAILED tests/unit/test_bounded_continuous.py::test_session_cannot_be_refilled_midway_or_started_under_a_block
+FAILED tests/unit/test_bounded_continuous.py::test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G15]
+FAILED tests/unit/test_bounded_continuous.py::test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G13]
+FAILED tests/unit/test_bounded_continuous.py::test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G12]
+FAILED tests/unit/test_bounded_continuous.py::test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G14]
+FAILED tests/unit/test_bounded_continuous.py::test_nonrepeatable_command_ends_session_and_uses_ordinary_policy[G11]
+FAILED tests/unit/test_bounded_continuous.py::test_start_fist_at_1499_ms_is_not_enough
+27 failed in 2.03s

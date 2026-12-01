@@ -1,0 +1,28 @@
+......F................................................................. [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 43%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 87%]
+............................................................             [100%]
+================================== FAILURES ===================================
+_________________ test_practice_progress_shows_all_six_tasks __________________
+
+qtbot = <pytestqt.qtbot.QtBot object at 0x000002A9107A9670>
+
+    def test_practice_progress_shows_all_six_tasks(qtbot):
+        w=MainWindow(build_runtime()); qtbot.addWidget(w)
+        w.show(); w.select_page('practice'); w._tick(); qtbot.wait(80)
+        tasks=w.practice_panel.tasks
+>       assert len(tasks.text().splitlines())==6
+E       assert 8 == 6
+E        +  where 8 = len(['○ V 시작', '○ 자세 해제', '○ 검지 왼쪽 쓸기', '○ 검지 오른쪽 쓸기', '○ 양손 확대', '○ 양손 축소', ...])
+E        +    where ['○ V 시작', '○ 자세 해제', '○ 검지 왼쪽 쓸기', '○ 검지 오른쪽 쓸기', '○ 양손 확대', '○ 양손 축소', ...] = <built-in method splitlines of str object at 0x000002A9108762E0>()
+E        +      where <built-in method splitlines of str object at 0x000002A9108762E0> = '○ V 시작\n○ 자세 해제\n○ 검지 왼쪽 쓸기\n○ 검지 오른쪽 쓸기\n○ 양손 확대\n○ 양손 축소\n○ 두 주먹 맞대기 · 현재 탭 닫기\n○ 숫자 3 중단'.splitlines
+E        +        where '○ V 시작\n○ 자세 해제\n○ 검지 왼쪽 쓸기\n○ 검지 오른쪽 쓸기\n○ 양손 확대\n○ 양손 축소\n○ 두 주먹 맞대기 · 현재 탭 닫기\n○ 숫자 3 중단' = <built-in method text of PySide6.QtWidgets.QLabel object at 0x000002A90F330380>()
+E        +          where <built-in method text of PySide6.QtWidgets.QLabel object at 0x000002A90F330380> = <PySide6.QtWidgets.QLabel(0x2a91010dff0, name="FieldLabel") at 0x000002A90F330380>.text
+
+tests\integration\test_design_layout.py:18: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_design_layout.py::test_practice_progress_shows_all_six_tasks
+1 failed, 491 passed in 23.85s

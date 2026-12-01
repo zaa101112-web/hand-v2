@@ -1,0 +1,162 @@
+192 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+193 INFO: Python: 3.12.10
+253 INFO: Platform: Windows-10-10.0.19045-SP0
+253 INFO: Python environment: C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.venv
+254 INFO: wrote C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\HAND-v2.spec
+256 INFO: Removing temporary files and cleaning cache in C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\cache\pyinstaller
+3426 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2',
+ 'C:\\Users\\jshoo\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\jshoo\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\jshoo\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\jshoo\\AppData\\Local\\Programs\\Python\\Python312',
+ 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv',
+ 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2',
+ 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\src']
+3907 INFO: Appending 'binaries' from .spec
+3907 INFO: Appending 'datas' from .spec
+3926 INFO: checking Analysis
+3927 INFO: Building Analysis because Analysis-00.toc is non existent
+3927 INFO: Looking for Python shared library...
+3927 INFO: Using Python shared library: C:\Users\jshoo\AppData\Local\Programs\Python\Python312\python312.dll
+3927 INFO: Running Analysis Analysis-00.toc
+3927 INFO: Target bytecode optimization level: 0
+3927 INFO: Initializing module dependency graph...
+3929 INFO: Initializing module graph hook caches...
+3947 INFO: Analyzing modules for base_library.zip ...
+5528 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+6010 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7060 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8134 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8523 INFO: Caching module dependency graph...
+8567 INFO: Analyzing C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\run.py
+8658 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8831 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9178 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9220 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9926 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10314 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10315 INFO: SetuptoolsInfo: initializing cached setuptools info...
+12183 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12307 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12480 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+13768 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14730 INFO: Processing standard module hook 'hook-sounddevice.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14768 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+14827 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15013 INFO: Processing standard module hook 'hook-matplotlib.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15409 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15779 INFO: Processing standard module hook 'hook-matplotlib.backend_bases.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15950 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16063 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16582 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16991 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+18099 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+18203 INFO: Processing standard module hook 'hook-matplotlib.pyplot.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+18355 INFO: Processing standard module hook 'hook-matplotlib.figure.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19084 INFO: Processing standard module hook 'hook-dateutil.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19110 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+20815 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+21491 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21706 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21886 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+25109 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29557 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+34795 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+71292 INFO: Analyzing hidden import 'mediapipe.tasks.c'
+71293 INFO: Analyzing hidden import 'mediapipe.tasks.python.audio.audio_embedder'
+71299 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark'
+71300 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.benchmark_utils'
+71302 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.vision'
+71302 INFO: Analyzing hidden import 'mediapipe.tasks.python.benchmark.vision.benchmark'
+71307 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata'
+71308 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata'
+72155 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_displayer_cli'
+72198 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+72586 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers'
+72588 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.image_classifier'
+72637 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.image_segmenter'
+72646 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.model_asset_bundle_utils'
+72649 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.object_detector'
+72679 INFO: Analyzing hidden import 'mediapipe.tasks.python.metadata.metadata_writers.text_classifier'
+72682 INFO: Analyzing hidden import 'mediapipe.tasks.python.test'
+72682 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.audio'
+72683 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.audio.audio_classifier_test'
+72935 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text'
+72936 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.language_detector_test'
+72943 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.text_classifier_test'
+72952 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.text.text_embedder_test'
+72953 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision'
+72954 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.face_detector_test'
+72979 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.face_landmarker_test'
+72997 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.hand_landmarker_test'
+73014 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.holistic_landmarker_test'
+73037 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_classifier_test'
+73067 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_embedder_test'
+73084 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_segmenter_test'
+73105 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.image_test'
+73110 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.interactive_segmenter_legacy_test'
+73120 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.object_detector_test'
+73136 INFO: Analyzing hidden import 'mediapipe.tasks.python.test.vision.pose_landmarker_test'
+73152 INFO: Analyzing hidden import 'cv2.config'
+73153 INFO: Analyzing hidden import 'cv2.config-3'
+73154 INFO: Analyzing hidden import 'cv2.cv2'
+73155 INFO: Analyzing hidden import 'cv2.data'
+73155 INFO: Analyzing hidden import 'cv2.load_config_py2'
+73156 INFO: Analyzing hidden import 'cv2.mat_wrapper'
+73158 INFO: Analyzing hidden import 'cv2.misc'
+73159 INFO: Analyzing hidden import 'cv2.typing'
+73167 INFO: Analyzing hidden import 'cv2.utils'
+73168 INFO: Processing module hooks (post-graph stage)...
+73181 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+73182 INFO: Matplotlib backend selection method: automatic discovery of used backends
+73600 INFO: Trying determine the default backend as first importable candidate from the list: ['QtAgg', 'Qt5Agg', 'Gtk4Agg', 'Gtk3Agg', 'TkAgg', 'WxAgg']
+74826 INFO: Selected matplotlib backends: ['QtAgg']
+74826 INFO: Extra dists for selected matplotlib backends: []
+74830 INFO: Processing standard module hook 'hook-matplotlib.backends.backend_qtagg.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+74834 INFO: Processing standard module hook 'hook-matplotlib.backends.qt_compat.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+74835 INFO: hook-matplotlib.backends.qt_compat: selected 'PySide6' as Qt bindings because hook for 'PySide6' has been run before.
+74843 INFO: Processing standard module hook 'hook-PySide6.QtSvg.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+75879 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+75932 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+76666 INFO: Performing binary vs. data reclassification (1194 entries)
+76815 INFO: Looking for ctypes DLLs
+77023 INFO: Analyzing run-time hooks ...
+77031 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+77035 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+77037 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+77039 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+77042 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+77045 INFO: Including run-time hook 'pyi_rth_mplconfig.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+77055 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+77111 INFO: Creating base_library.zip...
+77150 INFO: Looking for dynamic libraries
+79254 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\shiboken6', 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+79254 INFO: Extra DLL search directories (PATH): ['C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin', 'C:\\Users\\jshoo\\Documents\\Codex\\2026-11-18\\tlf\\work\\hand-v2\\.venv\\Lib\\site-packages\\PySide6']
+80779 INFO: Warnings written to C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\work\HAND-v2\warn-HAND-v2.txt
+80906 INFO: Graph cross-reference written to C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\work\HAND-v2\xref-HAND-v2.html
+80978 INFO: checking PYZ
+80978 INFO: Building PYZ because PYZ-00.toc is non existent
+80978 INFO: Building PYZ (ZlibArchive) C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\work\HAND-v2\PYZ-00.pyz
+82151 INFO: Building PYZ (ZlibArchive) C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\work\HAND-v2\PYZ-00.pyz completed successfully.
+82180 INFO: checking PKG
+82180 INFO: Building PKG because PKG-00.toc is non existent
+82180 INFO: Building PKG (CArchive) HAND-v2.pkg
+82219 INFO: Building PKG (CArchive) HAND-v2.pkg completed successfully.
+82221 INFO: Bootloader C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+82221 INFO: checking EXE
+82222 INFO: Building EXE because EXE-00.toc is non existent
+82222 INFO: Building EXE from EXE-00.toc
+82222 INFO: Copying bootloader EXE to C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\work\HAND-v2\HAND-v2.exe
+82240 INFO: Copying icon to EXE
+82245 INFO: Copying 0 resources to EXE
+82245 INFO: Embedding manifest in EXE
+82249 INFO: Appending PKG archive to EXE
+82260 INFO: Fixing EXE headers
+82357 INFO: Building EXE from EXE-00.toc completed successfully.
+82373 INFO: checking COLLECT
+82373 INFO: Building COLLECT because COLLECT-00.toc is non existent
+82374 INFO: Building COLLECT COLLECT-00.toc
+83855 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+83887 INFO: Build complete! The results are available in: C:\Users\jshoo\Documents\Codex\2026-11-18\tlf\work\hand-v2\.build-staging\20261118-165345-673485\dist

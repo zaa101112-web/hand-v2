@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-01",
+  "requirements": [
+    "ADR-20",
+    "V2-T45",
+    "REQ-01",
+    "REQ-03",
+    "REQ-06"
+  ],
+  "scope": "M11 D51-D55 planned 5 man-day scope, not elapsed five days",
+  "base": "d95d532",
+  "team_design": "0faf33d",
+  "automatic": {
+    "passed": 531,
+    "failed": 0,
+    "seconds": 39.16,
+    "evidence": "tdd/m11-green.xml"
+  },
+  "tdd": {
+    "burst_red_failed": 27,
+    "ui_red_failed": 2,
+    "design_merge": "491 passed, obsolete six-task assertion updated to current tasks"
+  },
+  "chrome": {
+    "status": "PASS",
+    "continuous_report": "m11-continuous-chrome-r3.json",
+    "continuous_checks": 4,
+    "two_hand_report": "m11-two-hand-chrome.json",
+    "two_hand_checks": 3,
+    "limitation": "Authored geometry through production recognizer and real Chrome, not human hand accuracy. First server run had no input and timed out due to local connection; retry used the interactive Windows session.",
+    "continuous_max_gap_ms": 63,
+    "two_hand_max_gap_ms": 47,
+    "earlier_attempts": "Initial sandbox server: connection timeout/no input. Interactive R2: four checks PASS, max frame gap 109ms. Final 25ms authored plan: four checks PASS with the recorded gap; no product thresholds relaxed."
+  },
+  "camera": {
+    "status": "PASS",
+    "report": "m11-camera.json",
+    "frames": 299,
+    "fps": 29.26,
+    "startup_seconds": 4.781,
+    "stop_ms": 1390,
+    "errors": [],
+    "initial_probe_note": "First invocation finished probing but failed to save because launch argument quoting added spaces around the path. Corrected invocation used the same EXE."
+  },
+  "human_accuracy": "NOT_RUN",
+  "clean_pc_test": "NOT_RUN",
+  "handoff": {
+    "status": "READY_FOR_USER",
+    "exe": "dist/HAND-v2-M11-20261201/HAND-v2.exe",
+    "camera_index": 1,
+    "observed_fps": 30.0,
+    "control_state": "ACTIVE / REARM as observed during user hand activity",
+    "foreground": "Chrome",
+    "mini_panel_visible": true,
+    "manual_tabs": "A/B/C; C selected with history 10 and zoom 100% at handoff",
+    "human_accuracy_evaluated": false
+  },
+  "ui": {
+    "offscreen_layout_checks": 25,
+    "evidence": "tdd/m11-ui-final.xml",
+    "screenshots": [
+      "m11-control.png",
+      "m11-guide.png",
+      "m11-practice.png",
+      "m11-settings.png",
+      "m11-mini.png"
+    ]
+  },
+  "build": {
+    "exe": "dist/HAND-v2-M11-20261201/HAND-v2.exe",
+    "exe_sha256": "d2a4ada2dce7569005f2e326f99ecdbf75d2518236545108c868e9abb57fd61e",
+    "verified_copy_files": 1302,
+    "bytes": 408413927,
+    "offscreen_smoke_exit_code": 0,
+    "manifest": "m11-final-artifact-manifest.json",
+    "source_manifest": "m11-final-source-manifest.json"
+  },
+  "portable_archive": {
+    "path": "dist/HAND-v2-M11-20261201.zip",
+    "bytes": 162821734,
+    "sha256": "0818aafc1b17e4fd3e1850c4d37cdc28a28e92d6b4c523a8201c5c4d96c18c25",
+    "files": 1304,
+    "crc_verified": true
+  },
+  "source_verified_against_final_build": true
+}

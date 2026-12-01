@@ -46,10 +46,12 @@ class Gesture(StrEnum):
     FIST_OPEN = "G13"
     FRAME = "G14"
     CLAP = "G15"
+    BURST_START = "G16"
 
 
 class Action(StrEnum):
     ACTIVATE = "ACTIVATE"
+    START_BURST = "START_BURST"
     STOP = "STOP"
     BACK = "BACK"
     FORWARD = "FORWARD"
@@ -200,7 +202,7 @@ class Command:
             natural(getattr(self,name),name)
         if self.deadline_ms < self.issued_at_ms:
             raise ValueError("command already expired at issue")
-        app_actions = {Action.ACTIVATE,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.ZOOM_IN,Action.ZOOM_OUT}
+        app_actions = {Action.ACTIVATE,Action.START_BURST,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.ZOOM_IN,Action.ZOOM_OUT}
         if self.target == "APP" and (self.action not in app_actions or self.target_snapshot is not None):
             raise ValueError("invalid internal action")
         if self.target == "CHROME" and (not isinstance(self.target_snapshot,ForegroundSnapshot) or not self.target_snapshot.is_chrome or self.action in app_actions - {Action.ZOOM_IN,Action.ZOOM_OUT}):
@@ -279,6 +281,9 @@ class AppState:
     last_candidate: str = "손동작 대기"
     last_execution: Result | None = None
     visible_hand_ids: tuple[str, ...] = ()
+    burst_remaining: int = 0
+    burst_deadline_ms: int = 0
+    burst_end_reason: str = ""
 
     def __post_init__(self):
         if not isinstance(self.mode,Mode) or not isinstance(self.activation,Activation) or not isinstance(self.execution_mode,ExecutionMode):
@@ -289,3 +294,6 @@ class AppState:
             raise ValueError("application collections must be immutable")
         if not isinstance(self.keyboard_state,KeyboardState):
             raise ValueError("keyboard state required")
+        natural(self.burst_remaining,'burst_remaining')
+        natural(self.burst_deadline_ms,'burst_deadline_ms')
+        if self.burst_remaining>3:raise ValueError('at most three continuous commands')

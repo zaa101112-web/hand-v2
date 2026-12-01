@@ -4,6 +4,7 @@ from .models import Gesture
 from .motion import MotionRecognizer
 from .sequences import PairRecognizer,FistOpenRecognizer
 from .clap import FistBumpRecognizer
+from .continuous import LongFistRecognizer
 
 
 @dataclass(frozen=True,slots=True)
@@ -14,6 +15,7 @@ class Recognition:
     candidate: str = '손동작 대기'
     progress: float = 0.0
     reason: str = ''
+    prepared: bool = False
 
 
 class GestureRecognizer:
@@ -29,6 +31,8 @@ class GestureRecognizer:
         self.pair=PairRecognizer(s.get('pinch_enter',.30),s.get('pinch_exit',.45),s.get('zoom_step_ratio',1.15),s.get('smoothing_tau_ms',60))
         self.fist=FistOpenRecognizer()
         self.clap=FistBumpRecognizer()
+        self.burst_start=LongFistRecognizer()
+        self._continuous=False
 
     def _hold(self,key,at,ms,gesture,label):
         if key!=self._hold_key:
@@ -39,7 +43,7 @@ class GestureRecognizer:
             event=gesture;self._hold_fired=True
         return Recognition(event,(key[1],),False,label,progress)
 
-    def process(self,frame,active,ready=True):
+    def process(self,frame,active,ready=True,continuous=False):
         at=frame.captured_at_ms
         if frame.camera_epoch!=self.epoch:
             self.reset();self.last_at=None;self.epoch=frame.camera_epoch
@@ -47,16 +51,26 @@ class GestureRecognizer:
             return Recognition(reason='STALE_FRAME')
         if self.last_at is not None and at-self.last_at>100:self.reset()
         self.last_at=at
+        if continuous!=self._continuous:
+            self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
+            self._continuous=continuous
         features=tuple(describe_hand(h,frame.image_width,frame.image_height) for h in frame.hands)
         if not features:
             self.reset();return Recognition(candidate='손 없음',reason='NO_HAND')
         stop=next((f for f in features if f.pose=='THREE'),None)
         if stop:
+            self.burst_start.reset()
             self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
             if not active:
                 self._hold_key=None;self._hold_since=None;self._hold_fired=False
                 return Recognition(hand_ids=(stop.hand_id,),candidate='제어 대기 · V로 시작하세요')
             return self._hold(('THREE',stop.hand_id),at,350,Gesture.STOP,'숫자 3 · 중단 준비')
+        entered,entry_progress=self.burst_start.update(features,at,enabled=not continuous)
+        if self.burst_start.claimed:
+            self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
+            self._hold_key=None;self._hold_since=None;self._hold_fired=False
+            return Recognition(Gesture.BURST_START if entered else None,(features[0].hand_id,),False,
+                '3회 연속 시작 · 검지/V 또는 양손 OK로 잠깐 멈춰 준비하세요',entry_progress,'BURST_START')
         if len(features)==1 and features[0].pose=='V' and not active:
             return self._hold(('V',features[0].hand_id),at,600,Gesture.START,'V · 시작 준비')
         if active and len(features)==1 and features[0].pose=='THUMB':
@@ -65,7 +79,7 @@ class GestureRecognizer:
         self._hold_key=None;self._hold_since=None;self._hold_fired=False
         if active and len(features)==2:
             self.motion.reset();self.fist.reset()
-            gesture,progress,reason=self.pair.update(features,frame.hands,frame.image_width,frame.image_height,at)
+            gesture,progress,reason=self.pair.update(features,frame.hands,frame.image_width,frame.image_height,at,continuous,ready)
             clap,clap_progress,clap_reason=self.clap.update(frame.hands,frame.image_width,frame.image_height,at,ready)
             if clap_reason:
                 labels={'CLAP_HOLD':'두 주먹 감지 · 잠깐 멈춰 준비하세요',
@@ -94,19 +108,21 @@ class GestureRecognizer:
                     'PINCH_ADJUST':'집기를 유지하세요 · 엄지와 검지를 붙이세요',
                     'HANDS_TOO_CLOSE':'양손을 조금 벌린 뒤 OK 모양을 만드세요',
                     'CONFIRMED':'양손 확대·축소 확정','RELEASE_REQUIRED':'손을 펼쳐 다음 동작을 준비하세요'}
-            return Recognition(gesture,tuple(f.hand_id for f in features),all(f.pose=='OPEN' for f in features),labels.get(reason,'두 손 인식 중'),progress,reason)
+            prepared=continuous and reason in ('PINCH_BASELINE','PINCH_ZOOM','CONFIRMED')
+            return Recognition(gesture,tuple(f.hand_id for f in features),all(f.pose=='OPEN' for f in features),labels.get(reason,'두 손 인식 중'),progress,reason,prepared)
         self.pair.reset();self.clap.reset()
         if active and len(features)==1:
             gesture=self.fist.update(features[0],at,ready)
             if gesture:
                 self.motion.reset();return Recognition(gesture,(features[0].hand_id,),False,'주먹 → 펼침 확정',1)
             if features[0].pose in ('INDEX','V'):
-                gesture,progress,reason=self.motion.update(features[0],at,frame.image_width,frame.image_height)
+                gesture,progress,reason=self.motion.update(features[0],at,frame.image_width,frame.image_height,continuous,ready)
                 label='검지를 좌우로 쓸거나 원을 그리세요' if features[0].pose=='INDEX' else 'V를 좌우 또는 위아래로 쓸어주세요'
                 if reason=='MOTION_READY':label='검지 인식됨 · 좌우로 움직이세요' if features[0].pose=='INDEX' else 'V 인식됨 · 움직일 준비'
                 if reason=='MOTION_TOO_SLOW':label='손을 펼친 뒤 조금 더 빠르게 쓸어주세요'
                 if reason=='RELEASE_REQUIRED':label='자세를 풀고 다시 동작하세요'
-                return Recognition(gesture,(features[0].hand_id,),False,label,progress,reason)
+                if continuous and reason in ('RELEASE_REQUIRED','PAUSE_REQUIRED'):label='동작 끝에서 잠깐 멈춰 다음 동작을 준비하세요'
+                return Recognition(gesture,(features[0].hand_id,),False,label,progress,reason,continuous and reason=='MOTION_READY')
         else:self.fist.reset()
         self.motion.reset()
         ids=tuple(f.hand_id for f in features)
@@ -116,6 +132,8 @@ class GestureRecognizer:
         neutral=all(f.pose=='OPEN' for f in features)
         names={'V':'V 자세','OPEN':'펼친 손 · 자세 해제','FIST':'주먹 · 준비하려면 손을 펼치세요','UNKNOWN':'손가락을 분명히 보여주세요','THUMB':'엄지 자세','L':'L 자세'}
         label=names.get(features[0].pose,'손동작 준비') if len(features)==1 else '두 손 인식 중'
+        if len(features)==1 and features[0].pose=='FIST' and not continuous:
+            label=f'한 손 주먹 유지 · 3회 연속 시작 {int(entry_progress*100)}% (1.5초)'
         if len(features)==1 and features[0].pose=='UNKNOWN':
             f=features[0]
             if f.palm_size<20:label='손 전체를 카메라에 조금 더 가까이 보여주세요'

@@ -9,53 +9,13 @@ from .control_status import control_status
 from .fonts import ensure_readable_fonts
 
 
-STYLE = """
-QMainWindow, QWidget#Root {background:#f5f7fa;color:#172b3a;}
-QWidget {font-family:'Malgun Gothic','Segoe UI';font-size:13px;color:#172b3a;}
-QFrame#Header,QFrame#Sidebar {background:white;}
-QFrame#Card {background:white;border:1px solid #dce5ec;border-radius:14px;}
-QLabel {background:transparent;}
-QLabel#Logo {color:#087f76;font-size:27px;font-weight:700;letter-spacing:3px;}
-QLabel#Title {font-size:25px;font-weight:700;}
-QLabel#Muted {color:#526579;font-size:12px;}
-QLabel#Value {font-size:20px;font-weight:600;}
-QLabel#Banner {background:#fff7e7;color:#815519;border:1px solid #ead8b4;border-radius:8px;padding:10px;}
-QPushButton {background:white;border:1px solid #dce5ec;border-radius:8px;padding:10px 13px;min-height:18px;}
-QPushButton:hover {background:#eef6f3;border-color:#91c3b8;}
-QPushButton:focus {border:2px solid #087f76;}
-QPushButton:checked {background:#e8f4f1;color:#087f76;border-color:#087f76;}
-QPushButton#Primary {background:#087f76;color:white;border-color:#087f76;font-weight:600;}
-QPushButton#Stop {background:#fff7f7;color:#a53737;border-color:#e7caca;}
-QPushButton#Nav {text-align:left;border:none;padding:13px;}
-QComboBox {background:white;border:1px solid #dce5ec;border-radius:7px;padding:8px;}
-QScrollArea {border:none;background:transparent;}
-"""
-
-
-def label(text, name="", wrap=True):
-    w = QLabel(text)
-    w.setWordWrap(wrap)
-    w.setTextFormat(Qt.TextFormat.PlainText)
-    if name:
-        w.setObjectName(name)
-    return w
-
-
-def button(text, callback, name=""):
-    w = QPushButton(text)
-    w.setObjectName(name)
-    w.setAccessibleName(text)
-    w.clicked.connect(callback)
-    return w
-
-
-def card():
-    frame = QFrame()
-    frame.setObjectName("Card")
-    layout = QVBoxLayout(frame)
-    layout.setContentsMargins(20,20,20,20)
-    layout.setSpacing(12)
-    return frame, layout
+from .theme import STYLE
+from .presentation import (label, button, card, divider, section, heading,
+                           SelectBox, ModeButton, PreviewLabel)
+from .icons import IconWidget, icon
+from .guide_content import GUIDE_GROUPS
+from PySide6.QtCore import QSize
+from PySide6.QtWidgets import QSizePolicy
 
 
 class MainWindow(QMainWindow):
@@ -75,7 +35,7 @@ class MainWindow(QMainWindow):
         self.hotkey=None
         self.shutdown_ok=True
         from .mini_panel import MiniPanel
-        self.mini_panel=MiniPanel(self.controller,self.open_main)
+        self.mini_panel=MiniPanel(self.controller,self.open_main,self)
         from .capture_ui import CaptureUi
         self.capture_ui=CaptureUi(self,runtime)
         self.capture_shortcut=QShortcut(QKeySequence('Ctrl+Shift+S'),self)
@@ -101,42 +61,72 @@ class MainWindow(QMainWindow):
         self.preview_checkbox.setChecked(runtime.preview_enabled)
 
     def _build(self):
-        root = QWidget(); root.setObjectName("Root")
+        root = QWidget(); root.setObjectName('Root')
         self.setCentralWidget(root)
-        outer = QVBoxLayout(root);outer.setContentsMargins(0,0,0,0);outer.setSpacing(0)
-        header = QFrame();header.setObjectName("Header")
-        head = QHBoxLayout(header);head.setContentsMargins(25,17,25,17)
-        head.addWidget(label("HAND","Logo"));head.addWidget(label("손동작 단축키 제어","Muted"));head.addStretch()
-        self.state_label = label("제어 대기");head.addWidget(self.state_label)
-        self.stop_button = button("중단",lambda:self.runtime.stop("중단 버튼"),"Stop");head.addWidget(self.stop_button)
-        head.addWidget(button('작은 상태창',self.show_mini_panel))
-        outer.addWidget(header)
-        body = QHBoxLayout();body.setSpacing(0);outer.addLayout(body,1)
-        sidebar = QFrame();sidebar.setObjectName("Sidebar");sidebar.setFixedWidth(180)
-        nav = QVBoxLayout(sidebar);nav.setContentsMargins(12,25,12,20);nav.addWidget(label("작업 공간","Muted"))
-        self.nav_buttons = {}
-        for key,title in (("control","제어 화면"),("guide","손동작 안내"),("practice","연습하기"),("settings","환경설정")):
-            b=button(title,lambda checked=False,k=key:self.select_page(k),"Nav");b.setCheckable(True)
-            self.nav_buttons[key]=b;nav.addWidget(b)
-        nav.addStretch();nav.addWidget(label("시작과 중단\n\nV · 시작\n숫자 3 · 중단\n\n손을 내려도 활성 상태는 유지합니다.","Muted"))
+        outer = QVBoxLayout(root); outer.setContentsMargins(0,0,0,0); outer.setSpacing(0)
+        header = QFrame(); header.setObjectName('Header')
+        head = QHBoxLayout(header); head.setContentsMargins(24,15,24,15); head.setSpacing(12)
+        head.addWidget(label('HAND','Logo',False))
+        head.addWidget(label('손동작 단축키 제어','Muted',False)); head.addStretch(1)
+        self.state_label = label('제어 대기','StatusPill',False); head.addWidget(self.state_label)
+        self.camera_button = button('카메라 켜기',self.toggle_camera,'Primary','camera')
+        self.camera_button.setMinimumWidth(125); head.addWidget(self.camera_button)
+        self.stop_button = button('중단  F8',lambda:self.runtime.stop('중단 버튼'),'Stop','stop')
+        head.addWidget(self.stop_button); outer.addWidget(header)
+        body = QHBoxLayout(); body.setSpacing(0); outer.addLayout(body,1)
+        sidebar=QFrame(); sidebar.setObjectName('Sidebar'); sidebar.setFixedWidth(180)
+        nav=QVBoxLayout(sidebar); nav.setContentsMargins(12,25,12,17); nav.setSpacing(8)
+        nav.addWidget(label('  작업 공간','Small')); nav.addSpacing(5)
+        self.nav_buttons={}
+        for key,title,glyph in (('control','제어 화면','control'),('guide','손동작 안내','gestures'),('practice','연습하기','practice'),('settings','환경설정','settings')):
+            b=button(title,lambda checked=False,k=key:self.select_page(k),'Nav',glyph)
+            b.setIconSize(QSize(19,19)); b.setCheckable(True)
+            self.nav_buttons[key]=b; nav.addWidget(b)
+        nav.addStretch(1)
+        help_panel=QFrame(); help_panel.setObjectName('SoftPanel')
+        help_layout=QVBoxLayout(help_panel); help_layout.setContentsMargins(13,14,13,14); help_layout.setSpacing(11)
+        help_layout.addWidget(label('시작과 중단','Small'))
+        for glyph,text in (('victory','V  ·  시작'),('three','숫자 3  ·  중단')):
+            row=QHBoxLayout(); row.setSpacing(8); row.addWidget(IconWidget(glyph,'#087f76',21))
+            row.addWidget(label(text),1); help_layout.addLayout(row)
+        help_layout.addWidget(label('한 손 주먹 1.5초 · 3회 연속\n손을 내리면 연속만 종료됩니다.','Small'))
+        nav.addWidget(help_panel)
+        nav.addWidget(button('먼저 연습해 보기',lambda:self.select_page('practice'),'LinkButton','practice'))
         body.addWidget(sidebar)
-        content=QWidget();layout=QVBoxLayout(content);layout.setContentsMargins(25,22,25,20);layout.setSpacing(15)
-        self.banner=label("개발 시뮬레이션 · 실제 카메라·키 입력·화면 저장 없음","Banner")
-        layout.addWidget(self.banner)
-        self.pages=QStackedWidget();layout.addWidget(self.pages,1);body.addWidget(content,1)
+        content=QWidget(); layout=QVBoxLayout(content)
+        layout.setContentsMargins(24,21,24,18); layout.setSpacing(14)
+        self.banner=label('개발 시뮬레이션 · 실제 카메라·키 입력·화면 저장 없음','Banner')
+        if self.controller.state.execution_mode==ExecutionMode.SIMULATED:
+            layout.addWidget(self.banner)
+        else:
+            self.banner.setObjectName('Small'); self.banner.setWordWrap(False)
+            self.statusBar().addWidget(self.banner,1)
+        self.pages=QStackedWidget(); layout.addWidget(self.pages,1); body.addWidget(content,1)
         self._page_indices={}
-        self._add_page("control", self._control_page())
-        guide=QWidget();g=QVBoxLayout(guide);g.addWidget(label("손동작 안내","Title"))
-        for text in ("V 0.6초 · 시작 / 숫자 3(엄지·검지·중지) 0.35초 · 중단", "검지 좌우 · 뒤로 / 앞으로, 이미지 모드에서는 이전 / 다음", "V 좌우 · 탭 이동 / V 위아래 · 페이지 이동", "양손 OK (엄지·검지 붙이고 나머지는 펴기) → 잠깐 멈춤 → 벌리기/좁히기 · 확대/축소", "두 주먹을 벌려 준비 → 가볍게 맞대기 → 다시 벌리기 · 현재 탭 닫기 (Ctrl+W)", "닫기 후 1.5초 기다리고 손 펼침 · 펼친 손 박수는 사용하지 않습니다", "검지 원 · 새로고침 / 엄지 0.6초 · 북마크 창", "주먹 0.25초 → 1.2초 이내 손 펼치기 · 닫은 탭 복구 / 이미지 화면 맞춤", "양손 L 0.8초 · 영역 캡처 시작, 실제 마우스/키보드로 영역 선택 후 Enter 저장"):
-            g.addWidget(label(text))
-        g.addWidget(label("각 명령 후 손을 펼쳐 자세를 해제하세요. 숫자 3, F8 또는 중단 버튼으로 중단합니다. 북마크 창을 닫은 뒤 작은 상태창에서 ‘계속’을 눌러야 다른 명령을 실행할 수 있습니다. 손을 내려도 활성 상태는 유지됩니다.","Muted"));g.addStretch()
-        self._add_page("guide",guide)
+        self._add_page('control',self._control_page())
+        self._add_page('guide',self._guide_page())
         from .practice_panel import PracticePanel
         from .settings_panel import SettingsPanel
         self.practice_panel=PracticePanel(self.runtime,self.toggle_camera,self.after_release)
         self.settings_panel=SettingsPanel(self.runtime,self.after_release,self.settings_applied)
-        self._add_page('practice',self.practice_panel);self._add_page('settings',self.settings_panel)
-        self.select_page("control")
+        self._add_page('practice',self.practice_panel); self._add_page('settings',self.settings_panel)
+        self.select_page('control')
+
+    def _guide_page(self):
+        page=QWidget(); layout=QVBoxLayout(page); layout.setContentsMargins(0,0,0,0); layout.setSpacing(14)
+        heading(layout,'손동작 안내','일반 모드는 손 펼침으로, 3회 연속 모드는 끝점에서 잠깐 멈춰 다음 동작을 준비합니다.')
+        groups=GUIDE_GROUPS
+        for title,rows in groups:
+            frame,group=card(); section(group,title,'gestures'); group.addWidget(divider())
+            for i,(glyph,gesture,action,detail) in enumerate(rows):
+                row=QHBoxLayout(); row.setSpacing(14); row.addWidget(IconWidget(glyph,'#087f76',32))
+                names=QVBoxLayout(); names.setSpacing(4)
+                names.addWidget(label(action,'SectionTitle')); names.addWidget(label(gesture,'Muted'))
+                row.addLayout(names,1); row.addWidget(label(detail,'Muted'),2); group.addLayout(row)
+                if i<len(rows)-1: group.addWidget(divider())
+            layout.addWidget(frame)
+        layout.addWidget(label('한 손 주먹 1.5초로 3회 연속을 시작합니다. 쓸 때마다 끝점에서 잠깐 멈추세요. 일반 모드는 손 펼침으로 준비합니다. 손을 내리면 연속만 종료됩니다.','Muted'))
+        layout.addStretch(1); return page
 
     def _add_page(self,key,page):
         scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(page)
@@ -144,56 +134,86 @@ class MainWindow(QMainWindow):
         self._page_indices[key]=self.pages.addWidget(scroll)
 
     def _control_page(self):
-        page=QWidget();v=QVBoxLayout(page);v.setContentsMargins(0,0,0,0);v.setSpacing(15)
-        v.addWidget(label("손동작 제어","Title"));v.addWidget(label("카메라로 손동작을 인식해 단축키를 실행합니다. 시작 후 손을 펼쳐 자세를 해제하세요.","Muted"))
-        modes=QHBoxLayout();self.mode_buttons={}
-        for mode,title in ((Mode.BROWSER,"브라우저 · 페이지와 탭"),(Mode.IMAGE,"이미지·발표 · 사진 넘기기")):
-            b=button(title,lambda checked=False,m=mode:self.select_mode(m));b.setCheckable(True);modes.addWidget(b);self.mode_buttons[mode]=b
+        page=QWidget(); v=QVBoxLayout(page); v.setContentsMargins(0,0,0,0); v.setSpacing(13)
+        top=QHBoxLayout(); titles=QVBoxLayout(); titles.setSpacing(5)
+        titles.addWidget(label('손동작 제어','Title'))
+        titles.addWidget(label('일반: V 0.6초 · 최대 3회 연속: 한 손 주먹 1.5초','Muted'))
+        top.addLayout(titles,1)
+        top.addWidget(button('손동작 보기',lambda:self.select_page('guide'),'LinkButton','chevron_right'),0,Qt.AlignmentFlag.AlignTop)
+        v.addLayout(top)
+        modes=QHBoxLayout(); modes.setSpacing(10); self.mode_buttons={}
+        for mode,title,detail,glyph in ((Mode.BROWSER,'브라우저','페이지 · 탭 · 확대·축소','browser'),(Mode.IMAGE,'이미지·발표','사진 보기 · 넘기기','image')):
+            b=ModeButton(title,detail,glyph); b.clicked.connect(lambda checked=False,m=mode:self.select_mode(m))
+            modes.addWidget(b,1); self.mode_buttons[mode]=b
         v.addLayout(modes)
-        self.target_label=label("가상 Chrome 대상","Muted");v.addWidget(self.target_label)
+        options,options_layout=card(); options_layout.setContentsMargins(14,11,14,10); options_layout.setSpacing(8)
+        controls=QHBoxLayout(); controls.setSpacing(9)
+        controls.addWidget(label('카메라','Muted',False)); self.camera_combo=SelectBox()
+        for index in range(4): self.camera_combo.addItem(f'카메라 {index}',index)
+        self.camera_combo.setAccessibleName('카메라 선택'); controls.addWidget(self.camera_combo)
+        self.preview_checkbox=QCheckBox('미리보기'); self.preview_checkbox.setChecked(True)
+        self.preview_checkbox.toggled.connect(self.toggle_preview); controls.addWidget(self.preview_checkbox)
+        controls.addStretch(1)
+        controls.addWidget(button('영역 캡처 · Ctrl+Shift+S',self.runtime.workspace.request_capture,'','capture'))
+        options_layout.addLayout(controls)
+        target=QHBoxLayout(); target.setSpacing(7); target.addWidget(IconWidget('browser',size=14))
+        self.target_label=label('가상 Chrome 대상','Small'); target.addWidget(self.target_label,1)
+        options_layout.addLayout(target); v.addWidget(options)
+        area=QHBoxLayout(); area.setSpacing(15)
+        work=QWidget(); work_layout=QVBoxLayout(work); work_layout.setContentsMargins(0,0,0,0); work_layout.setSpacing(9)
+        self.workspace_title=label('카메라 미리보기','SectionTitle'); work_layout.addWidget(self.workspace_title)
+        self.preview_label=PreviewLabel('카메라를 켜 주세요\n\n상단의 카메라 켜기를 누르면\n이곳에서 손동작을 확인할 수 있어요.')
+        self.preview_label.setMinimumHeight(245); work_layout.addWidget(self.preview_label,1)
         from .image_panel import ImagePanel
         self.image_panel=ImagePanel(self.runtime.workspace,self.open_images)
-        v.addWidget(self.image_panel,1);self.image_panel.hide()
-        capture_row=QHBoxLayout();capture_row.addWidget(button('영역 캡처 · Ctrl+Shift+S',self.runtime.workspace.request_capture))
-        self.capture_notice=label('확인 버튼 또는 Enter를 눌렀을 때 현재 화면을 저장합니다.','Muted')
-        capture_row.addWidget(self.capture_notice,1);v.addLayout(capture_row)
-        area=QHBoxLayout();area.setSpacing(16)
-        preview,p=card();self.preview_label=label("카메라 미리보기\n\n카메라를 켜면 손의 관절과 인식 결과가 표시됩니다.","Muted")
-        self.preview_label.setMinimumSize(360,270)
-        controls=QHBoxLayout()
-        self.camera_combo=QComboBox()
-        for index in range(4):self.camera_combo.addItem(f'카메라 {index}',index)
-        self.camera_button=button('카메라 켜기',self.toggle_camera,'Primary')
-        self.preview_checkbox=QCheckBox('미리보기');self.preview_checkbox.setChecked(True)
-        self.preview_checkbox.toggled.connect(self.toggle_preview)
-        controls.addWidget(self.camera_combo);controls.addWidget(self.camera_button);controls.addWidget(self.preview_checkbox);p.addLayout(controls)
-        self.camera_info=label('카메라 꺼짐','Muted');p.addWidget(self.camera_info)
-        self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter);p.addWidget(self.preview_label,1);area.addWidget(preview,3)
-        feedback,f=card();f.addWidget(label("현재 인식","Muted"));self.gesture_label=label("손동작 대기","Value");f.addWidget(self.gesture_label)
-        f.addWidget(label("최근 실행","Muted"));self.command_label=label("명령 대기","Value");f.addWidget(self.command_label)
-        self.detail_label=label("실제 키 입력은 보내지 않습니다.","Muted");f.addWidget(self.detail_label)
-        self.reason_label=label("","Muted");f.addStretch();f.addWidget(self.reason_label);area.addWidget(feedback,2);v.addLayout(area,1)
-        self.start_button=button("V 시작 예시",lambda:self._simulate(Gesture.START),"Primary")
-        self.neutral_button=button("자세 해제 예시",lambda:self.controller.neutral(True))
-        self.back_button=button("검지 왼쪽 쓸기",lambda:self._simulate(Gesture.LEFT))
-        row=QHBoxLayout();row.addWidget(self.start_button);row.addWidget(self.neutral_button);row.addWidget(self.back_button)
-        row.addWidget(button("대상 창 변경 예시",self._toggle_target));v.addLayout(row)
-        extra=QHBoxLayout();self.gesture_combo=QComboBox()
-        for gesture in Gesture:self.gesture_combo.addItem(f"{gesture.value} · {gesture.name}",gesture)
-        extra.addWidget(self.gesture_combo);extra.addWidget(button("선택한 동작 예시",lambda:self._simulate(self.gesture_combo.currentData())));extra.addWidget(button("계속",self.controller.ack_confirmation));v.addLayout(extra)
+        work_layout.addWidget(self.image_panel,1); self.image_panel.hide(); area.addWidget(work,3)
+        side=QWidget(); side.setMinimumWidth(215); side.setMaximumWidth(244)
+        side_layout=QVBoxLayout(side); side_layout.setContentsMargins(0,0,0,0); side_layout.setSpacing(10)
+        self.small_preview=PreviewLabel('카메라 미리보기'); self.small_preview.setMinimumSize(215,135)
+        self.small_preview.setMaximumHeight(155); self.small_preview.hide(); side_layout.addWidget(self.small_preview)
+        feedback,f=card(); f.setSpacing(11); f.addWidget(label('현재 동작','Muted'))
+        f.addWidget(IconWidget('victory','#087f76',34))
+        self.gesture_label=label('손동작 대기','Value'); f.addWidget(self.gesture_label)
+        f.addWidget(label('일반: 손 펼침 · 연속: 끝점에서 잠깐 멈춤','Muted'))
+        f.addWidget(divider()); f.addWidget(label('최근 명령','Muted'))
+        self.command_label=label('명령 대기','CommandValue'); f.addWidget(self.command_label)
+        self.detail_label=label('실제 키 입력은 보내지 않습니다.','Muted'); f.addWidget(self.detail_label)
+        self.reason_label=label('','Muted'); f.addStretch(1); f.addWidget(self.reason_label)
+        side_layout.addWidget(feedback,1); area.addWidget(side,1); v.addLayout(area,1)
+        v.addWidget(label('검지 좌우로 이동   ·   V로 탭·페이지 이동   ·   양손 OK로 확대·축소','Muted'))
+        self.capture_notice=label('확인 버튼 또는 Enter를 눌렀을 때 현재 화면을 저장합니다.','Small')
+        v.addWidget(self.capture_notice)
+        footer=QHBoxLayout(); self.camera_info=label('카메라 꺼짐','Small'); footer.addWidget(self.camera_info,1)
+        footer.addWidget(button('작은 상태창',self.show_mini_panel,'LinkButton')); v.addLayout(footer)
+        self.start_button=button('V 시작 예시',lambda:self._simulate(Gesture.START),'Primary')
+        self.neutral_button=button('자세 해제 예시',lambda:self.controller.neutral(True))
+        self.back_button=button('검지 왼쪽 쓸기',lambda:self._simulate(Gesture.LEFT))
+        row=QHBoxLayout(); row.addWidget(self.start_button); row.addWidget(self.neutral_button); row.addWidget(self.back_button)
+        row.addWidget(button('대상 창 변경 예시',self._toggle_target)); v.addLayout(row)
+        extra=QHBoxLayout(); self.gesture_combo=SelectBox()
+        for gesture in Gesture:self.gesture_combo.addItem(f'{gesture.value} · {gesture.name}',gesture)
+        extra.addWidget(self.gesture_combo); extra.addWidget(button('선택한 동작 예시',lambda:self._simulate(self.gesture_combo.currentData())))
+        extra.addWidget(button('계속',self.controller.ack_confirmation)); v.addLayout(extra)
         if self.controller.state.execution_mode!=ExecutionMode.SIMULATED:
             for layout in (row,extra):
-                for i in range(layout.count()):
-                    layout.itemAt(i).widget().setVisible(False)
-            self.preview_label.setText('카메라를 켜고 손을 보여주세요.\nV 0.6초: 시작 · 숫자 3 0.35초: 중단\n검지 좌우: 뒤로/앞으로 · V 좌우: 탭 · V 위아래: 페이지')
+                for i in range(layout.count()):layout.itemAt(i).widget().setVisible(False)
             self.detail_label.setText('실행 결과는 OS 전송 여부입니다. 페이지 동작은 별도로 확인하세요.')
         return page
+
+    def _sync_workspace(self):
+        images=self.controller.state.mode==Mode.IMAGE
+        self.image_panel.setVisible(images)
+        self.preview_label.setVisible(not images)
+        self.small_preview.setVisible(images)
+        self.workspace_title.setText('이미지·발표' if images else '카메라 미리보기')
 
     def select_page(self,key):
         if key!='practice' and (self._practice_requested or self.runtime.practice_runtime):
             self._practice_requested=False;self.runtime.exit_practice()
         self.pages.setCurrentIndex(self._page_indices[key])
-        for name,b in self.nav_buttons.items():b.setChecked(name==key)
+        for name,b in self.nav_buttons.items():
+            b.setChecked(name==key)
+            b.setIcon(icon('gestures' if name=='guide' else name,'#087f76' if name==key else '#64748b',19))
         if key=="practice":
             self.runtime.stop('연습 화면');self._practice_requested=True
         if key=='settings' and hasattr(self,'_dialog_request'):
@@ -201,7 +221,7 @@ class MainWindow(QMainWindow):
 
     def select_mode(self,mode):
         self.controller.set_mode(mode)
-        self.image_panel.setVisible(self.controller.state.mode==Mode.IMAGE)
+        self._sync_workspace()
         if self.controller.state.mode==Mode.IMAGE:self.image_panel.setFocus()
 
     def _simulate(self,gesture):
@@ -234,7 +254,7 @@ class MainWindow(QMainWindow):
                 if not result.assets:self.image_panel.excluded.setText('열 수 있는 이미지가 없어 기존 목록을 유지했습니다.\n'+'\n'.join(result.excluded))
             else:self.image_panel.excluded.setText('이미지를 열지 못했습니다: '+error)
         self.image_panel.refresh()
-        self.image_panel.setVisible(self.controller.state.mode==Mode.IMAGE)
+        self._sync_workspace()
         self._render_target()
         if getattr(self.runtime.events,'error',''):
             self.capture_notice.setText('진단 로그 저장을 확인하세요. 제어 상태는 별도로 유지됩니다. '+self.runtime.events.error)
@@ -259,7 +279,7 @@ class MainWindow(QMainWindow):
 
     def toggle_camera(self):
         if self.runtime.camera_wanted:
-            self.runtime.stop_camera();self.preview_label.clear();self.preview_label.setText('카메라를 껐습니다.')
+            self.runtime.stop_camera();self.preview_label.clear();self.preview_label.setText('카메라를 껐습니다.');self.small_preview.clear();self.small_preview.setText('카메라를 껐습니다.')
         else:
             if not self.runtime.start_camera(self.camera_combo.currentData(),self.preview_checkbox.isChecked()):
                 self.preview_label.setText('카메라를 시작하지 못했습니다. 다른 카메라를 선택하세요.')
@@ -297,7 +317,7 @@ class MainWindow(QMainWindow):
 
     def toggle_preview(self,enabled):
         self.runtime.set_preview(enabled)
-        if not enabled:self.preview_label.clear();self.preview_label.setText('미리보기 꺼짐 · 손동작 인식은 계속됩니다.')
+        if not enabled:self.preview_label.clear();self.preview_label.setText('미리보기 꺼짐 · 손동작 인식은 계속됩니다.');self.small_preview.clear();self.small_preview.setText('미리보기 꺼짐')
 
     def render_preview(self,packet):
         if not self.preview_checkbox.isChecked() or self._closing:return
@@ -313,6 +333,7 @@ class MainWindow(QMainWindow):
             for x,y in points:painter.drawEllipse(x-3,y-3,6,6)
         painter.end()
         self.preview_label.setPixmap(QPixmap.fromImage(image).scaled(self.preview_label.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+        self.small_preview.setPixmap(QPixmap.fromImage(image))
         if self.runtime.practice_runtime:
             target=self.practice_panel.preview
             target.setPixmap(QPixmap.fromImage(image).scaled(target.size(),Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
@@ -327,8 +348,9 @@ class MainWindow(QMainWindow):
         self.target_label.setText(prefix+('Chrome' if self.runtime.foreground.snapshot().is_chrome else '다른 앱 · Chrome를 선택하세요'))
 
     def show_mini_panel(self):
-        screen=self.screen().availableGeometry()
-        self.mini_panel.move(screen.right()-350,screen.top()+35)
+        if not self.mini_panel.has_user_position:
+            screen=self.screen().availableGeometry()
+            self.mini_panel.move(screen.right()-350,screen.top()+35)
         self.mini_panel.show()
 
     def open_main(self):
@@ -347,6 +369,10 @@ class MainWindow(QMainWindow):
 
     def render_state(self,state):
         self.state_label.setText(control_status(state))
+        active=state.activation==Activation.ACTIVE
+        if self.state_label.property('active')!=active:
+            self.state_label.setProperty('active',active)
+            self.state_label.style().unpolish(self.state_label); self.state_label.style().polish(self.state_label)
         self.gesture_label.setText(state.last_candidate)
         for mode,b in self.mode_buttons.items():b.setChecked(mode==state.mode)
         self._render_target()

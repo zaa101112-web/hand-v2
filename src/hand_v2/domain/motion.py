@@ -15,14 +15,29 @@ class MotionRecognizer:
         self.initial_direction=None;self.direction_anchor=None;self.curve_reason=''
         self.pose_since=None;self.anchor=None;self.anchor_at=None
         self.preparation_resets=0
+        self.waiting=False
 
-    def update(self,feature,at,width,height):
+    def update(self,feature,at,width,height,continuous=False,ready=True):
         key=(feature.hand_id,feature.pose)
         if key!=self.key:
             self.reset();self.key=key;self.pose_since=at
         point=self.ema.update(feature.pointer,at)
         previous=self.path[-1][1] if self.path else None
         self.path.append((at,point));self.path=self.path[-256:]
+        if continuous and not ready:
+            settled=self._settled(at,width,height)
+            self.waiting=True
+            return None,0,'MOTION_READY' if settled else 'PAUSE_REQUIRED'
+        if self.waiting:
+            self.waiting=False;self.fired=False;self.since=None;self.path=[(at,point)]
+            self.anchor=point;self.anchor_at=at;self.direction_anchor=point
+            self.initial_direction=None;self.curved=False;self.curve_reason='';self.axis=None
+            return None,0,'MOTION_READY'
+        if continuous and self.fired and self._settled(at,width,height):
+            self.fired=False;self.since=None;self.path=[(at,point)]
+            self.anchor=point;self.anchor_at=at;self.direction_anchor=point
+            self.initial_direction=None;self.curved=False;self.curve_reason='';self.axis=None
+            return None,0,'MOTION_READY'
         if self.fired:return None,1,'RELEASE_REQUIRED'
         if self.since is not None and self._settled(at,width,height):
             # Finger extension/repositioning may start a short path before the

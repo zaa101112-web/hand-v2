@@ -1,0 +1,30 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+F....................................................................... [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+........................................................................ [ 97%]
+...............                                                          [100%]
+================================== FAILURES ===================================
+_________________ test_fist_open_invalid_sequences[late_open] _________________
+
+kind = 'late_open'
+
+    @pytest.mark.parametrize('kind',['short_fist','late_open','hand_change','unknown'])
+    def test_fist_open_invalid_sequences(kind):
+        r=GestureRecognizer()
+        duration=200 if kind=='short_fist' else 1500 if kind=='late_open' else 300
+        out=[r.process(sample_frame(1000+t,'FIST'),True) for t in range(0,duration+1,50)]
+        if kind=='unknown':out.append(r.process(frame(1000+duration+25,sample_hand('L')),True))
+        out += [r.process(sample_frame(1050+duration+t,'OPEN',hand_id='h2' if kind=='hand_change' else 'h1'),True) for t in range(0,301,50)]
+>       assert events(out)==[]
+E       AssertionError: assert [<Gesture.BURST_START: 'G16'>] == []
+E         
+E         Left contains one more item: <Gesture.BURST_START: 'G16'>
+E         Use -v to get more diff
+
+tests\unit\test_extended_recognition.py:57: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_extended_recognition.py::test_fist_open_invalid_sequences[late_open]
+1 failed, 518 passed in 20.11s

@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-01 M11 후보 검증: 최신 기준은 `docs/design.html#bounded-continuous` ADR-20/V2-T45 및 계획 M11 D51–D55이다. 팀원 디자인을 현재 M10/R4 기능과 합치며 한 손 주먹 1.5초로 최대 3회/12초 연속 세션을 추가한다. 기본 V 시작과 OPEN 재무장, 두 주먹/양손 OK 보정은 유지한다. 전체 531개, 최종 UI 25개, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과, 새 EXE 카메라 299프레임/29.26fps/오류 0를 확인했다. 최신 실행 파일·QA는 `docs/validation/m11.json`과 `m11-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이다. 아래는 이전 체크포인트다.
+
 2026-11-28 G15 준비 거리 추가 수정: `docs/design.html#fist-image-distance` ADR-19/V2-T44가 최신 기준이다. 탭 닫기의 2D 중심 이동은 2D 손바닥 크기로 정규화하고, READY가 아닌 두 주먹에는 자세 해제 안내를 우선한다. 손가락 각도/OK 집기는 3D 유지. 전체 471개 통과. 최신 빌드/실기/실손 상태는 `docs/validation/m10-fist-image.json` 및 `m10-fist-image-qa.html`을 따른다. M10 후속이며 추가 5 MD 완료가 아니다. 아래는 이전 수정 기록이다.
 
 2026-11-28 탭 닫기 추가 실패 보고: 최신 기준은 `docs/design.html#fist-close-reliability` ADR-18/V2-T43이다. 준비/완료 표시 구분, 주먹 후보 경계 80ms 보류(진행·확정 금지), 초기 간격 2.0L·양쪽 이동 0.30L·모으기 100–1200ms·벌림 900ms를 적용했다. 전체 456개 통과. R3 EXE 실제 카메라 301프레임/29.73fps/오류 0/906ms 정상 종료, 작성 관절 경로→실제 Chrome 확대·축소·탭 닫기 3개 PASS/최대 공백 47ms/잔류 키 0. R3 카메라와 인식 단계 작은 상태창, 확인용 Chrome C 탭을 열어 최종 사용자 확인 대기. 실제 실기·아티팩트 상태는 `docs/validation/m10-fist-close.json`과 `m10-fist-close-qa.html`을 따른다. 실손 성공률은 미측정이며 M10 후속 수정이다. 아래는 이전 빌드의 검증 기록이다.

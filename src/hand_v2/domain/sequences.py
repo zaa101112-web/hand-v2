@@ -44,7 +44,7 @@ class PairRecognizer:
         self.pinch_dropout=None
         self.l_since=None;self.l_fired=False
 
-    def update(self,features,hands,width,height,at):
+    def update(self,features,hands,width,height,at,continuous=False,ready=True):
         key=tuple(sorted(f.hand_id for f in features))
         if key!=self.key:self.reset();self.key=key
         centers=[(f.center[0]*width,f.center[1]*height) for f in features]
@@ -79,7 +79,13 @@ class PairRecognizer:
             self.pinch_since=None;self.baseline=None;self.ema.reset();self.zoom_direction=None;self.zoom_since=None
             if not any(self.pinch.values()):self.zoom_fired=False
             return None,0,'PINCH_RELEASE'
-        if self.zoom_fired:return None,1,'RELEASE_REQUIRED'
+        if self.zoom_fired and not continuous:return None,1,'RELEASE_REQUIRED'
+        if continuous and not ready:
+            # Rebase while the previous step cools down. Movement made during
+            # that interval cannot become a delayed command on rearming.
+            self.baseline=separation;self.ema.reset()
+            self.zoom_direction=None;self.zoom_since=None
+            return None,0,'PINCH_BASELINE'
         smoothed=self.ema.update((separation,),at)[0]
         if self.baseline is None:
             if separation<1.5*scale:
@@ -88,10 +94,15 @@ class PairRecognizer:
             if at-self.pinch_since>=120:self.baseline=smoothed
             return None,min(1,(at-self.pinch_since)/120),'PINCH_BASELINE'
         ratio=smoothed/self.baseline
-        direction=Gesture.ZOOM_IN if ratio>=self.zoom_step_ratio else Gesture.ZOOM_OUT if ratio<=1/self.zoom_step_ratio else None
+        raw_ratio=separation/self.baseline if continuous else ratio
+        direction=(Gesture.ZOOM_IN if min(ratio,raw_ratio)>=self.zoom_step_ratio else
+                   Gesture.ZOOM_OUT if max(ratio,raw_ratio)<=1/self.zoom_step_ratio else None)
         if direction!=self.zoom_direction:
             self.zoom_direction=direction;self.zoom_since=at if direction else None
         if direction and at-self.zoom_since>=80:
+            if continuous:
+                self.baseline=separation;self.zoom_direction=None;self.zoom_since=None
+                return direction,1,'CONFIRMED'
             self.zoom_fired=True;return direction,1,'CONFIRMED'
         return None,0 if direction is None else min(1,(at-self.zoom_since)/80),'PINCH_ZOOM'
 
