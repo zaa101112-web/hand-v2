@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-02 M11 R6: ADR-25/V2-T50 (`docs/design.html#snip-photo-mode`)를 따른다. 캡처 도구의 기억된 녹화 모드를 사진으로 전환·확인한 뒤 촬영한다. 전환 실패/미확정은 실행 금지. 전체 639개와 실제 Windows 2560×1600/4색 샘플 일치 PASS. 실손·새 PC는 미검증. `docs/validation/m11-snip-photo.json` 참고. 로컬 R6이며 공개 R2는 유지, 새 5 MD 완료가 아니다.
+
 2026-12-02 M11 R5 후속: ADR-24/V2-T49 (`docs/design.html#snip-v-fullscreen`)를 우선한다. L은 편집 창을 열고 OPEN 재무장 후 V 좌우로 전체 화면을 한 번 요청한다. UIA 포트·별도 작업 스레드·전경/STOP 보호를 사용하며 Chrome 입력을 합성하지 않는다. 최신 결과는 `docs/validation/m11-snip-swipe.json`과 `m11-snip-swipe-qa.html`. 사용자 Esc로 UI 검증을 중단했으며 최종 편집 창 흐름·실손·새 PC는 미검증이다. 로컬 R5이며 GitHub 공개 R2는 유지한다. 새 5 MD 완료가 아니다.
 
 2026-12-01 M11 R3 후속: G15의 최신 기준은 `docs/design.html#fist-relative-contact` ADR-22/V2-T47이다. 준비 중 미세 이동의 조기 시간 초과를 방지하고 시작 간격 대비 접근·다시 벌림으로 판정하며 한쪽 주먹 고정을 허용한다. 전체 582개, 작성 관절 경로→실제 Chrome 3효과 PASS/공급 공백 최대 32ms/잔류 키 0. 새 EXE 카메라는 첫 시작 시간 초과(기록 보존), 재검사 188프레임/19.04fps/오류 0/922ms 정상 종료. 첫 실패 원인은 확정하지 않았다. `docs/validation/m11-fist-relative.json`과 `m11-fist-relative-qa.html`을 따른다. R3 로컬 번들 및 소스 수정이며 GitHub 공개 실행 파일은 아래 R2를 그대로 보존한다. 실손·새 PC는 미검증, 새 5 MD 완료가 아니다.

@@ -28,6 +28,23 @@ def capture_fullscreen(command, allowed):
         new=root.FindAll(U.TreeScope_Descendants,uia.CreatePropertyCondition(U.UIA_AutomationIdPropertyId,'NewCaptureButton'))
         if new.Length>1:raise OSError('ambiguous new capture control')
         button=new.GetElement(0) if new.Length==1 else None
+        if button is not None:
+            # Windows remembers video mode between sessions. Never let New
+            # start a recording when the user requested a still screenshot.
+            switch=unique(root,U.UIA_AutomationIdPropertyId,'CaptureModeToggleSwitch')
+            toggle=switch.GetCurrentPattern(U.UIA_TogglePatternId).QueryInterface(U.IUIAutomationTogglePattern)
+            mode=toggle.CurrentToggleState
+            if mode==U.ToggleState_On:
+                guard();toggle.Toggle()
+            elif mode!=U.ToggleState_Off:
+                raise OSError('capture mode is indeterminate')
+            deadline=time.monotonic()+.8
+            while toggle.CurrentToggleState!=U.ToggleState_Off and time.monotonic()<deadline:
+                guard();time.sleep(.02)
+            if toggle.CurrentToggleState!=U.ToggleState_Off:
+                raise OSError('photo mode not confirmed')
+            guard()
+            button=unique(root,U.UIA_AutomationIdPropertyId,'NewCaptureButton')
         combo=unique(root,U.UIA_AutomationIdPropertyId,'SnippingModeComboBox')
         guard()
         combo.GetCurrentPattern(U.UIA_ExpandCollapsePatternId).QueryInterface(U.IUIAutomationExpandCollapsePattern).Expand()
