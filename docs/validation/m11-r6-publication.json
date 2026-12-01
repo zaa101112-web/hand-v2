@@ -1,0 +1,19 @@
+{
+  "version": "M11 R6",
+  "date": "2026-12-02 Asia/Seoul",
+  "source_commit": "cbebbcd7a671571efec67d23fa86637be56a5e35",
+  "release_url": "https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202",
+  "archive": {
+    "path": "dist/HAND-v2-M11-R6-20261202.zip",
+    "sha256": "884c029212a6309c1292a76c64e43dce666ba5503a812b046dec2b82602de8cc",
+    "bytes": 165018831,
+    "files": 1477,
+    "crc_verified": true
+  },
+  "exe_sha256": "238375657e574d032099b26066b639b0df9b65e8ace4a6d8aca8434767ec664f",
+  "verified_binary_files": 1475,
+  "verified_source_files": 68,
+  "public_status": "PREPARED",
+  "new_pc": "NOT_RUN",
+  "human_accuracy": "NOT_RUN"
+}

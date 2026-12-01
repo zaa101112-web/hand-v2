@@ -4,16 +4,14 @@
 
 **현재 버전은 최종 사용자 확인용 후보입니다.** 자동 테스트 통과가 사람별 손 인식 정확도 검증 완료를 뜻하지는 않습니다.
 
-**로컬 후속 버전: M11 R6 · 2026-12-02.** 캡처 도구의 녹화 모드가 남아 전체 화면 촬영에 실패하는 문제를 수정했습니다. L → 손 펼침 → V 좌우로 사진 캡처를 한 번 요청합니다. 자동 639개와 실제 Windows 전체 화면 크기·4색 샘플 검사를 통과했습니다. 로컬 실행 파일은 `dist/HAND-v2-M11-R6-20261202/HAND-v2.exe`, [R6 QA](docs/validation/m11-snip-photo-qa.html)를 확인하세요. 아래 GitHub 공개 파일은 R2 그대로입니다.
+**최신 공개 실행 파일: [HAND v2 M11 R6 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202) · 2026-12-02**
 
-**최신 공개 실행 파일: [HAND v2 M11 R2 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201) · 2026-12-01**
-
-사용자가 확인한 M11 R2와 같은 실행 파일입니다. hosu113의 카드형 디자인과 작은 상태창, 양손 OK 확대·축소, 두 주먹 탭 닫기, 최대 3회 연속 동작과 2·3번째 동작 준비 보정을 포함합니다. 최신 소스는 [`codex/design-burst-three`](https://github.com/zaa101112-web/hand-v2/tree/codex/design-burst-three)이며 실행 파일의 코드 기준은 `bc060d3`입니다. 아래 다운로드는 이전 M08이 아닌 **M11 R2**입니다.
+검증한 최신 R6 실행 파일입니다. 한 손 L → V 전체 화면 캡처와 녹화 모드 충돌 수정을 포함합니다. hosu113의 카드형 디자인과 작은 상태창, 양손 OK 확대·축소, 두 주먹 탭 닫기, 최대 3회 연속 동작과 2·3번째 동작 준비 보정을 포함합니다. 최신 소스는 [`codex/design-burst-three`](https://github.com/zaa101112-web/hand-v2/tree/codex/design-burst-three)이며 실행 파일의 코드 기준은 `cbebbcd`입니다. 아래 다운로드는 이전 M08이 아닌 **M11 R6**입니다.
 
 ## 친구가 앱을 실행하려면
 
-1. [M11 R2 실행 파일 다운로드 페이지](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201)를 엽니다.
-2. Assets의 **HAND-v2-M11-R2-20261201.zip**을 받습니다. `Source code (zip)`은 개발용 소스입니다.
+1. [M11 R6 실행 파일 다운로드 페이지](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r6-20261202)를 엽니다.
+2. Assets의 **HAND-v2-M11-R6-20261202.zip**을 받습니다. `Source code (zip)`은 개발용 소스입니다.
 3. 압축을 모두 풀고 **새 폴더의 HAND-v2.exe**를 실행합니다. `_internal` 폴더도 함께 있어야 합니다. 예전 바로가기 대신 새 EXE를 실행하세요.
 4. 카메라를 선택하고 **카메라 켜기 → V 0.6초 → 손 펼침 → 동작 가능** 순서로 시작합니다. 카메라 번호는 PC마다 다릅니다.
 5. Chrome 창을 앞에 두고 본문을 한 번 클릭한 뒤 손동작을 합니다. 매 동작 후 손을 펼쳐 다시 준비합니다.
@@ -70,13 +68,12 @@ py -3.12 -m venv .venv
 
 ## 확인한 범위
 
-- 최신 M11 R2 자동 회귀 **557개 통과, 실패 0개**.
-- 작성한 관절 경로 → 제품 인식기 → 실제 Chrome: 연속 3회 실행·4회차 차단, 양손 확대·축소·두 주먹 탭 닫기 확인. 사람별 손 인식률 측정과는 구분합니다.
-- 이 EXE의 카메라 검사: **279프레임, 29.76fps, 오류 0건, 정상 종료 813ms**.
-- 배포 ZIP CRC와 바이너리·소스 해시를 검증했습니다. `BUILD-INFO.json`에 M11 R2가 표시됩니다.
-- 이전 M07의 20분 기록과 M08의 캡처 검증은 과거 결과이며 최신 EXE의 장기 시험으로 표시하지 않습니다.
-- 사람별 손 인식률, 새 PC 및 실제 100/125% 화면 배율 등의 검증은 남아 있어 사전 배포로 공유합니다.
+- 자동 테스트 **639개 통과**.
+- 작성 관절 → 실제 Windows 캡처 도구: 전체 화면 2560×1600 및 네 지점 색상 일치, 잔류 키 0.
+- 새 R6 앱 카메라 연결·약 29.5fps 표시, 개발/실사용 모드 offscreen 정상 시작·종료.
+- ZIP CRC와 포함 바이너리·소스 해시 검증. `BUILD-INFO.json`에 M11 R6와 소스 커밋 표시.
+- 실손 인식률·새 PC·다중 모니터 미검증. 이전 버전의 Chrome·장기 카메라 검사는 R6 실측으로 표시하지 않습니다.
 
-[최신 QA](docs/validation/m11-reliability-qa.html) · [기계 판독 결과](docs/validation/m11-reliability.json) · [공유 배포 설명](docs/sharing-release-notes.md)
+[최신 QA](docs/validation/m11-snip-photo-qa.html) · [기계 판독 결과](docs/validation/m11-snip-photo.json) · [공유 안내](docs/sharing-release-notes.md)
 
 설정과 진단 로그는 `%LOCALAPPDATA%/HAND-v2`에 저장됩니다. 사용자 설정·카메라 영상·로컬 가상환경·배포 ZIP은 소스 Git에 포함하지 않습니다. 실행 ZIP은 GitHub Releases에서 제공합니다.
