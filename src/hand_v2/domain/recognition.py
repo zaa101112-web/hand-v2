@@ -86,8 +86,8 @@ class GestureRecognizer:
             if clap_reason:
                 labels={'CLAP_HOLD':'두 주먹 감지 · 잠깐 멈춰 준비하세요',
                         'CLAP_APART':'준비 완료 · 두 주먹을 가볍게 모으세요',
-                        'CLAP_CLOSING':'모으는 중 · 두 주먹을 조금 더 가까이 하세요',
-                        'CLAP_REOPEN':'두 주먹을 다시 벌리면 탭 닫기',
+                        'CLAP_CLOSING':'두 주먹 간격을 줄이세요 · 서로 부딪칠 필요 없어요',
+                        'CLAP_REOPEN':'가까워짐 확인 · 두 주먹을 다시 벌리세요',
                         'CLAP_CONFIRMED':'두 주먹 맞대기 확정 · 현재 탭 닫기',
                         'CLAP_NOT_READY':'손을 펼쳐 동작 가능 상태를 기다리세요',
                         'CLAP_TOO_CLOSE':'두 주먹을 조금 더 벌려 준비하세요',

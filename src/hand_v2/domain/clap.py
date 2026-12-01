@@ -5,13 +5,14 @@ from .pair_geometry import describe_pair_hand
 
 
 class FistBumpRecognizer:
-    """Apart/stable -> both approach -> near -> reopen, emitting once per cycle."""
+    """Two stable fists -> relative approach -> near -> reopen, once per cycle."""
     def __init__(self):self.reset()
 
     def reset(self):
         self.key=None;self.phase='IDLE';self.since=None;self.origin=None
         self.started=None;self.contact_at=None;self.scale=None;self.previous=None;self.apart_at=None
         self.last_shape_at=None;self.uncertain_since=None
+        self.initial_gap=None;self.closest_gap=None;self.approach_at=None
 
     def _cancel(self,reason):
         self.reset();return None,0,reason
@@ -55,34 +56,45 @@ class FistBumpRecognizer:
             progress=min(1,(at-self.since)/180)
             if progress==1:
                 self.phase='ARMED';self.scale=size;self.origin=centers;self.apart_at=at
+                self.initial_gap=separation;self.previous=separation
             return None,progress,'CLAP_APART' if progress==1 else 'CLAP_HOLD'
         if not .65*self.scale<=size<=1.45*self.scale:
             return self._cancel('CLAP_DEPTH')
         inward=(left.center[0]-self.origin[0][0],self.origin[1][0]-right.center[0])
+        closure=self.initial_gap-separation
         if self.phase=='ARMED':
-            if max(inward)>.08*self.scale:
-                if not ready:
-                    return self._cancel('CLAP_NOT_READY')
-                self.phase='CLOSING';self.started=self.apart_at;self.previous=separation
+            if closure>.08*self.scale and separation<self.previous-.01*self.scale:
+                if self.approach_at is None:self.approach_at=self.apart_at
+            else:self.approach_at=None
+            # Preparation permits 0.25L movement. Do not start a close deadline
+            # from a smaller adjustment of just one fist. A relative gap change
+            # also excludes translating the pair without bringing it together.
+            if closure>.25*self.scale:
+                self.phase='CLOSING'
+                self.started=self.apart_at if self.approach_at is None else self.approach_at
+                self.previous=separation
             elif max(abs(v) for v in inward)>.4*self.scale:
                 return self._cancel('CLAP_REVERSED')
             else:
-                self.apart_at=at
+                self.apart_at=at;self.previous=separation
                 return None,1,'CLAP_APART'
         if self.phase=='CLOSING':
             if at-self.started>1200:return self._cancel('CLAP_CLOSE_TIMEOUT')
             if separation>self.previous+.35*self.scale:return self._cancel('CLAP_NOT_NEAR')
             self.previous=min(self.previous,separation)
-            # Fists can touch at the knuckles without their palm centers
-            # overlapping. Do not require an occluding palm-to-palm collision.
-            if separation<=1.35*self.scale and min(inward)>=.30*self.scale:
+            # Either fist may act as the target. Require an intentional relative
+            # contraction AND a bounded near gap, without forcing palm overlap.
+            if closure>=.60*self.scale and separation<=min(1.8*self.scale,.70*self.initial_gap):
                 if at-self.started<100:
                     return self._cancel('CLAP_TOO_FAST')
-                self.phase='CONTACT';self.contact_at=at
+                self.phase='CONTACT';self.contact_at=at;self.closest_gap=separation
                 return None,.8,'CLAP_REOPEN'
             return None,.5,'CLAP_CLOSING'
         if at-self.contact_at>900:return self._cancel('CLAP_REOPEN_TIMEOUT')
-        if separation>=1.8*self.scale:
+        self.closest_gap=min(self.closest_gap,separation)
+        # Contact may now be above the old fixed reopen threshold. Require a
+        # fresh outward movement from the closest observed gap before firing.
+        if separation>=max(1.8*self.scale,self.closest_gap+.50*self.scale):
             self.reset()
             return Gesture.CLAP,1,'CLAP_CONFIRMED'
         return None,.8,'CLAP_REOPEN'

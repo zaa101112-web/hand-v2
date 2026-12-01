@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-01 M11 R3 후속: G15의 최신 기준은 `docs/design.html#fist-relative-contact` ADR-22/V2-T47이다. 준비 중 미세 이동의 조기 시간 초과를 방지하고 시작 간격 대비 접근·다시 벌림으로 판정하며 한쪽 주먹 고정을 허용한다. 전체 582개, 작성 관절 경로→실제 Chrome 3효과 PASS/공급 공백 최대 32ms/잔류 키 0. 새 EXE 카메라는 첫 시작 시간 초과(기록 보존), 재검사 188프레임/19.04fps/오류 0/922ms 정상 종료. 첫 실패 원인은 확정하지 않았다. `docs/validation/m11-fist-relative.json`과 `m11-fist-relative-qa.html`을 따른다. R3 로컬 번들 및 소스 수정이며 GitHub 공개 실행 파일은 아래 R2를 그대로 보존한다. 실손·새 PC는 미검증, 새 5 MD 완료가 아니다.
+
 2026-12-01 M11 R2 공유: 사용자의 명시적 요청으로 검증된 기존 ZIP을 GitHub `m11-r2-20261201` 사전 배포에 공개했다. 최신 공유 파일은 `HAND-v2-M11-R2-20261201.zip`이며 앱 코드는 `bc060d3`와 같다. 기본 `master`의 다운로드 문서도 M11 R2를 가리키며 앱 소스는 별도 `codex/design-burst-three` 브랜치에 있다. 바이너리는 재빌드하지 않았고 비로그인 전체 다운로드 SHA-256까지 일치한다. `docs/validation/m11-r2-publication.json` 및 `docs/sharing-release-notes.md`를 따른다. 실손·새 PC 미검증 표시는 유지하며 새 5 MD 완료가 아니다.
 
 2026-12-01 M11 R2 후속: 최신 기준은 `docs/design.html#continuous-reliability` ADR-21/V2-T46이다. 연속 준비 이중 대기를 제거하고 준비 흔들림과 새 경로를 분리한다. 쿨다운 600ms/최대 3회는 유지, 12초 무동작 시효를 승인마다 갱신, 일시 유실은 즉시 준비를 폐기하되 250ms 미만 횟수 보존. 전체 557개 통과, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과 PASS, 새 EXE 카메라 279프레임/29.76fps/오류 0/정상 종료. 최신 실행 파일과 QA는 `docs/validation/m11-reliability.json` 및 `m11-reliability-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이며 새 5 MD 완료가 아니다. 아래는 이전 기록이다.

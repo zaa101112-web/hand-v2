@@ -1,0 +1,54 @@
+{
+  "version": "M11 R3",
+  "requirement": "ADR-22 / V2-T47",
+  "milestone": "M11 followup, not another 5 MD",
+  "automated_tests": 582,
+  "failed_tests": 0,
+  "tdd_red_failures": 18,
+  "tdd_red_passes": 6,
+  "focused_green_tests": 102,
+  "chrome": {
+    "status": "PASS",
+    "source": "AUTHORED_LANDMARKS_PRODUCT_RECOGNIZER_REAL_CHROME",
+    "close_scenario": "ANCHORED_FIST_RELATIVE_NEAR",
+    "max_frame_gap_ms": 32,
+    "owned_keys": []
+  },
+  "camera_initial": {
+    "success": false,
+    "errors": [
+      "CAMERA_START_TIMEOUT"
+    ],
+    "frames": 0,
+    "stop": {
+      "success": true,
+      "forced": true,
+      "elapsed_ms": 2031
+    }
+  },
+  "camera_retry": {
+    "success": true,
+    "frames": 188,
+    "startup_seconds": 5.125,
+    "fps_after_start": 19.04,
+    "errors": [],
+    "stop": {
+      "success": true,
+      "forced": false,
+      "elapsed_ms": 922
+    },
+    "frozen": true
+  },
+  "exe": "dist\\HAND-v2-M11-R3-20261201\\HAND-v2.exe",
+  "exe_sha256": "b6dc0d94015d1bfed2e648b3ec88141968767a01f24791bb2ab3164ce0fb2800",
+  "zip": "dist\\HAND-v2-M11-R3-20261201.zip",
+  "zip_bytes": 162833152,
+  "zip_sha256": "99e7d2e581a8a07c2a246d4dd232f1cdc6f915c3799cc70e4e4fc725f8bfbc28",
+  "zip_entries": 1305,
+  "binary_files_verified": 1302,
+  "source_files_verified": 66,
+  "human_accuracy": "NOT_RUN",
+  "exe_human_to_chrome": "NOT_RUN",
+  "clean_pc": "NOT_RUN",
+  "published_release": "M11 R2 unchanged; R3 local bundle and source fix"
+}

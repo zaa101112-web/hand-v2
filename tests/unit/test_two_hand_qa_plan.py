@@ -4,9 +4,10 @@ from hand_v2.adapters.timing import ManualClock
 from scripts import verify_two_hand_chrome as qa
 
 
-def test_qa_plan_uses_production_recognizer_and_exactly_three_commands():
+@pytest.mark.parametrize('relative_contact',[False,True])
+def test_qa_plan_uses_production_recognizer_and_exactly_three_commands(relative_contact):
     r=build_runtime(clock=ManualClock(1000))
-    for f in qa.frames():
+    for f in qa.frames(relative_contact=relative_contact):
         from dataclasses import replace
         r.scheduler.advance_to(f.captured_at_ms)
         r.vision.accept(replace(f,camera_epoch=r.controller.state.camera_epoch))

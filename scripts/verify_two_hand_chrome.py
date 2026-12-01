@@ -22,7 +22,7 @@ def can_wait_for_closed_tab(same_window,clap_seen,tab_unloaded,elapsed_ms):
     return same_window and clap_seen and tab_unloaded and 0<=elapsed_ms<=1000
 
 
-def frames(interval=25):
+def frames(interval=25,relative_contact=False):
     from tests.hand_samples import sample_frame
     from tests.unit.test_fist_image_distance import projected_bump
     from tests.unit.test_extended_recognition import zoom_frame
@@ -33,7 +33,11 @@ def frames(interval=25):
         for t in range(start+1050,end,interval):yield sample_frame(1000+t,'OPEN')
     # Preserve model joint angles while tilting the fists toward the camera.
     # Spacing follows projected palm size, not inferred palm depth.
-    for f in projected_bump(interval=interval):
+    if relative_contact:
+        from tests.unit.test_fist_relative_contact import near_bump
+        closing=near_bump(interval=interval,left_share=1)
+    else:closing=projected_bump(interval=interval)
+    for f in closing:
         last=f.captured_at_ms+5550
         yield replace(f,frame_id=last,captured_at_ms=last)
     for at in range(last+interval,10050,interval):yield sample_frame(at,'OPEN')
@@ -43,6 +47,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--ack-real-input',action='store_true',required=True)
     parser.add_argument('--port',type=int,default=0)
     parser.add_argument('--label',default='m10-chrome')
+    parser.add_argument('--relative-contact',action='store_true',help='One anchored fist, near gap 1.55L, then reopen')
     args=parser.parse_args()
     if not args.label.replace('-','').isalnum():parser.error('invalid label')
     from PySide6.QtCore import QTimer
@@ -52,7 +57,7 @@ def main():
     r=build_runtime('WINDOWS_REAL');r.controller.recover('CAMERA_UNAVAILABLE')
     token=secrets.token_hex(16);pages={};unloaded=set();armed=False;started=None;hwnd=None;cursor=0
     trace=[];checks=[];executions={};status='WAITING';baseline=None;last_at=None;max_gap=0;transition_since=None
-    plan=list(frames())
+    plan=list(frames(relative_contact=args.relative_contact))
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -95,6 +100,7 @@ addEventListener('pagehide',()=>navigator.sendBeacon('/report',JSON.stringify({.
         if not closed:status='FAIL';reason='Key release unconfirmed'
         report=dict(status=status,error=reason,checks=checks,trace=trace,executions=list(executions.values()),
             source='AUTHORED_LANDMARKS_PRODUCT_RECOGNIZER_REAL_CHROME',human_accuracy='NOT_RUN',camera_tested=False,nominal_synthetic_interval_ms=25,
+            close_scenario='ANCHORED_FIST_RELATIVE_NEAR' if args.relative_contact else 'PROJECTED_FIST_BUMP',
             shutdown_ok=closed,max_frame_gap_ms=max_gap,foreground_hwnd=hwnd,unloaded=sorted(unloaded),
             owned_keys=list(r.controller.state.keyboard_state.owned_keys))
         (ROOT/f'docs/validation/{args.label}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

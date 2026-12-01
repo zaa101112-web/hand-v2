@@ -4,7 +4,9 @@
 
 **현재 버전은 최종 사용자 확인용 후보입니다.** 자동 테스트 통과가 사람별 손 인식 정확도 검증 완료를 뜻하지는 않습니다.
 
-**최신 실행 파일: [HAND v2 M11 R2 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201) · 2026-12-01**
+**개발 브랜치 후속 수정: M11 R3 · 2026-12-01.** 두 주먹 탭 닫기의 접근 거리와 준비 시간 초과를 보정했습니다. 로컬 실행 파일은 `dist/HAND-v2-M11-R3-20261201/HAND-v2.exe`이며 [R3 QA](docs/validation/m11-fist-relative-qa.html)에 582개 회귀·실제 Chrome·카메라 결과와 첫 카메라 시작 실패를 구분했습니다. 아래 GitHub 공개 실행 파일은 R2이며 이번 R3 소스 수정과 버전이 다릅니다.
+
+**최신 공개 실행 파일: [HAND v2 M11 R2 다운로드](https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201) · 2026-12-01**
 
 사용자가 확인한 M11 R2와 같은 실행 파일입니다. hosu113의 카드형 디자인과 작은 상태창, 양손 OK 확대·축소, 두 주먹 탭 닫기, 최대 3회 연속 동작과 2·3번째 동작 준비 보정을 포함합니다. 최신 소스는 [`codex/design-burst-three`](https://github.com/zaa101112-web/hand-v2/tree/codex/design-burst-three)이며 실행 파일의 코드 기준은 `bc060d3`입니다. 아래 다운로드는 이전 M08이 아닌 **M11 R2**입니다.
 
