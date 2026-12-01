@@ -47,6 +47,7 @@ class Gesture(StrEnum):
     FRAME = "G14"
     CLAP = "G15"
     BURST_START = "G16"
+    SNIP = "G17"
 
 
 class Action(StrEnum):
@@ -69,6 +70,7 @@ class Action(StrEnum):
     NEXT_IMAGE = "NEXT_IMAGE"
     FIT_IMAGE = "FIT_IMAGE"
     CAPTURE = "START_CAPTURE"
+    OPEN_SNIPPING_TOOL = "OPEN_SNIPPING_TOOL"
 
 
 class Status(StrEnum):
@@ -202,7 +204,7 @@ class Command:
             natural(getattr(self,name),name)
         if self.deadline_ms < self.issued_at_ms:
             raise ValueError("command already expired at issue")
-        app_actions = {Action.ACTIVATE,Action.START_BURST,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.ZOOM_IN,Action.ZOOM_OUT}
+        app_actions = {Action.ACTIVATE,Action.START_BURST,Action.STOP,Action.PREV_IMAGE,Action.NEXT_IMAGE,Action.FIT_IMAGE,Action.CAPTURE,Action.OPEN_SNIPPING_TOOL,Action.ZOOM_IN,Action.ZOOM_OUT}
         if self.target == "APP" and (self.action not in app_actions or self.target_snapshot is not None):
             raise ValueError("invalid internal action")
         if self.target == "CHROME" and (not isinstance(self.target_snapshot,ForegroundSnapshot) or not self.target_snapshot.is_chrome or self.action in app_actions - {Action.ZOOM_IN,Action.ZOOM_OUT}):
@@ -273,6 +275,7 @@ class AppState:
     camera_epoch: int = 0
     blocked_reasons: frozenset[str] = frozenset({"STARTUP_NOT_READY"})
     confirmation_pending: bool = False
+    confirmation_reason: str = ""
     release_pending: bool = False
     keyboard_state: KeyboardState = KeyboardState()
     dialog_lock: bool = False

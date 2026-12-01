@@ -261,7 +261,7 @@ class Controller:
     def ack_confirmation(self):
         if self.state.confirmation_pending:
             self._reset_neutral()
-            self._set(confirmation_pending=False, ready=False)
+            self._set(confirmation_pending=False, confirmation_reason='', ready=False)
 
     def set_dialog_lock(self, locked):
         if locked==self.state.dialog_lock:return
@@ -330,7 +330,7 @@ class Controller:
         self._command_times[cmd.command_id]=(now,event.captured_at_ms)
         self.events.record('gesture',event_id=event.event_id,command_id=cmd.command_id,context=event.context_version,
                            epoch=event.camera_epoch,gesture=event.gesture,action=action,target=target,at_ms=now)
-        self._cooldown_until = now + (1500 if action in (Action.BOOKMARK, Action.CAPTURE, Action.CLOSE_TAB) else 600)
+        self._cooldown_until = now + (1500 if action in (Action.BOOKMARK, Action.CAPTURE, Action.OPEN_SNIPPING_TOOL, Action.CLOSE_TAB) else 600)
         self._reset_neutral()
         remaining=self.state.burst_remaining
         if remaining:
@@ -378,7 +378,9 @@ class Controller:
         self._record(result)
         if result.status in (Status.BLOCKED,Status.FAILED,Status.CANCELLED):
             self.cancel_burst('INPUT_RESULT')
-        if result.status == Status.FAILED:
+        if result.status == Status.FAILED and action != Action.OPEN_SNIPPING_TOOL:
             self.block("INPUT_FAILED")
         elif result.status == Status.SENT and action == Action.BOOKMARK:
-            self._set(confirmation_pending=True, ready=False)
+            self._set(confirmation_pending=True, confirmation_reason='BOOKMARK', ready=False)
+        elif result.status == Status.SENT and action == Action.OPEN_SNIPPING_TOOL:
+            self._set(confirmation_pending=True, confirmation_reason='SNIPPING_TOOL', ready=False)

@@ -36,6 +36,8 @@ def action_for(mode, gesture):
         return Action.START_BURST
     if gesture == Gesture.FRAME:
         return Action.CAPTURE
+    if gesture == Gesture.SNIP:
+        return Action.OPEN_SNIPPING_TOOL
     return (_BROWSER if mode == Mode.BROWSER else _IMAGE).get(gesture)
 
 
@@ -44,4 +46,4 @@ def chord_for(action):
 
 
 def target_for(mode, action):
-    return "CHROME" if mode == Mode.BROWSER and action not in (Action.ACTIVATE, Action.START_BURST, Action.STOP, Action.CAPTURE) else "APP"
+    return "CHROME" if mode == Mode.BROWSER and action not in (Action.ACTIVATE, Action.START_BURST, Action.STOP, Action.CAPTURE, Action.OPEN_SNIPPING_TOOL) else "APP"

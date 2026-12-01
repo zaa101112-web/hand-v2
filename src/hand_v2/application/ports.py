@@ -30,6 +30,12 @@ class UiPort(Protocol):
 
 class AppActionPort(Protocol):
     def execute(self, command: Command) -> Result: ...
+
+
+class SnippingToolPort(Protocol):
+    def open_overlay(self) -> None: ...
+
+
 class EventSink:
     def record(self,kind,**fields):pass
 

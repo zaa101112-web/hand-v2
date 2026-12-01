@@ -1,0 +1,15 @@
+{
+  "authored_landmarks": true,
+  "human_hand_test": "NOT_RUN",
+  "result_status": "SENT",
+  "result_reason": "SNIPPING_TOOL_REQUESTED",
+  "confirmation_pending": true,
+  "keyboard_chords": [],
+  "snip_events": 1,
+  "overlay_visual_check": "NOT_EXPOSED_BY_UI_TOOL",
+  "screenshot_saved": "NOT_REQUESTED",
+  "overlay_window_title_observed": "캡처 도구 오버레이",
+  "snipping_tool_version": "11.2609.15.0",
+  "saved_image_test": "NOT_REQUESTED",
+  "notes": "실제 OS 프로세스의 캡처 오버레이 창 제목 관측. UI 도구는 일반 캡처 도구 창만 노출하여 오버레이 픽셀 검사는 하지 못함. 첫 제한 환경 실행은 WinError 5, 일반 Windows 권한에서 실행 요청 정상."
+}

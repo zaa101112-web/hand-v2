@@ -78,6 +78,9 @@ class GestureRecognizer:
         if active and len(features)==1 and features[0].pose=='THUMB':
             self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
             return self._hold(('THUMB',features[0].hand_id),at,600,Gesture.THUMB,'엄지 · 북마크 준비')
+        if active and ready and len(features)==1 and features[0].pose=='L':
+            self.motion.reset();self.pair.reset();self.fist.reset();self.clap.reset()
+            return self._hold(('L',features[0].hand_id),at,800,Gesture.SNIP,'한 손 L · Windows 캡처 준비 (0.8초)')
         self._hold_key=None;self._hold_since=None;self._hold_fired=False
         if active and len(features)==2:
             self.motion.reset();self.fist.reset()

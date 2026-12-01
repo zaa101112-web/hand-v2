@@ -381,9 +381,15 @@ class MainWindow(QMainWindow):
             result=state.last_execution
             titles={Status.SENT:"가상 전송 기록",Status.APPLIED:"앱 내부 적용",Status.BLOCKED:"실행 보류",Status.FAILED:"입력 실패",Status.CANCELLED:"취소"}
             if state.execution_mode==ExecutionMode.REAL:titles[Status.SENT]='OS 키 전송 완료'
+            if result.reason.startswith('SNIPPING_TOOL_'):
+                titles[Status.SENT]='Windows 캡처 실행 요청'
+                titles[Status.FAILED]='캡처 도구 실행 실패'
             self.command_label.setText(titles[result.status])
             reasons={"SIMULATED":"실제 키 입력을 보내지 않은 시뮬레이션입니다.","WAITING":"V로 먼저 시작하세요.","REARM_REQUIRED":"손을 펼쳐 ‘동작 가능’이 되면 다시 쓸어주세요.","TARGET_NOT_CHROME":"Chrome 창을 선택하세요.","TARGET_CHANGED":"대상 창이 바뀌어 전송하지 않았습니다.","NOT_IMPLEMENTED":"이 기능은 아직 구현 중입니다.","INPUT_BLOCKED":"입력 보류 중입니다. 상태를 확인하세요.","DUPLICATE":"같은 동작을 중복 실행하지 않았습니다."}
             reasons.update({'OS_INPUT_SENT':'OS에 키 입력을 전송했습니다. 페이지 동작까지 확인한 결과는 아닙니다.',
+                            'SNIPPING_TOOL_REQUESTED':'Windows 캡처에서 영역을 선택하세요. 완료 또는 Esc 취소 후 작은 상태창의 계속을 누르세요. 저장 완료를 확인한 결과는 아닙니다.',
+                            'SNIPPING_TOOL_FAILED':'Windows 캡처 도구를 열지 못했습니다. 설치 상태를 확인한 뒤 손을 펼쳐 다시 시도하세요.',
+                            'SNIPPING_TOOL_UNAVAILABLE':'연습·재생에서는 Windows 캡처를 열지 않습니다. 진행 중인 작업이 있으면 먼저 마쳐주세요.',
                             'IMAGE_APPLIED':'이미지에 동작을 적용했습니다.',
                             'CAPTURE_ACCEPTED':'캡처 영역을 선택한 뒤 확인 버튼 또는 Enter로 저장하세요.',
                             'APP_ACTION_UNAVAILABLE':'이미지를 먼저 열거나 진행 중인 작업을 마무리하세요.',

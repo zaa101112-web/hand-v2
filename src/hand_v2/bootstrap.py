@@ -231,7 +231,11 @@ def build_runtime(mode=ExecutionMode.SIMULATED, clock=None, initialize=True,sett
     runtime.settings=validate_config(settings or read_defaults());runtime.config_store=config_store
     runtime.camera_index=runtime.settings['camera']['index'];runtime.preview_enabled=runtime.settings['display']['preview']
     from hand_v2.application.workspace import DesktopWorkspace
-    runtime.workspace=DesktopWorkspace(controller,clock,ids)
+    snipping_tool=None
+    if mode==ExecutionMode.REAL:
+        from hand_v2.adapters.windows.snipping import WindowsSnippingTool
+        snipping_tool=WindowsSnippingTool()
+    runtime.workspace=DesktopWorkspace(controller,clock,ids,snipping_tool)
     controller.app_actions=runtime.workspace
     from hand_v2.adapters.jobs import LatestJob
     from hand_v2.adapters.image_files import load_images

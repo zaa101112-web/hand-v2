@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAND M11 R4 한 손 L 캡처 QA</title>
+<style>body{font:16px/1.7 system-ui,"Malgun Gothic",sans-serif;margin:40px auto;padding:0 24px;max-width:960px;color:#163d39}h1,h2{color:#087f76}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #ccdcd9;text-align:left}aside{background:#fff4d9;padding:18px}</style>
+<h1>M11 R4 · 한 손 L로 Windows 캡처</h1><p>2026-12-02 · ADR-23 / V2-T48 · M11 후속 기능 추가. 별도 5 MD 완료로 계산하지 않습니다.</p>
+<h2>변경</h2><p>ACTIVE·동작 가능에서 엄지·검지만 편 한 손 L을 0.8초 유지하면 Windows 캡처 도구를 한 번 요청합니다. 실제 마우스로 영역을 선택하고, 완료 또는 Esc 취소 뒤 HAND 작은 상태창의 계속을 누르고 손을 펼치면 다시 제어합니다.</p><p>기존 양손 L 영역 캡처, 양손 OK 줌, 두 주먹 탭 닫기, 최대 3회 연속 기능을 유지합니다. 새 기능은 Chrome에 키를 보내지 않는 APP 명령입니다. 연습·재생에서는 외부 캡처 도구를 열지 않습니다.</p>
+<h2>검증 결과</h2><table><tr><th>검사</th><th>관측</th></tr>
+<tr><td>TDD RED → GREEN</td><td>새 테스트 최초 9 실패 / 10 통과 → 구현 후 관련 95 통과. 작성 관절 종단 경로·연습 격리·캡처 모드 중첩 거절 2개를 추가했습니다.</td></tr>
+<tr><td>전체 자동 회귀</td><td>QT_QPA_PLATFORM=offscreen에서 603 통과, 실패 0 (25.06초). 첫 기본 Qt 실행에서는 600 통과 / 한글 QRawFont 직접 글리프 검사 1 실패. 해당 검사를 의도된 offscreen 환경에서 단독 및 전체 재검사해 통과했습니다. 제품 글꼴 코드를 수정하지 않았습니다.</td></tr>
+<tr><td>작성 관절 → 실제 Windows</td><td>V 시작·손 펼침·한 손 L 경로에서 G17 한 번, SNIPPING_TOOL_REQUESTED, 확인 보류 true, 키보드 전송 0. 설치된 캡처 도구 11.2609.15.0의 ‘캡처 도구 오버레이’ 프로세스 창 제목을 관측했습니다.</td></tr>
+<tr><td>검증 환경 제한</td><td>최초 제한 실행은 WinError 5 접근 거부. 일반 Windows 권한으로 동일 경로 실행 성공. UI 도구는 일반 캡처 도구 창만 노출하여 오버레이 픽셀 검사는 수행하지 못했습니다. 캡처 영역 선택·저장 완료는 시험하지 않았습니다.</td></tr>
+<tr><td>새 EXE</td><td id="bundle-result">새 staging 빌드·offscreen smoke 정상 종료. 빌드 중 소스 해시 불변, 새 폴더로 복사한 1302개 파일 SHA-256 일치. 실행 파일: dist/HAND-v2-M11-R4-20261202/HAND-v2.exe. 상세는 m11-one-hand-snip.json. 카메라 소스 변경은 없으며 이번 빌드의 실제 카메라·실손 시험은 수행하지 않았습니다.</td></tr></table>
+<aside>실제 사람의 L 자세 인식률, 사람 손 → 배포 EXE → Windows 캡처 종단 동작, Python 없는 새 PC 검증은 미측정입니다. 작성 관절 경로의 통과를 실손 성공률로 해석하지 않습니다.</aside>
+<p><a href="../design.html#one-hand-snip">설계 결정</a> · <a href="../implementation-plan.html#m11-one-hand-snip">구현 순서</a> · <a href="../user-guide.html#one-hand-windows-capture">사용 안내</a> · <a href="m11-one-hand-snip-live.json">Windows 실행 기록</a></p></html>
