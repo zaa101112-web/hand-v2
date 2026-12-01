@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-01",
+  "scope": "Publish the existing M11 R2 executable requested by the user; no application code or binary changes and no new five man-day milestone",
+  "release_tag": "m11-r2-20261201",
+  "release_id": 464235065,
+  "release_url": "https://github.com/zaa101112-web/hand-v2/releases/tag/m11-r2-20261201",
+  "draft": false,
+  "prerelease": true,
+  "source_commit": "bc060d3d5763b72e517db6dc40d32b8fde60a8d0",
+  "default_branch_download_docs_commit": "7248783",
+  "asset": {
+    "name": "HAND-v2-M11-R2-20261201.zip",
+    "id": 815570220,
+    "url": "https://github.com/zaa101112-web/hand-v2/releases/download/m11-r2-20261201/HAND-v2-M11-R2-20261201.zip",
+    "bytes": 162830301,
+    "sha256": "c0a235e6168237031a5f3561e90427f473f642dfc63c294eabe480eafd00416c",
+    "exe_sha256": "935a7d2152930f85d980523e092598ab81ef1c60c8e7d270efae011870e202ca"
+  },
+  "verification": {
+    "local_zip_crc": "PASS",
+    "local_zip_and_exe_match_recorded_build": "PASS",
+    "archive_binary_files_verified": 1302,
+    "source_files_verified": 121,
+    "github_asset_sha256_matches": "PASS",
+    "anonymous_full_download_sha256_matches": "PASS",
+    "tag_points_to_verified_source_commit": "PASS",
+    "first_public_release_is_m11_r2": "PASS",
+    "default_branch_readme_points_to_m11_r2": "PASS",
+    "current_and_default_readme_links": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "existing_application_qa": "m11-reliability.json",
+  "application_tests_rerun": false,
+  "reason": "Publication and documentation only; the exact previously verified application ZIP was preserved",
+  "human_accuracy": "NOT_RUN",
+  "clean_pc_test": "NOT_RUN"
+}

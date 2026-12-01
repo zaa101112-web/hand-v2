@@ -35,6 +35,8 @@
 
 ## 현재 상태
 
+2026-12-01 M11 R2 공유: 사용자의 명시적 요청으로 검증된 기존 ZIP을 GitHub `m11-r2-20261201` 사전 배포에 공개했다. 최신 공유 파일은 `HAND-v2-M11-R2-20261201.zip`이며 앱 코드는 `bc060d3`와 같다. 기본 `master`의 다운로드 문서도 M11 R2를 가리키며 앱 소스는 별도 `codex/design-burst-three` 브랜치에 있다. 바이너리는 재빌드하지 않았고 비로그인 전체 다운로드 SHA-256까지 일치한다. `docs/validation/m11-r2-publication.json` 및 `docs/sharing-release-notes.md`를 따른다. 실손·새 PC 미검증 표시는 유지하며 새 5 MD 완료가 아니다.
+
 2026-12-01 M11 R2 후속: 최신 기준은 `docs/design.html#continuous-reliability` ADR-21/V2-T46이다. 연속 준비 이중 대기를 제거하고 준비 흔들림과 새 경로를 분리한다. 쿨다운 600ms/최대 3회는 유지, 12초 무동작 시효를 승인마다 갱신, 일시 유실은 즉시 준비를 폐기하되 250ms 미만 횟수 보존. 전체 557개 통과, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과 PASS, 새 EXE 카메라 279프레임/29.76fps/오류 0/정상 종료. 최신 실행 파일과 QA는 `docs/validation/m11-reliability.json` 및 `m11-reliability-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이며 새 5 MD 완료가 아니다. 아래는 이전 기록이다.
 
 2026-12-01 M11 후보 검증: 최신 기준은 `docs/design.html#bounded-continuous` ADR-20/V2-T45 및 계획 M11 D51–D55이다. 팀원 디자인을 현재 M10/R4 기능과 합치며 한 손 주먹 1.5초로 최대 3회/12초 연속 세션을 추가한다. 기본 V 시작과 OPEN 재무장, 두 주먹/양손 OK 보정은 유지한다. 전체 531개, 최종 UI 25개, 실제 Chrome 연속 3회/4번째 차단과 기존 양손 효과, 새 EXE 카메라 299프레임/29.26fps/오류 0를 확인했다. 최신 실행 파일·QA는 `docs/validation/m11.json`과 `m11-qa.html`을 따른다. 실손 인식률·새 PC는 미측정이다. 아래는 이전 체크포인트다.
